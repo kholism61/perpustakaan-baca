@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Komunitas - Vorynex Library</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="komunitas.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <div class="nav-logo-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="7" fill="#4F46E5"/><path d="M7 8h4v12H7zM13 8h4l4 6-4 6h-4V8z" fill="white"/></svg></div>
+      <div class="nav-logo-text"><span class="nav-logo-name">Vorynex Library</span><span class="nav-logo-sub">Baca, Belajar, Bertumbuh.</span></div>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Beranda</a></li>
+      <li><a href="katalog.html" class="nav-link">Katalog Buku</a></li>
+      <li><a href="kategori.html" class="nav-link">Kategori</a></li>
+      <li><a href="koleksi-digital.html" class="nav-link">Koleksi Digital</a></li>
+      <li><a href="rak-saya.html" class="nav-link">Rak Saya</a></li>
+      <li><a href="ai-library.html" class="nav-link">AI Library</a></li>
+      <li><a href="komunitas.html" class="nav-link active">Komunitas</a></li>
+      <li><a href="bantuan.html" class="nav-link">Bantuan</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-search"><i class="fas fa-search"></i><input type="text" placeholder="Cari buku, penulis, topik, komunitas..."/><span class="nav-search-kbd">+</span></div>
+      <button class="nav-darkbtn"><i class="fas fa-moon"></i></button>
+      <button class="nav-notif"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+      <div class="nav-avatar">MN</div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE LAYOUT: 3 columns -->
+<div class="kom-layout">
+
+<!-- ===== LEFT SIDEBAR ===== -->
+<aside class="kom-sidebar">
+  <div class="koms-label">KOMUNITAS</div>
+  <nav class="koms-nav">
+    <a href="#" class="koms-item active"><span class="koms-ico" style="background:#EEF2FF;color:#4F46E5;"><i class="fas fa-home"></i></span>Beranda Komunitas</a>
+    <a href="#" class="koms-item"><span class="koms-ico" style="background:#F0FDF4;color:#16A34A;"><i class="fas fa-comments"></i></span>Forum Diskusi</a>
+    <a href="#" class="koms-item"><span class="koms-ico" style="background:#FFF5E6;color:#F97316;"><i class="fas fa-star"></i></span>Book Review</a>
+    <a href="#" class="koms-item"><span class="koms-ico" style="background:#FFF1F2;color:#F43F5E;"><i class="fas fa-trophy"></i></span>Reading Challenge</a>
+    <a href="#" class="koms-item"><span class="koms-ico" style="background:#EDE9FE;color:#7C3AED;"><i class="fas fa-users"></i></span>Grup Komunitas</a>
+    <a href="#" class="koms-item"><span class="koms-ico" style="background:#EFF6FF;color:#3B82F6;"><i class="fas fa-calendar-alt"></i></span>Event &amp; Webinar</a>
+    <a href="#" class="koms-item"><span class="koms-ico" style="background:#F9FAFB;color:#6B7280;"><i class="fas fa-user-friends"></i></span>Anggota</a>
+    <a href="#" class="koms-item"><span class="koms-ico" style="background:#FEFCE8;color:#CA8A04;"><i class="fas fa-medal"></i></span>Leaderboard</a>
+  </nav>
+
+  <div class="koms-divider"></div>
+
+  <div class="koms-section-head">
+    <span class="koms-label">GRUP POPULER</span>
+    <a href="#" class="koms-see-all">Lihat Semua</a>
+  </div>
+  <div class="koms-groups">
+    <div class="koms-group-item">
+      <div class="koms-group-ico" style="background:linear-gradient(135deg,#EEF2FF,#C7D2FE);"><i class="fas fa-book" style="color:#4F46E5;"></i></div>
+      <div class="koms-group-info">
+        <strong>Pecinta Buku Indonesia</strong>
+        <span>13.450 anggota</span>
+      </div>
+    </div>
+    <div class="koms-group-item">
+      <div class="koms-group-ico" style="background:linear-gradient(135deg,#FFF5E6,#FED7AA);"><i class="fas fa-mosque" style="color:#F97316;"></i></div>
+      <div class="koms-group-info">
+        <strong>Diskusi Islam &amp; Sejarah</strong>
+        <span>9.210 anggota</span>
+      </div>
+    </div>
+    <div class="koms-group-item">
+      <div class="koms-group-ico" style="background:linear-gradient(135deg,#F0FDF4,#BBF7D0);"><i class="fas fa-brain" style="color:#16A34A;"></i></div>
+      <div class="koms-group-info">
+        <strong>Pengembangan Diri</strong>
+        <span>8.120 anggota</span>
+      </div>
+    </div>
+    <div class="koms-group-item">
+      <div class="koms-group-ico" style="background:linear-gradient(135deg,#EFF6FF,#BFDBFE);"><i class="fas fa-laptop-code" style="color:#3B82F6;"></i></div>
+      <div class="koms-group-info">
+        <strong>Teknologi &amp; Masa Depan</strong>
+        <span>7.870 anggota</span>
+      </div>
+    </div>
+    <div class="koms-group-item">
+      <div class="koms-group-ico" style="background:linear-gradient(135deg,#FAF5FF,#E9D5FF);"><i class="fas fa-pen-nib" style="color:#9333EA;"></i></div>
+      <div class="koms-group-info">
+        <strong>Penulis Muda</strong>
+        <span>6.340 anggota</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="koms-divider"></div>
+
+  <!-- Buat Komunitas promo card -->
+  <div class="koms-promo-card">
+    <div class="koms-promo-ico"><i class="fas fa-users"></i></div>
+    <strong>Buat Komunitasmu Sendiri!</strong>
+    <p>Bangun ruang diskusi sesuai minatmu dan ajak lebih banyak teman.</p>
+    <!-- CSS illustration: 3 people with books -->
+    <div class="koms-illus">
+      <div class="koms-person p1">
+        <div class="koms-phead"></div>
+        <div class="koms-pbody"></div>
+        <div class="koms-pbook" style="background:#818CF8;"></div>
+      </div>
+      <div class="koms-person p2">
+        <div class="koms-phead" style="background:#FCD34D;"></div>
+        <div class="koms-pbody" style="background:#10B981;"></div>
+        <div class="koms-pbook" style="background:#F97316;"></div>
+      </div>
+      <div class="koms-person p3">
+        <div class="koms-phead" style="background:#F472B6;"></div>
+        <div class="koms-pbody" style="background:#A855F7;"></div>
+        <div class="koms-pbook" style="background:#0EA5E9;"></div>
+      </div>
+    </div>
+    <button class="koms-promo-btn">Buat Komunitas</button>
+  </div>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="kom-main">
+
+  <!-- Page title -->
+  <div class="kom-page-title">
+    <h1>Komunitas</h1>
+    <p>Bersama membaca, berdiskusi, dan bertumbuh.</p>
+  </div>
+
+  <!-- Hero Banner -->
+  <div class="kom-hero-banner">
+    <div class="kom-hero-left">
+      <h2>Temukan Teman, Bagikan Ilmu,<br/>dan Bertumbuh Bersama.</h2>
+      <p>Bergabunglah dengan ribuan pembaca lainnya di Vorynex Library untuk berdiskusi, berbagi rekomendasi, dan mengikuti tantangan seru.</p>
+      <div class="kom-hero-btns">
+        <button class="kom-btn-primary"><i class="fas fa-users"></i> Gabung Komunitas</button>
+        <button class="kom-btn-outline"><i class="fas fa-play-circle"></i> Pelajari Lebih Lanjut</button>
+      </div>
+    </div>
+    <!-- CSS illustration: people reading/discussing -->
+    <div class="kom-hero-illus">
+      <div class="kom-illus-bg"></div>
+      <!-- Person 1: man with book -->
+      <div class="kom-figure f1">
+        <div class="kom-fig-head" style="background:#F97316;"></div>
+        <div class="kom-fig-body" style="background:#4F46E5;"></div>
+        <div class="kom-fig-book" style="background:linear-gradient(135deg,#818CF8,#4F46E5);"></div>
+      </div>
+      <!-- Person 2: woman with hijab -->
+      <div class="kom-figure f2">
+        <div class="kom-fig-head" style="background:#F59E0B;"></div>
+        <div class="kom-fig-hijab"></div>
+        <div class="kom-fig-body" style="background:#10B981;"></div>
+        <div class="kom-fig-book" style="background:linear-gradient(135deg,#6EE7B7,#10B981);"></div>
+      </div>
+      <!-- Person 3: woman with laptop -->
+      <div class="kom-figure f3">
+        <div class="kom-fig-head" style="background:#E879F9;"></div>
+        <div class="kom-fig-body" style="background:#7C3AED;"></div>
+        <div class="kom-fig-laptop"></div>
+      </div>
+      <!-- Floating elements -->
+      <div class="kom-float-book fb1"></div>
+      <div class="kom-float-book fb2"></div>
+      <div class="kom-float-book fb3"></div>
+      <div class="kom-float-chat fc1">💬</div>
+      <div class="kom-float-heart fh1">❤️</div>
+      <div class="kom-float-star fs1">⭐</div>
+    </div>
+  </div>
+
+  <!-- Kategori komunitas tabs -->
+  <div class="kom-cat-section">
+    <div class="kom-cat-head">
+      <h3>Jelajahi Kategori Komunitas</h3>
+      <a href="#" class="kom-see-all">Lihat Semua Kategori <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="kom-cat-tabs">
+      <button class="kom-cat-tab active" data-cat="all">
+        <span class="kct-ico" style="background:#EEF2FF;color:#4F46E5;"><i class="fas fa-border-all"></i></span>Semua
+      </button>
+      <button class="kom-cat-tab" data-cat="literatur">
+        <span class="kct-ico" style="background:#EFF6FF;color:#3B82F6;"><i class="fas fa-book"></i></span>Buku &amp; Literatur
+      </button>
+      <button class="kom-cat-tab" data-cat="pendidikan">
+        <span class="kct-ico" style="background:#EEF2FF;color:#6366F1;"><i class="fas fa-graduation-cap"></i></span>Pendidikan
+      </button>
+      <button class="kom-cat-tab" data-cat="agama">
+        <span class="kct-ico" style="background:#FFF5E6;color:#F97316;"><i class="fas fa-mosque"></i></span>Agama &amp; Spiritual
+      </button>
+      <button class="kom-cat-tab" data-cat="teknologi">
+        <span class="kct-ico" style="background:#EDE9FE;color:#7C3AED;"><i class="fas fa-laptop-code"></i></span>Teknologi
+      </button>
+      <button class="kom-cat-tab" data-cat="diri">
+        <span class="kct-ico" style="background:#F0FDF4;color:#16A34A;"><i class="fas fa-brain"></i></span>Pengembangan Diri
+      </button>
+      <button class="kom-cat-tab" data-cat="sejarah">
+        <span class="kct-ico" style="background:#FFF1F2;color:#F43F5E;"><i class="fas fa-landmark"></i></span>Sejarah &amp; Budaya
+      </button>
+      <button class="kom-cat-tab" data-cat="bisnis">
+        <span class="kct-ico" style="background:#FEFCE8;color:#CA8A04;"><i class="fas fa-chart-line"></i></span>Bisnis &amp; Finansial
+      </button>
+      <button class="kom-cat-tab" data-cat="sains">
+        <span class="kct-ico" style="background:#EFF6FF;color:#0EA5E9;"><i class="fas fa-atom"></i></span>Sains &amp; Alam
+      </button>
+    </div>
+  </div>
+
+  <!-- 2-column: Diskusi Populer + Aktivitas Terbaru -->
+  <div class="kom-two-cols">
+
+    <!-- DISKUSI POPULER -->
+    <div class="kom-diskusi-col">
+      <div class="kom-col-head">
+        <h3>Diskusi Populer</h3>
+        <a href="#" class="kom-see-all">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="kom-diskusi-list">
+
+        <div class="kom-diskusi-item">
+          <img src="av2.jpg" alt="" class="kom-di-av"/>
+          <div class="kom-di-content">
+            <p class="kom-di-title">Buku terbaik yang mengubah cara pandangmu?</p>
+            <span class="kom-di-meta">Rina Salsabila · 2 jam lalu</span>
+          </div>
+          <div class="kom-di-stats">
+            <span><i class="fas fa-comment"></i> 128</span>
+            <span><i class="fas fa-heart"></i> 342</span>
+          </div>
+        </div>
+
+        <div class="kom-diskusi-item">
+          <img src="av1.jpg" alt="" class="kom-di-av"/>
+          <div class="kom-di-content">
+            <p class="kom-di-title">Rekomendasi buku untuk pemula dalam investasi</p>
+            <span class="kom-di-meta">Ahmad Fauzi · 4 jam lalu</span>
+          </div>
+          <div class="kom-di-stats">
+            <span><i class="fas fa-comment"></i> 96</span>
+            <span><i class="fas fa-heart"></i> 215</span>
+          </div>
+        </div>
+
+        <div class="kom-diskusi-item">
+          <img src="av3.jpg" alt="" class="kom-di-av"/>
+          <div class="kom-di-content">
+            <p class="kom-di-title">Makna kesabaran dalam Al-Qur'an dan kehidupan sehari-hari</p>
+            <span class="kom-di-meta">Nurul Huda · 7 jam lalu</span>
+          </div>
+          <div class="kom-di-stats">
+            <span><i class="fas fa-comment"></i> 76</span>
+            <span><i class="fas fa-heart"></i> 189</span>
+          </div>
+        </div>
+
+        <div class="kom-diskusi-item">
+          <img src="av5.jpg" alt="" class="kom-di-av"/>
+          <div class="kom-di-content">
+            <p class="kom-di-title">AI akan mengambil pekerjaan manusia? Diskusikan!</p>
+            <span class="kom-di-meta">Kevin Putra · 9 jam lalu</span>
+          </div>
+          <div class="kom-di-stats">
+            <span><i class="fas fa-comment"></i> 64</span>
+            <span><i class="fas fa-heart"></i> 134</span>
+          </div>
+        </div>
+
+        <div class="kom-diskusi-item">
+          <img src="av4.jpg" alt="" class="kom-di-av"/>
+          <div class="kom-di-content">
+            <p class="kom-di-title">Tips konsisten membaca buku setiap hari</p>
+            <span class="kom-di-meta">Devina Ananda · 11 jam lalu</span>
+          </div>
+          <div class="kom-di-stats">
+            <span><i class="fas fa-comment"></i> 53</span>
+            <span><i class="fas fa-heart"></i> 112</span>
+          </div>
+        </div>
+
+        <a href="#" class="kom-lihat-semua-diskusi">Lihat Semua Diskusi <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <!-- AKTIVITAS TERBARU -->
+    <div class="kom-aktivitas-col">
+      <div class="kom-col-head">
+        <h3>Aktivitas Terbaru</h3>
+      </div>
+      <div class="kom-aktivitas-list">
+
+        <div class="kom-akt-item">
+          <img src="av8.jpg" alt="" class="kom-akt-av"/>
+          <div class="kom-akt-content">
+            <p><strong>Siti Aisyah</strong> mengulas buku Atomic Habits</p>
+            <span>2 jam yang lalu</span>
+          </div>
+          <div class="kom-akt-book" style="background:linear-gradient(135deg,#92400e,#f59e0b);">
+            <span style="font-size:.45rem;color:#fff;font-weight:700;">Atomic<br/>Habits</span>
+          </div>
+        </div>
+
+        <div class="kom-akt-item">
+          <img src="av6.jpg" alt="" class="kom-akt-av"/>
+          <div class="kom-akt-content">
+            <p><strong>Andi Saputra</strong> bergabung di grup Pengembangan Diri</p>
+            <span>5 jam yang lalu</span>
+          </div>
+          <div class="kom-akt-icon" style="background:#EEF2FF;color:#4F46E5;"><i class="fas fa-users"></i></div>
+        </div>
+
+        <div class="kom-akt-item">
+          <img src="av1.jpg" alt="" class="kom-akt-av"/>
+          <div class="kom-akt-content">
+            <p><strong>Raka Maulana</strong> membuat thread baru di forum "Rekomendasi buku motivasi terbaik"</p>
+            <span>6 jam yang lalu</span>
+          </div>
+          <div class="kom-akt-icon" style="background:#F0FDF4;color:#16A34A;"><i class="fas fa-comments"></i></div>
+        </div>
+
+        <div class="kom-akt-item">
+          <img src="av4.jpg" alt="" class="kom-akt-av"/>
+          <div class="kom-akt-content">
+            <p><strong>Dewi Lestari</strong> menyelesaikan tantangan 30 Hari Membaca</p>
+            <span>8 jam yang lalu</span>
+          </div>
+          <div class="kom-akt-icon" style="background:#FEFCE8;color:#CA8A04;"><i class="fas fa-trophy"></i></div>
+        </div>
+
+        <div class="kom-akt-item">
+          <img src="av7.jpg" alt="" class="kom-akt-av"/>
+          <div class="kom-akt-content">
+            <p><strong>Fajar Ramadhan</strong> mengulas buku Sapiens: Riwayat Singkat Umat Manusia</p>
+            <span>10 jam yang lalu</span>
+          </div>
+          <div class="kom-akt-book" style="background:linear-gradient(135deg,#1e293b,#475569);">
+            <span style="font-size:.45rem;color:#fff;font-weight:700;">Sapiens</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end two cols -->
+
+  <!-- Bottom CTA banner -->
+  <div class="kom-cta-banner">
+    <div class="kom-cta-ico"><i class="fas fa-users"></i></div>
+    <div class="kom-cta-text">
+      <strong>Belum menemukan komunitas yang sesuai?</strong>
+      <p>Buat komunitas sendiri dan ajak teman-teman yang memiliki minat yang sama!</p>
+    </div>
+    <button class="kom-cta-btn"><i class="fas fa-plus"></i> Buat Komunitas Sekarang</button>
+  </div>
+
+</main>
+
+<!-- ===== RIGHT SIDEBAR ===== -->
+<aside class="kom-right-sidebar">
+
+  <!-- Event Mendatang -->
+  <div class="komrs-card">
+    <div class="komrs-head">
+      <h4>Event Mendatang</h4>
+      <a href="#" class="komrs-link">Lihat Semua</a>
+    </div>
+    <div class="komrs-events">
+
+      <div class="komrs-event">
+        <div class="komrs-event-date">
+          <span class="ked-day">25</span>
+          <span class="ked-month">MEI</span>
+        </div>
+        <div class="komrs-event-info">
+          <div class="komrs-event-type webinar">Webinar · 19:30 – 21:00 WIB</div>
+          <strong>Menulis Buku Pertamamu</strong>
+          <div class="komrs-event-speaker">
+            <img src="ev1.jpg" alt=""/>
+            <span>Bersama: Dee Lestari</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="komrs-event">
+        <div class="komrs-event-date">
+          <span class="ked-day">28</span>
+          <span class="ked-month">MEI</span>
+        </div>
+        <div class="komrs-event-info">
+          <div class="komrs-event-type diskusi" style="background:#DBEAFE;color:#1D4ED8;">Diskusi · 16:00 – 17:30 WIB</div>
+          <strong>Diskusi Buku: Laut Bercerita</strong>
+          <div class="komrs-event-speaker">
+            <img src="ev2.jpg" alt=""/>
+            <span>Gabung dan berdiskusi bersama</span>
+          </div>
+          <div class="komrs-event-book-thumb" style="background:linear-gradient(135deg,#1e3a8a,#3b82f6);">
+            <span style="font-size:.4rem;font-weight:700;color:#fff;">Laut<br/>Bercerita</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="komrs-event">
+        <div class="komrs-event-date">
+          <span class="ked-day">02</span>
+          <span class="ked-month">JUN</span>
+        </div>
+        <div class="komrs-event-info">
+          <div class="komrs-event-type workshop" style="background:#DCFCE7;color:#15803D;">Workshop · 20:00 – 21:30 WIB</div>
+          <strong>Cara Efektif Membaca Nonfiksi</strong>
+          <div class="komrs-event-speaker">
+            <img src="ev3.jpg" alt=""/>
+            <span>Bersama: Isa Alamsyah</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#" class="komrs-event-link">Lihat Semua Event <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <!-- Anggota Aktif -->
+  <div class="komrs-card">
+    <div class="komrs-head">
+      <h4>Anggota Aktif</h4>
+      <a href="#" class="komrs-link">Lihat Leaderboard</a>
+    </div>
+    <div class="komrs-members-list">
+      <div class="komrs-member-item">
+        <span class="km-rank">1</span>
+        <img src="av1.jpg" alt="" class="km-av"/>
+        <div class="km-info"><strong>Raka Maulana</strong></div>
+        <span class="km-poin"><i class="fas fa-fire"></i> 2.450 poin</span>
+      </div>
+      <div class="komrs-member-item">
+        <span class="km-rank">2</span>
+        <img src="av2.jpg" alt="" class="km-av"/>
+        <div class="km-info"><strong>Siti Aisyah</strong></div>
+        <span class="km-poin"><i class="fas fa-fire"></i> 1.980 poin</span>
+      </div>
+      <div class="komrs-member-item">
+        <span class="km-rank">3</span>
+        <img src="av6.jpg" alt="" class="km-av"/>
+        <div class="km-info"><strong>Andi Saputra</strong></div>
+        <span class="km-poin"><i class="fas fa-fire"></i> 1.610 poin</span>
+      </div>
+      <div class="komrs-member-item">
+        <span class="km-rank">4</span>
+        <img src="av4.jpg" alt="" class="km-av"/>
+        <div class="km-info"><strong>Dewi Lestari</strong></div>
+        <span class="km-poin"><i class="fas fa-fire"></i> 1.420 poin</span>
+      </div>
+      <div class="komrs-member-item">
+        <span class="km-rank">5</span>
+        <img src="av7.jpg" alt="" class="km-av"/>
+        <div class="km-info"><strong>Fajar Ramadhan</strong></div>
+        <span class="km-poin"><i class="fas fa-fire"></i> 1.250 poin</span>
+      </div>
+      <a href="#" class="komrs-event-link">Lihat Semua Leaderboard <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+</aside>
+
+</div><!-- end kom-layout -->
+
+<!-- FOOTER (full like home) -->
+<footer class="footer">
+  <div class="main-container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="7" fill="#4F46E5"/><path d="M7 8h4v12H7zM13 8h4l4 6-4 6h-4V8z" fill="white"/></svg>
+          <div><span class="footer-logo-name">Vorynex Library</span><span class="footer-logo-sub">Baca, Belajar, Bertumbuh.</span></div>
+        </div>
+        <p>Perpustakaan digital cerdas yang menyediakan akses buku berkualitas untuk semua. Akses ilmu tanpa batas kapan saja, di mana saja.</p>
+        <div class="footer-socials">
+          <a href="#" style="background:#1877F2;"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" style="background:#E1306C;"><i class="fab fa-instagram"></i></a>
+          <a href="#" style="background:#1DA1F2;"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" style="background:#FF0000;"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Jelajahi</h5><ul>
+        <li><a href="#">Katalog Buku</a></li><li><a href="#">Kategori</a></li>
+        <li><a href="#">Koleksi Digital</a></li><li><a href="#">Jurnal</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Layanan</h5><ul>
+        <li><a href="#">AI Library</a></li><li><a href="#">Rak Saya</a></li>
+        <li><a href="#">Upload Buku</a></li><li><a href="#">Bantuan</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Komunitas</h5><ul>
+        <li><a href="#">Forum Diskusi</a></li><li><a href="#">Book Review</a></li>
+        <li><a href="#">Reading Challenge</a></li><li><a href="#">Event</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Tentang Kami</h5><ul>
+        <li><a href="tentang-kami.html">Tentang Kami</a></li><li><a href="#">Karir</a></li>
+        <li><a href="privacy-policy.html">Kebijakan Privasi</a></li><li><a href="disclaimer.html">Disclaimer</a></li>
+      </ul></div>
+      <div class="footer-col">
+        <h5>Ikuti Kami</h5>
+        <div class="footer-social-row">
+          <a href="#" class="fsoc-btn fb"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="fsoc-btn ig"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="fsoc-btn tw"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="fsoc-btn yt"><i class="fab fa-youtube"></i></a>
+        </div>
+        <h5 style="margin-top:14px;">Unduh Aplikasi</h5>
+        <a href="#" class="app-btn"><i class="fab fa-google-play"></i><div><span>GET IT ON</span><strong>Google Play</strong></div></a>
+        <a href="#" class="app-btn" style="margin-top:7px;"><i class="fab fa-apple"></i><div><span>Download on the</span><strong>App Store</strong></div></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="main-container footer-bottom-row">
+      <span>© 2025 Vorynex Library. All rights reserved.</span>
+      <div class="footer-bottom-right">
+        <span>Bahasa <select><option>Indonesia</option></select></span>
+        <span>Mata Uang <select><option>IDR</option></select></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+<script src="komunitas.js"></script>
+</body>
+</html>

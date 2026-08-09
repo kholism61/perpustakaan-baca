@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Library - Vorynex Library</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="ai-library.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="7" fill="#4F46E5"/>
+          <path d="M7 8h4v12H7zM13 8h4l4 6-4 6h-4V8z" fill="white"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Vorynex Library</span>
+        <span class="nav-logo-sub">Baca, Belajar, Bertumbuh.</span>
+      </div>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Beranda</a></li>
+      <li><a href="katalog.html" class="nav-link"><i class="fas fa-book"></i> Katalog Buku</a></li>
+      <li><a href="kategori.html" class="nav-link"><i class="fas fa-th-large"></i> Kategori</a></li>
+      <li><a href="koleksi-digital.html" class="nav-link"><i class="fas fa-layer-group"></i> Koleksi Digital</a></li>
+      <li><a href="rak-saya.html" class="nav-link"><i class="fas fa-bookmark"></i> Rak Saya</a></li>
+      <li><a href="ai-library.html" class="nav-link active"><i class="fas fa-robot"></i> AI Library</a></li>
+      <li><a href="komunitas.html" class="nav-link"><i class="fas fa-users"></i> Komunitas</a></li>
+      <li><a href="bantuan.html" class="nav-link"><i class="fas fa-question-circle"></i> Bantuan</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Cari buku, penulis, topik..."/>
+        <span class="nav-search-kbd">+</span>
+      </div>
+      <button class="nav-darkbtn"><i class="fas fa-moon"></i></button>
+      <button class="nav-notif"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+      <div class="nav-avatar">MN</div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE WRAPPER -->
+<div class="ail-wrapper">
+
+  <!-- ===== LEFT SIDEBAR ===== -->
+  <aside class="ail-sidebar">
+
+    <div class="ails-label">AI LIBRARY</div>
+
+    <nav class="ails-nav">
+      <a href="#" class="ails-item active" data-mode="tanya">
+        <span class="ails-ico" style="background:#EEF2FF;color:#4F46E5;"><i class="fas fa-comments"></i></span>
+        Tanya Buku
+      </a>
+      <a href="#" class="ails-item" data-mode="ringkas">
+        <span class="ails-ico" style="background:#F0FDF4;color:#16A34A;"><i class="fas fa-compress-alt"></i></span>
+        Ringkas Buku
+      </a>
+      <a href="#" class="ails-item" data-mode="terjemah">
+        <span class="ails-ico" style="background:#EFF6FF;color:#3B82F6;"><i class="fas fa-language"></i></span>
+        Terjemahkan
+      </a>
+      <a href="#" class="ails-item" data-mode="jelaskan">
+        <span class="ails-ico" style="background:#FFF5E6;color:#F97316;"><i class="fas fa-lightbulb"></i></span>
+        Jelaskan Istilah
+      </a>
+      <a href="#" class="ails-item" data-mode="flashcard">
+        <span class="ails-ico" style="background:#FAF5FF;color:#9333EA;"><i class="fas fa-clone"></i></span>
+        Buat Flashcard
+      </a>
+      <a href="#" class="ails-item" data-mode="quiz">
+        <span class="ails-ico" style="background:#FFF1F2;color:#F43F5E;"><i class="fas fa-question-circle"></i></span>
+        Buat Quiz
+      </a>
+      <a href="#" class="ails-item" data-mode="catatan">
+        <span class="ails-ico" style="background:#FEFCE8;color:#CA8A04;"><i class="fas fa-sticky-note"></i></span>
+        Catatan AI
+      </a>
+    </nav>
+
+    <div class="ails-divider"></div>
+
+    <!-- AI promo card in sidebar -->
+    <div class="ails-promo">
+      <div class="ails-promo-title">AI untuk Membaca<br/>Lebih Cerdas</div>
+      <p class="ails-promo-desc">Dapatkan jawaban instan, rangkuman akurat, dan bantu belajar lebih efisasi.</p>
+      <button class="ails-promo-btn">Pelajari Lebih Lanjut <i class="fas fa-arrow-right"></i></button>
+      <!-- CSS robot illustration -->
+      <div class="ails-robot">
+        <div class="ailr-head">
+          <div class="ailr-face">
+            <div class="ailr-eye"></div>
+            <div class="ailr-eye"></div>
+          </div>
+          <div class="ailr-antenna"></div>
+        </div>
+        <div class="ailr-body">
+          <div class="ailr-arm ailr-arm-l"></div>
+          <div class="ailr-torso">
+            <div class="ailr-screen">
+              <div class="ailr-screen-line"></div>
+              <div class="ailr-screen-line short"></div>
+            </div>
+          </div>
+          <div class="ailr-arm ailr-arm-r"></div>
+        </div>
+        <div class="ailr-legs">
+          <div class="ailr-leg"></div>
+          <div class="ailr-leg"></div>
+        </div>
+        <!-- Chat bubbles -->
+        <div class="ailr-bubble b1">💬</div>
+        <div class="ailr-bubble b2">📚</div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="ail-main">
+
+    <!-- Page header -->
+    <div class="ail-page-header">
+      <div>
+        <h1 class="ail-page-title">AI Library</h1>
+        <p class="ail-page-desc">Asisten cerdas untuk membaca, memahami, dan belajar lebih baik.</p>
+      </div>
+      <div class="ail-header-btns">
+        <button class="ail-riwayat-btn"><i class="fas fa-history"></i> Riwayat Chat</button>
+        <button class="ail-tanya-btn"><i class="fas fa-plus"></i> Tanya Baru</button>
+      </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <div class="ail-hero">
+      <img src="ai-hero.jpg" alt="AI Library" class="ail-hero-img"/>
+      <div class="ail-hero-overlay"></div>
+      <!-- Glowing brain visual (CSS) -->
+      <div class="ail-hero-brain">
+        <div class="brain-glow"></div>
+        <div class="brain-icon">🧠</div>
+        <div class="brain-rings">
+          <div class="brain-ring r1"></div>
+          <div class="brain-ring r2"></div>
+          <div class="brain-ring r3"></div>
+        </div>
+        <!-- Floating particles -->
+        <div class="brain-particle p1">✦</div>
+        <div class="brain-particle p2">·</div>
+        <div class="brain-particle p3">✦</div>
+        <div class="brain-particle p4">·</div>
+      </div>
+      <!-- Open book below brain -->
+      <div class="ail-hero-book">
+        <div class="hbook-left"></div>
+        <div class="hbook-right"></div>
+        <div class="hbook-spine"></div>
+        <div class="hbook-glow"></div>
+      </div>
+      <div class="ail-hero-content">
+        <h2 class="ail-hero-title">Tanya apa saja tentang buku</h2>
+        <p class="ail-hero-desc">Dapatkan jawaban akurat, rangkuman, penjelasan konsep,<br/>hingga rekomendasi buku sesuai kebutuhanmu.</p>
+        <div class="ail-hero-tags">
+          <span class="ail-tag"><i class="fas fa-star"></i> Cerdas</span>
+          <span class="ail-tag"><i class="fas fa-bolt"></i> Cepat</span>
+          <span class="ail-tag"><i class="fas fa-shield-alt"></i> Akurat</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature shortcuts row -->
+    <div class="ail-features-row">
+      <div class="ail-feat-card">
+        <div class="ail-feat-ico" style="background:#EEF2FF;color:#4F46E5;"><i class="fas fa-compress-alt"></i></div>
+        <div>
+          <strong>Ringkas Buku</strong>
+          <span>Dapatkan ringkasan cepat</span>
+        </div>
+      </div>
+      <div class="ail-feat-card">
+        <div class="ail-feat-ico" style="background:#EFF6FF;color:#3B82F6;"><i class="fas fa-language"></i></div>
+        <div>
+          <strong>Terjemahkan</strong>
+          <span>Terjemahkan teks ke bahasa lain</span>
+        </div>
+      </div>
+      <div class="ail-feat-card">
+        <div class="ail-feat-ico" style="background:#F0FDF4;color:#16A34A;"><i class="fas fa-lightbulb"></i></div>
+        <div>
+          <strong>Jelaskan Istilah</strong>
+          <span>Pahami istilah sulit dengan mudah</span>
+        </div>
+      </div>
+      <div class="ail-feat-card">
+        <div class="ail-feat-ico" style="background:#FFF5E6;color:#F97316;"><i class="fas fa-clone"></i></div>
+        <div>
+          <strong>Buat Flashcard</strong>
+          <span>Buat kartu belajar otomatis</span>
+        </div>
+      </div>
+      <div class="ail-feat-card">
+        <div class="ail-feat-ico" style="background:#FFF1F2;color:#F43F5E;"><i class="fas fa-question-circle"></i></div>
+        <div>
+          <strong>Buat Quiz</strong>
+          <span>Buat kuis dari buku atau topik</span>
+        </div>
+      </div>
+      <div class="ail-feat-card">
+        <div class="ail-feat-ico" style="background:#FEFCE8;color:#CA8A04;"><i class="fas fa-sticky-note"></i></div>
+        <div>
+          <strong>Catatan AI</strong>
+          <span>Buat catatan cerdas dari bacaan</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-column content -->
+    <div class="ail-three-cols">
+
+      <!-- Contoh Pertanyaan Populer -->
+      <div class="ail-col-card">
+        <div class="ail-col-head">
+          <h3>Contoh Pertanyaan Populer</h3>
+          <a href="#" class="ail-see-all">Lihat Semua</a>
+        </div>
+        <div class="ail-questions-list">
+          <button class="ail-q-item">
+            Rangkuman buku Atomic Habits dalam 3 poin utama
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          <button class="ail-q-item">
+            Jelaskan konsep Compound Interest dengan contoh
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          <button class="ail-q-item">
+            Apa perbedaan Fikih dan Syariah?
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          <button class="ail-q-item">
+            Rekomendasikan buku tentang AI untuk pemula
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          <button class="ail-q-item">
+            Buatkan flashcard dari bab 1 buku Deep Work
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rekomendasi AI -->
+      <div class="ail-col-card">
+        <div class="ail-col-head">
+          <h3>Rekomendasi AI</h3>
+          <a href="#" class="ail-see-all">Lihat Semua</a>
+        </div>
+        <div class="ail-reko-list">
+
+          <div class="ail-reko-item">
+            <div class="ail-reko-cover" style="background:linear-gradient(160deg,#1e3a8a,#3b82f6);">
+              <img src="ai-book1.jpg" alt="Deep Work" class="ail-reko-img"/>
+            </div>
+            <div class="ail-reko-info">
+              <strong>Deep Work</strong> — <span class="ail-reko-auth">Cal Newport</span>
+              <p>Rekomendasi untuk fokus dan produktivitas</p>
+            </div>
+          </div>
+
+          <div class="ail-reko-item">
+            <div class="ail-reko-cover" style="background:linear-gradient(160deg,#92400e,#f59e0b);">
+              <img src="ai-book2.jpg" alt="Atomic Habits" class="ail-reko-img"/>
+            </div>
+            <div class="ail-reko-info">
+              <strong>Atomic Habits</strong> — <span class="ail-reko-auth">James Clear</span>
+              <p>Kebiasaan kecil, hasil luar biasa</p>
+            </div>
+          </div>
+
+          <div class="ail-reko-item">
+            <div class="ail-reko-cover" style="background:linear-gradient(160deg,#f0fdf4,#dcfce7);">
+              <img src="ai-book3.jpg" alt="Psychology of Money" class="ail-reko-img"/>
+            </div>
+            <div class="ail-reko-info">
+              <strong>The Psychology of Money</strong> — <span class="ail-reko-auth">Morgan Housel</span>
+              <p>Memahami sikap terhadap uang dan hidup</p>
+            </div>
+          </div>
+
+          <div class="ail-reko-item">
+            <div class="ail-reko-cover" style="background:linear-gradient(160deg,#14532d,#22c55e);">
+              <img src="ai-book4.jpg" alt="Al-Qur'an" class="ail-reko-img"/>
+            </div>
+            <div class="ail-reko-info">
+              <strong>Al-Qur'an dan Tafsir Pilihan</strong> — <span class="ail-reko-auth"></span>
+              <p>Memahami makna dan hikmah ayat</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Terakhir Digunakan -->
+      <div class="ail-col-card">
+        <div class="ail-col-head">
+          <h3>Terakhir Digunakan</h3>
+          <a href="#" class="ail-see-all">Lihat Semua</a>
+        </div>
+        <div class="ail-recent-list">
+
+          <div class="ail-recent-item" style="--ico-bg:#EEF2FF;--ico-color:#4F46E5;">
+            <div class="ail-recent-ico"><i class="fas fa-compress-alt"></i></div>
+            <div class="ail-recent-info">
+              <strong>Ringkasan Atomic Habits</strong>
+              <span>Hari ini, 10:30</span>
+            </div>
+          </div>
+
+          <div class="ail-recent-item" style="--ico-bg:#EFF6FF;--ico-color:#3B82F6;">
+            <div class="ail-recent-ico" style="background:#EFF6FF;color:#3B82F6;"><i class="fas fa-lightbulb"></i></div>
+            <div class="ail-recent-info">
+              <strong>Penjelasan AI &amp; Machine Learning</strong>
+              <span>Kemarin, 21:15</span>
+            </div>
+          </div>
+
+          <div class="ail-recent-item">
+            <div class="ail-recent-ico" style="background:#F0FDF4;color:#16A34A;"><i class="fas fa-language"></i></div>
+            <div class="ail-recent-info">
+              <strong>Terjemahan Bab 2 – Deep Work</strong>
+              <span>Kemarin, 18:20</span>
+            </div>
+          </div>
+
+          <div class="ail-recent-item">
+            <div class="ail-recent-ico" style="background:#FFF5E6;color:#F97316;"><i class="fas fa-clone"></i></div>
+            <div class="ail-recent-info">
+              <strong>Flashcard Psikologi Pendidikan</strong>
+              <span>2 hari yang lalu</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- end 3 cols -->
+
+  </main>
+
+</div><!-- end ail-wrapper -->
+
+<!-- ===== BOTTOM CHAT INPUT (fixed) ===== -->
+<div class="ail-chat-bar">
+  <div class="ail-chat-inner">
+    <div class="ail-chat-input-wrap">
+      <input type="text" id="ailChatInput" placeholder="Ajukan pertanyaan tentang buku apa pun..." />
+      <button class="ail-chat-send" id="ailSendBtn">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+    <div class="ail-chat-privacy">
+      <div class="ail-privacy-badge">
+        <i class="fas fa-shield-alt"></i>
+        <div>
+          <strong>Privasi Terjaga</strong>
+          <span>Data Anda aman dan tidak digunakan untuk hal lain.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="ail-chat-note">AI Library menggunakan sumber dari koleksi terpercaya untuk memberikan jawaban terbaik.</p>
+</div>
+
+<!-- Mini footer (no full footer for AI page like the screenshot) -->
+<footer class="ail-mini-footer">
+  <div class="ail-mini-footer-inner">
+    <span>© 2025 Vorynex Library. All rights reserved.</span>
+    <div class="ail-footer-links">
+      <a href="tentang-kami.html">Tentang Kami</a>
+      <a href="privacy-policy.html">Kebijakan Privasi</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="#">Bantuan</a>
+    </div>
+    <span class="ail-footer-made">Made with <i class="fas fa-heart" style="color:#ef4444;"></i> for Readers</span>
+  </div>
+</footer>
+
+<script src="ai-library.js"></script>
+</body>
+</html>

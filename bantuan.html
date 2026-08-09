@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bantuan - Vorynex Library</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="bantuan.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-container" style="max-width:1440px;">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="7" fill="#4F46E5"/>
+          <path d="M7 8h4v12H7zM13 8h4l4 6-4 6h-4V8z" fill="white"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Vorynex Library</span>
+        <span class="nav-logo-sub">Baca, Belajar, Bertumbuh.</span>
+      </div>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Beranda</a></li>
+      <li><a href="katalog.html" class="nav-link">Katalog Buku</a></li>
+      <li><a href="kategori.html" class="nav-link">Kategori</a></li>
+      <li><a href="koleksi-digital.html" class="nav-link">Koleksi Digital</a></li>
+      <li><a href="rak-saya.html" class="nav-link">Rak Saya</a></li>
+      <li><a href="ai-library.html" class="nav-link">AI Library</a></li>
+      <li><a href="komunitas.html" class="nav-link">Komunitas</a></li>
+      <li><a href="bantuan.html" class="nav-link active">Bantuan</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Cari bantuan, topik, atau masalah..."/>
+      </div>
+      <button class="nav-darkbtn" id="darkModeBtn" title="Toggle dark mode"><i class="fas fa-moon"></i></button>
+      <button class="nav-notif"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+      <div class="nav-avatar">MN</div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="ban-hero">
+  <div class="ban-hero-inner">
+    <!-- Left: Text -->
+    <div class="ban-hero-left">
+      <h1 class="ban-hero-title">Hai! Ada yang bisa<br/>kami bantu?</h1>
+      <p class="ban-hero-sub">Temukan jawaban, panduan, dan solusi untuk pengalaman<br/>terbaik di Vorynex Library.</p>
+      <div class="ban-hero-search-box">
+        <i class="fas fa-search ban-search-ico"></i>
+        <input type="text" id="heroSearch" placeholder="Cari bantuan, misalnya: cara meminjam buku" class="ban-search-input"/>
+        <button class="ban-search-btn"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="ban-hero-tags">
+        <span class="ban-tag-label">Populer:</span>
+        <a href="#" class="ban-tag-chip">Cara Meminjam Buku</a>
+        <a href="#" class="ban-tag-chip">Masalah Login</a>
+        <a href="#" class="ban-tag-chip">Pembayaran</a>
+        <a href="#" class="ban-tag-chip">AI Library</a>
+      </div>
+    </div>
+    <!-- Right: CSS Headphone Illustration -->
+    <div class="ban-hero-right">
+      <div class="ban-headphone-wrap">
+        <!-- Headband arc -->
+        <div class="ban-hp-band"></div>
+        <!-- Left ear cup -->
+        <div class="ban-hp-left">
+          <div class="ban-hp-inner"></div>
+          <!-- Mic arm -->
+          <div class="ban-hp-mic-arm"></div>
+          <div class="ban-hp-mic-tip"></div>
+        </div>
+        <!-- Right ear cup -->
+        <div class="ban-hp-right">
+          <div class="ban-hp-inner"></div>
+        </div>
+        <!-- Books stack below headphones -->
+        <div class="ban-books-stack">
+          <div class="ban-book ban-book-1"></div>
+          <div class="ban-book ban-book-2"></div>
+          <div class="ban-book ban-book-3"></div>
+        </div>
+        <!-- Small plant -->
+        <div class="ban-plant">
+          <div class="ban-plant-pot"></div>
+          <div class="ban-plant-stem"></div>
+          <div class="ban-plant-leaf ban-leaf-l"></div>
+          <div class="ban-plant-leaf ban-leaf-r"></div>
+          <div class="ban-plant-leaf ban-leaf-top"></div>
+        </div>
+        <!-- Floating sparkles -->
+        <div class="ban-sparkle sp1">✦</div>
+        <div class="ban-sparkle sp2">·</div>
+        <div class="ban-sparkle sp3">✦</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PUSAT BANTUAN CEPAT ===== -->
+<section class="ban-quick-section">
+  <div class="ban-container">
+    <h2 class="ban-section-title">Pusat Bantuan Cepat</h2>
+    <div class="ban-quick-grid">
+
+      <div class="ban-quick-card">
+        <div class="ban-qcard-ico" style="background:#EEF2FF;color:#4F46E5;">
+          <i class="fas fa-book-reader"></i>
+        </div>
+        <div class="ban-qcard-body">
+          <h4>Panduan Pengguna</h4>
+          <p>Pelajari cara menggunakan Vorynex Library</p>
+        </div>
+        <a href="#" class="ban-qcard-arrow"><i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="ban-quick-card">
+        <div class="ban-qcard-ico" style="background:#EFF6FF;color:#2563EB;">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="ban-qcard-body">
+          <h4>Cara Meminjam Buku</h4>
+          <p>Langkah mudah meminjam dan membaca buku</p>
+        </div>
+        <a href="#" class="ban-qcard-arrow"><i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="ban-quick-card">
+        <div class="ban-qcard-ico" style="background:#F0FDF4;color:#16A34A;">
+          <i class="fas fa-credit-card"></i>
+        </div>
+        <div class="ban-qcard-body">
+          <h4>Pembayaran &amp; Langganan</h4>
+          <p>Informasi pembayaran dan kelola langganan</p>
+        </div>
+        <a href="#" class="ban-qcard-arrow"><i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="ban-quick-card">
+        <div class="ban-qcard-ico" style="background:#FFF7ED;color:#EA580C;">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <div class="ban-qcard-body">
+          <h4>Akun &amp; Keamanan</h4>
+          <p>Kelola akun, keamanan, dan privasi Anda</p>
+        </div>
+        <a href="#" class="ban-qcard-arrow"><i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="ban-quick-card">
+        <div class="ban-qcard-ico" style="background:#FFF1F2;color:#E11D48;">
+          <i class="fas fa-mobile-alt"></i>
+        </div>
+        <div class="ban-qcard-body">
+          <h4>Aplikasi &amp; Perangkat</h4>
+          <p>Bantuan untuk aplikasi di berbagai perangkat</p>
+        </div>
+        <a href="#" class="ban-qcard-arrow"><i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="ban-quick-card">
+        <div class="ban-qcard-ico" style="background:#FAF5FF;color:#7C3AED;">
+          <i class="fas fa-robot"></i>
+        </div>
+        <div class="ban-qcard-body">
+          <h4>AI Library</h4>
+          <p>Panduan menggunakan fitur AI untuk belajar</p>
+        </div>
+        <a href="#" class="ban-qcard-arrow"><i class="fas fa-arrow-right"></i></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== MAIN 2-COLUMN SECTION ===== -->
+<section class="ban-main-section">
+  <div class="ban-container">
+    <div class="ban-two-cols">
+
+      <!-- LEFT: Topik Bantuan -->
+      <div class="ban-topics-col">
+        <h2 class="ban-col-title">Topik Bantuan</h2>
+        <div class="ban-topics-grid">
+
+          <!-- Left sub-col -->
+          <div class="ban-topics-subcol">
+            <a href="#" class="ban-topic-item">
+              <div class="ban-topic-ico" style="background:#EEF2FF;color:#4F46E5;">
+                <i class="fas fa-user-circle"></i>
+              </div>
+              <div class="ban-topic-body">
+                <strong>Akun &amp; Profil</strong>
+                <span>Kelola akun, informasi profil, dan preferensi Anda</span>
+              </div>
+              <i class="fas fa-chevron-right ban-topic-arrow"></i>
+            </a>
+
+            <a href="#" class="ban-topic-item">
+              <div class="ban-topic-ico" style="background:#EFF6FF;color:#2563EB;">
+                <i class="fas fa-book-open"></i>
+              </div>
+              <div class="ban-topic-body">
+                <strong>Meminjam &amp; Membaca</strong>
+                <span>Cara meminjam, membaca online/offline, dan mengembalikan buku</span>
+              </div>
+              <i class="fas fa-chevron-right ban-topic-arrow"></i>
+            </a>
+
+            <a href="#" class="ban-topic-item">
+              <div class="ban-topic-ico" style="background:#FFF1F2;color:#DC2626;">
+                <i class="fas fa-tools"></i>
+              </div>
+              <div class="ban-topic-body">
+                <strong>Masalah Teknis</strong>
+                <span>Solusi untuk masalah teknis yang sering terjadi</span>
+              </div>
+              <i class="fas fa-chevron-right ban-topic-arrow"></i>
+            </a>
+
+            <a href="#" class="ban-topic-item">
+              <div class="ban-topic-ico" style="background:#FAF5FF;color:#7C3AED;">
+                <i class="fas fa-robot"></i>
+              </div>
+              <div class="ban-topic-body">
+                <strong>AI Library</strong>
+                <span>Panduan fitur AI, ringkasan, tanya buku, dan lainnya</span>
+              </div>
+              <i class="fas fa-chevron-right ban-topic-arrow"></i>
+            </a>
+          </div>
+
+          <!-- Right sub-col -->
+          <div class="ban-topics-subcol">
+            <a href="#" class="ban-topic-item">
+              <div class="ban-topic-ico" style="background:#F0FDF4;color:#16A34A;">
+                <i class="fas fa-credit-card"></i>
+              </div>
+              <div class="ban-topic-body">
+                <strong>Pembayaran &amp; Langganan</strong>
+                <span>Metode pembayaran, langganan, dan refund</span>
+              </div>
+              <i class="fas fa-chevron-right ban-topic-arrow"></i>
+            </a>
+
+            <a href="#" class="ban-topic-item">
+              <div class="ban-topic-ico" style="background:#FFF7ED;color:#EA580C;">
+                <i class="fas fa-layer-group"></i>
+              </div>
+              <div class="ban-topic-body">
+                <strong>Koleksi Digital</strong>
+                <span>Akses eBook, audiobook, jurnal, dan koleksi lainnya</span>
+              </div>
+              <i class="fas fa-chevron-right ban-topic-arrow"></i>
+            </a>
+
+            <a href="#" class="ban-topic-item">
+              <div class="ban-topic-ico" style="background:#F0FDFA;color:#0F766E;">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="ban-topic-body">
+                <strong>Komunitas</strong>
+                <span>Bantuan untuk forum, grup, dan aktivitas komunitas</span>
+              </div>
+              <i class="fas fa-chevron-right ban-topic-arrow"></i>
+            </a>
+
+            <a href="#" class="ban-topic-item">
+              <div class="ban-topic-ico" style="background:#F9FAFB;color:#6B7280;">
+                <i class="fas fa-ellipsis-h"></i>
+              </div>
+              <div class="ban-topic-body">
+                <strong>Lainnya</strong>
+                <span>Kebijakan, hak cipta, dan informasi lainnya</span>
+              </div>
+              <i class="fas fa-chevron-right ban-topic-arrow"></i>
+            </a>
+          </div>
+
+        </div>
+        <a href="#" class="ban-lihat-semua-btn">Lihat Semua Topik Bantuan <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <!-- RIGHT: FAQ + Contact -->
+      <div class="ban-faq-col">
+
+        <!-- FAQ Card -->
+        <div class="ban-faq-card">
+          <div class="ban-faq-head">
+            <h3>Pertanyaan yang Sering Diajukan</h3>
+            <a href="#" class="ban-see-all-faq">Lihat Semua FAQ <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="ban-faq-list" id="banFaqList">
+
+            <div class="ban-faq-item" data-open="false">
+              <button class="ban-faq-q" onclick="toggleFaq(this)">
+                <span>Bagaimana cara membuat akun di Vorynex Library?</span>
+                <i class="fas fa-chevron-right ban-faq-icon"></i>
+              </button>
+              <div class="ban-faq-a">
+                <p>Klik tombol "Daftar" di pojok kanan atas halaman utama. Isi formulir dengan nama, email, dan kata sandi Anda. Setelah itu, verifikasi email Anda melalui tautan yang dikirim ke inbox, dan akun Anda siap digunakan.</p>
+              </div>
+            </div>
+
+            <div class="ban-faq-item" data-open="false">
+              <button class="ban-faq-q" onclick="toggleFaq(this)">
+                <span>Bagaimana cara meminjam buku?</span>
+                <i class="fas fa-chevron-right ban-faq-icon"></i>
+              </button>
+              <div class="ban-faq-a">
+                <p>Buka halaman Katalog Buku, pilih buku yang ingin Anda baca, lalu klik tombol "Pinjam" atau "Baca". Buku akan langsung tersedia di Rak Saya dan bisa dibaca secara online maupun offline melalui aplikasi.</p>
+              </div>
+            </div>
+
+            <div class="ban-faq-item" data-open="false">
+              <button class="ban-faq-q" onclick="toggleFaq(this)">
+                <span>Apakah saya bisa membaca buku secara offline?</span>
+                <i class="fas fa-chevron-right ban-faq-icon"></i>
+              </button>
+              <div class="ban-faq-a">
+                <p>Ya! Anda bisa mengunduh buku untuk dibaca offline melalui aplikasi Vorynex Library di smartphone. Akun gratis mendukung hingga 5 buku offline, sementara akun Premium tidak memiliki batas unduhan.</p>
+              </div>
+            </div>
+
+            <div class="ban-faq-item" data-open="false">
+              <button class="ban-faq-q" onclick="toggleFaq(this)">
+                <span>Bagaimana cara membatalkan langganan?</span>
+                <i class="fas fa-chevron-right ban-faq-icon"></i>
+              </button>
+              <div class="ban-faq-a">
+                <p>Pergi ke menu Pengaturan &gt; Langganan &gt; Kelola Langganan. Pilih "Batalkan Langganan" dan ikuti instruksi. Langganan Anda tetap aktif hingga akhir periode yang sudah dibayar.</p>
+              </div>
+            </div>
+
+            <div class="ban-faq-item" data-open="false">
+              <button class="ban-faq-q" onclick="toggleFaq(this)">
+                <span>Bagaimana jika saya lupa kata sandi?</span>
+                <i class="fas fa-chevron-right ban-faq-icon"></i>
+              </button>
+              <div class="ban-faq-a">
+                <p>Klik "Lupa Kata Sandi" di halaman login. Masukkan alamat email akun Anda dan kami akan mengirimkan tautan reset kata sandi. Tautan berlaku selama 24 jam. Periksa folder spam jika email tidak masuk.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Still need help? -->
+        <div class="ban-still-help-card">
+          <h4>Masih butuh bantuan?</h4>
+          <p>Tim kami siap membantu Anda melalui berbagai saluran berikut.</p>
+          <div class="ban-contact-channels">
+
+            <div class="ban-channel-item">
+              <div class="ban-channel-ico" style="background:#EEF2FF;color:#4F46E5;">
+                <i class="fas fa-comment"></i>
+              </div>
+              <div class="ban-channel-body">
+                <strong>Live Chat</strong>
+                <span>Obrolan langsung dengan customer support</span>
+              </div>
+              <a href="#" class="ban-channel-link">Chat Sekarang <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="ban-channel-item">
+              <div class="ban-channel-ico" style="background:#EFF6FF;color:#2563EB;">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="ban-channel-body">
+                <strong>Email Support</strong>
+                <span>Kirim email dan kami akan membalas dalam 24 jam</span>
+              </div>
+              <a href="#" class="ban-channel-link">Kirim Email <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- end faq col -->
+    </div><!-- end two cols -->
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="ban-container">
+    <div class="ban-footer-grid">
+
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="7" fill="#4F46E5"/>
+            <path d="M7 8h4v12H7zM13 8h4l4 6-4 6h-4V8z" fill="white"/>
+          </svg>
+          <div>
+            <span class="footer-logo-name">Vorynex Library</span>
+            <span class="footer-logo-sub">Baca, Belajar, Bertumbuh.</span>
+          </div>
+        </div>
+        <p>Perpustakaan digital cerdas yang menghadirkan ribuan buku, jurnal, dan konten edukatif untuk semua kalangan.</p>
+        <div class="footer-socials">
+          <a href="#" style="background:#1877F2;" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" style="background:linear-gradient(135deg,#E1306C,#F77737);" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" style="background:#FF0000;" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" style="background:#000;" title="X/Twitter"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+
+      <!-- Jelajahi -->
+      <div class="footer-col">
+        <h5>Jelajahi</h5>
+        <ul>
+          <li><a href="katalog.html">Katalog Buku</a></li>
+          <li><a href="kategori.html">Kategori</a></li>
+          <li><a href="koleksi-digital.html">Koleksi Digital</a></li>
+          <li><a href="rak-saya.html">Rak Saya</a></li>
+          <li><a href="ai-library.html">AI Library</a></li>
+        </ul>
+      </div>
+
+      <!-- Komunitas -->
+      <div class="footer-col">
+        <h5>Komunitas</h5>
+        <ul>
+          <li><a href="#">Forum Diskusi</a></li>
+          <li><a href="#">Grup Komunitas</a></li>
+          <li><a href="#">Event</a></li>
+          <li><a href="#">Leaderboard</a></li>
+        </ul>
+      </div>
+
+      <!-- Bantuan -->
+      <div class="footer-col">
+        <h5>Bantuan</h5>
+        <ul>
+          <li><a href="bantuan.html" class="footer-active-link">Pusat Bantuan</a></li>
+          <li><a href="privacy-policy.html">Kebijakan Privasi</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+          <li><a href="hubungi-kami.html">Hubungi Kami</a></li>
+        </ul>
+      </div>
+
+      <!-- Unduh Aplikasi -->
+      <div class="footer-col">
+        <h5>Unduh Aplikasi</h5>
+        <p class="footer-app-desc">Baca di mana saja, kapan saja.</p>
+        <a href="#" class="app-btn">
+          <i class="fab fa-google-play"></i>
+          <div><span>GET IT ON</span><strong>Google Play</strong></div>
+        </a>
+        <a href="#" class="app-btn" style="margin-top:8px;">
+          <i class="fab fa-apple"></i>
+          <div><span>Download on the</span><strong>App Store</strong></div>
+        </a>
+      </div>
+
+      <!-- Kontak -->
+      <div class="footer-col">
+        <h5>Kontak</h5>
+        <div class="ban-footer-contact">
+          <div class="ban-fc-item">
+            <i class="fas fa-envelope"></i>
+            <span>support@vorynex.com</span>
+          </div>
+          <div class="ban-fc-item">
+            <i class="fas fa-phone"></i>
+            <span>+62 812-3456-7890</span>
+          </div>
+          <div class="ban-fc-item">
+            <i class="fas fa-clock"></i>
+            <span>Senin–Jumat, 08:00 – 17:00 WIB</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="ban-container footer-bottom-row">
+      <span>© 2025 Vorynex Library. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FAB Scroll to top -->
+<button class="fab-top" id="fabTop" title="Kembali ke atas" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="bantuan.js"></script>
+</body>
+</html>

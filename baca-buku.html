@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Baca Buku - Vorynex Library</title>
+  <link rel="stylesheet" href="baca-buku.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="reader-light" id="readerBody">
+
+<!-- TOP NAVBAR -->
+<header class="reader-topbar" id="readerTopbar">
+  <div class="rtb-left">
+    <a href="rak-saya.html" class="rtb-back"><i class="fas fa-arrow-left"></i> Kembali</a>
+    <div class="rtb-tools">
+      <button class="rtb-btn" id="btnFont" title="Ukuran Font"><i class="fas fa-text-height"></i> Aa</button>
+      <button class="rtb-btn" id="btnLayout" title="Layout"><i class="fas fa-columns"></i></button>
+      <button class="rtb-btn" id="btnFullscreen" title="Layar Penuh"><i class="fas fa-expand"></i></button>
+    </div>
+    <div class="rtb-zoom">
+      <button class="rtb-btn" id="zoomOut"><i class="fas fa-minus"></i></button>
+      <span id="zoomVal">100%</span>
+      <button class="rtb-btn" id="zoomIn"><i class="fas fa-plus"></i></button>
+    </div>
+  </div>
+  <div class="rtb-center">
+    <span class="rtb-title" id="readerBookTitle">Atomic Habits</span>
+  </div>
+  <div class="rtb-right">
+    <div class="rtb-search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Cari dalam buku..." id="readerSearch"/>
+    </div>
+    <button class="rtb-btn" id="btnNote" title="Catatan"><i class="fas fa-pen"></i></button>
+    <button class="rtb-btn" id="btnHelp" title="Bantuan"><i class="fas fa-question-circle"></i></button>
+    <div class="rtb-avatar">MN</div>
+  </div>
+</header>
+
+<!-- MAIN READER LAYOUT -->
+<div class="reader-layout" id="readerLayout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="reader-left-sidebar" id="readerLeftSidebar">
+    <div class="rls-back">
+      <a href="rak-saya.html"><i class="fas fa-arrow-left"></i> Kembali ke Rak Saya</a>
+    </div>
+    <nav class="rls-main-nav">
+      <a href="index.html" class="rls-nav-item"><i class="fas fa-home"></i> Beranda</a>
+      <a href="katalog.html" class="rls-nav-item"><i class="fas fa-book"></i> Katalog Buku</a>
+      <a href="koleksi-digital.html" class="rls-nav-item"><i class="fas fa-layer-group"></i> Koleksi Digital</a>
+      <a href="rak-saya.html" class="rls-nav-item"><i class="fas fa-bookmark"></i> Rak Saya</a>
+      <a href="ai-library.html" class="rls-nav-item"><i class="fas fa-robot"></i> AI Library</a>
+      <a href="komunitas.html" class="rls-nav-item"><i class="fas fa-users"></i> Komunitas</a>
+      <a href="bantuan.html" class="rls-nav-item"><i class="fas fa-question-circle"></i> Bantuan</a>
+    </nav>
+
+    <!-- Book info mini card -->
+    <div class="rls-book-card">
+      <div class="rls-book-cover" id="rlsBookCover">
+        <div class="rls-cover-inner" style="background:linear-gradient(160deg,#92400e,#f59e0b);">
+          <span>Atomic Habits</span>
+          <small>James Clear</small>
+        </div>
+      </div>
+      <div class="rls-book-info">
+        <div class="rls-book-title" id="rlsTitle">Atomic Habits</div>
+        <div class="rls-book-author" id="rlsAuthor">Tiny Changes, Remarkable Results</div>
+        <div class="rls-author-name"><i class="fas fa-user-circle"></i> James Clear</div>
+        <div class="rls-book-actions">
+          <button class="rls-action" id="btnTOC"><i class="fas fa-list"></i> Daftar Isi</button>
+          <button class="rls-action" id="btnBookmark"><i class="fas fa-bookmark"></i> Bookmark</button>
+          <button class="rls-action" id="btnNotes"><i class="fas fa-sticky-note"></i> Catatan</button>
+          <button class="rls-action rls-action-dots"><i class="fas fa-ellipsis-h"></i> Lainnya</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="rls-progress-section">
+      <div class="rls-progress-label">
+        <span>Progres Membaca</span>
+        <span class="rls-progress-ch" id="progressLabel">Bab 6 dari 20</span>
+        <span class="rls-progress-pct" id="progressPct">42%</span>
+      </div>
+      <div class="rls-progress-bar"><div class="rls-progress-fill" id="progressFill" style="width:42%"></div></div>
+      <button class="rls-continue-btn" id="btnContinue">Lanjutkan Membaca</button>
+    </div>
+
+    <!-- Book info table -->
+    <div class="rls-info-table">
+      <div class="rls-info-row"><span>Bahasa</span><span id="infoLang">Indonesia</span></div>
+      <div class="rls-info-row"><span>Penerbit</span><span id="infoPub">Gramedia Pustaka Utama</span></div>
+      <div class="rls-info-row"><span>Tahun Terbit</span><span id="infoYear">2019</span></div>
+      <div class="rls-info-row"><span>Halaman</span><span id="infoPages">320 halaman</span></div>
+      <div class="rls-info-row"><span>Ukuran File</span><span id="infoSize">2.4 MB</span></div>
+      <div class="rls-info-row"><span>Format</span><span id="infoFormat">PDF</span></div>
+    </div>
+
+    <!-- Mode toggle -->
+    <div class="rls-mode-toggle">
+      <button class="rls-mode-btn active" id="modeLightBtn"><i class="fas fa-sun"></i> Terang</button>
+      <button class="rls-mode-btn" id="modeDarkBtn"><i class="fas fa-moon"></i> Gelap</button>
+    </div>
+    <p class="rls-mode-tip">Nikmati pengalaman membaca yang lebih nyaman.</p>
+    <button class="rls-pref-btn" id="btnPref">Atur Preferensi Membaca</button>
+  </aside>
+
+  <!-- CENTER: Book content -->
+  <main class="reader-content" id="readerContent">
+    <div class="reader-page-wrap">
+      <!-- Prev page arrow -->
+      <button class="reader-nav-arrow reader-nav-prev" id="prevPage"><i class="fas fa-chevron-left"></i></button>
+
+      <div class="reader-page" id="readerPage">
+        <!-- Upload / load PDF area -->
+        <div class="reader-load-area" id="readerLoadArea">
+          <div class="rla-icon"><i class="fas fa-file-pdf"></i></div>
+          <h3>Buka File Buku</h3>
+          <p>Pilih file PDF, EPUB dari perangkat Anda untuk mulai membaca</p>
+          <input type="file" id="pdfFileInput" accept=".pdf,.epub,.txt" style="display:none"/>
+          <button class="rla-btn" id="btnOpenFile"><i class="fas fa-folder-open"></i> Buka File</button>
+          <div class="rla-demo-btns">
+            <span>Atau coba:</span>
+            <button class="rla-demo" id="loadDemo1">Atomic Habits (Demo)</button>
+            <button class="rla-demo" id="loadDemo2">Deep Work (Demo)</button>
+          </div>
+        </div>
+
+        <!-- Actual content area (hidden until loaded) -->
+        <div class="reader-text-area" id="readerTextArea" style="display:none">
+          <div class="reader-chapter-label" id="chapterLabel">BAB 6</div>
+          <h1 class="reader-chapter-title" id="chapterTitle">Motivasi Adalah Mitos</h1>
+          <div class="reader-body-text" id="readerBodyText">
+            <p class="reader-italic-intro">
+              Kamu tidak naik ke level tujuanmu.<br/>
+              Kamu turun ke level sistemmu.<br/>
+              <em>— James Clear</em>
+            </p>
+            <p>Kita sering berpikir bahwa sukses datang dari motivasi yang besar. Kenyataannya, motivasi bersifat sementara. Ia datang dan pergi. Mengandalkan motivasi ibarat mengandalkan cuaca — tidak bisa diprediksi dan tidak bisa dikendalikan.</p>
+            <p>Sistemlah yang bekerja. Sistem yang baik akan membawamu maju, bahkan ketika kamu tidak merasa termotivasi sekalipun.</p>
+
+            <div class="reader-highlight-box">
+              <div class="rhb-icon"><i class="fas fa-star"></i> Inti Utama</div>
+              <p>Fokuslah pada sistem, bukan motivasi. Bangun kebiasaan kecil yang konsisten, dan biarkan sistem bekerja untukmu.</p>
+            </div>
+
+            <p>Orang yang berhasil bukanlah orang yang paling berbakat, tetapi mereka yang paling konsisten menjalankan sistemnya setiap hari.</p>
+            <p>Bayangkan Anda ingin menurunkan berat badan. Jika Anda mengandalkan motivasi, maka Anda akan berolahraga ketika semangat membara dan berhenti ketika rasa malas menguasai. Tetapi jika Anda membangun sistem — misalnya, sepatu olahraga selalu ada di samping tempat tidur — maka kemungkinan besar Anda akan berolahraga meskipun tidak dalam mood yang baik.</p>
+            <p>Inilah kekuatan kebiasaan kecil: bukan tentang menjadi luar biasa dalam satu hari, tetapi tentang menjadi sedikit lebih baik setiap harinya. Satu persen lebih baik setiap hari selama satu tahun berarti Anda menjadi 37 kali lebih baik dari sebelumnya.</p>
+
+            <h3>Mengapa Sistem Lebih Kuat dari Tujuan?</h3>
+            <p>James Clear menjelaskan bahwa tujuan (goals) dan sistem memiliki perbedaan mendasar. Tujuan adalah tentang hasil yang ingin dicapai, sedangkan sistem adalah tentang proses yang mengarah ke hasil tersebut.</p>
+            <p>Paradoksnya: atlet yang kalah dalam lomba dan atlet yang menang seringkali memiliki tujuan yang sama — keduanya ingin menang. Perbedaannya ada pada sistem yang mereka jalankan. Sistem yang lebih baik menghasilkan kinerja yang lebih baik, terlepas dari apakah motivasi sedang tinggi atau rendah.</p>
+          </div>
+          <div class="reader-page-num" id="pageNum">114 / 320</div>
+        </div>
+        <div class="reader-pdf-area" id="readerPdfArea" style="display:none">
+          <iframe id="pdfViewer" title="Pembaca PDF"></iframe>
+        </div>
+      </div>
+
+      <!-- Next page arrow -->
+      <button class="reader-nav-arrow reader-nav-next" id="nextPage"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <!-- Bottom toolbar -->
+    <div class="reader-bottom-bar" id="readerBottomBar">
+      <button class="rbb-btn" id="btnViewGrid" title="Grid"><i class="fas fa-th-large"></i></button>
+      <button class="rbb-btn" id="btnViewSingle" title="Satu Halaman"><i class="fas fa-file"></i></button>
+      <div class="rbb-progress-slider">
+        <input type="range" id="pageSlider" min="1" max="320" value="114" class="rbb-slider"/>
+      </div>
+      <button class="rbb-btn" id="btnFirst" title="Awal"><i class="fas fa-step-backward"></i></button>
+      <button class="rbb-btn" id="btnPrevAudio" title="Mundur 10s"><i class="fas fa-undo"></i></button>
+      <button class="rbb-btn rbb-play" id="btnPlay" title="Play/Pause Audiobook"><i class="fas fa-play"></i></button>
+      <button class="rbb-btn" id="btnNextAudio" title="Maju 10s"><i class="fas fa-redo"></i></button>
+      <button class="rbb-btn" id="btnLast" title="Akhir"><i class="fas fa-step-forward"></i></button>
+      <button class="rbb-btn" id="btnTocBottom" title="Daftar Isi"><i class="fas fa-list"></i></button>
+      <div class="rbb-volume">
+        <i class="fas fa-volume-up"></i>
+        <input type="range" id="volumeSlider" min="0" max="100" value="70" class="rbb-slider rbb-vol-slider"/>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT SIDEBAR: TOC + Notes + Highlights -->
+  <aside class="reader-right-sidebar" id="readerRightSidebar">
+    <div class="rrs-tabs">
+      <button class="rrs-tab active" data-tab="toc">Daftar Isi</button>
+      <button class="rrs-tab" data-tab="bookmark">Bookmark</button>
+      <button class="rrs-tab" data-tab="catatan">Catatan</button>
+      <button class="rrs-tab" data-tab="sorotan">Sorotan</button>
+    </div>
+
+    <!-- TOC -->
+    <div class="rrs-content active" id="tabToc">
+      <div class="rrs-toc-list" id="tocList">
+        <div class="rrs-toc-item" data-page="1"><span>Pendahuluan</span><span class="rrs-toc-pg">1</span></div>
+        <div class="rrs-toc-item" data-page="15"><span>Bab 1. Kekuatan Kebiasaan Kecil</span><span class="rrs-toc-pg">15</span></div>
+        <div class="rrs-toc-item" data-page="35"><span>Bab 2. Identitas: Akar dari Perubahan</span><span class="rrs-toc-pg">35</span></div>
+        <div class="rrs-toc-item" data-page="55"><span>Bab 3. Empat Hukum Perubahan Perilaku</span><span class="rrs-toc-pg">55</span></div>
+        <div class="rrs-toc-item" data-page="75"><span>Bab 4. Jadikan Jelas</span><span class="rrs-toc-pg">75</span></div>
+        <div class="rrs-toc-item" data-page="93"><span>Bab 5. Jadikan Menarik</span><span class="rrs-toc-pg">93</span></div>
+        <div class="rrs-toc-item active" data-page="114"><span>Bab 6. Motivasi Adalah Mitos</span><span class="rrs-toc-pg">114</span></div>
+        <div class="rrs-toc-item" data-page="133"><span>Bab 7. Jadikan Mudah</span><span class="rrs-toc-pg">133</span></div>
+        <div class="rrs-toc-item" data-page="153"><span>Bab 8. Jadikan Memuaskan</span><span class="rrs-toc-pg">153</span></div>
+        <div class="rrs-toc-item" data-page="173"><span>Bab 9. Kebiasaan dan Lingkungan</span><span class="rrs-toc-pg">173</span></div>
+        <div class="rrs-toc-item" data-page="193"><span>Bab 10. Aturan Emas Perubahan Perilaku</span><span class="rrs-toc-pg">193</span></div>
+        <div class="rrs-toc-item" data-page="213"><span>Bab 11. Dari Kebiasaan ke Sistem</span><span class="rrs-toc-pg">213</span></div>
+        <div class="rrs-toc-item" data-page="233"><span>Bab 12. Review dan Refleksi</span><span class="rrs-toc-pg">233</span></div>
+        <div class="rrs-toc-item" data-page="253"><span>Penutup</span><span class="rrs-toc-pg">253</span></div>
+      </div>
+    </div>
+
+    <!-- Bookmarks -->
+    <div class="rrs-content" id="tabBookmark">
+      <div class="rrs-bm-list">
+        <div class="rrs-bm-item"><i class="fas fa-bookmark"></i><div><strong>Halaman 35</strong><span>Bab 2 — Identitas</span></div><span class="rrs-bm-del">×</span></div>
+        <div class="rrs-bm-item"><i class="fas fa-bookmark"></i><div><strong>Halaman 114</strong><span>Bab 6 — Motivasi Adalah Mitos</span></div><span class="rrs-bm-del">×</span></div>
+      </div>
+      <button class="rrs-add-btn" id="addBookmarkBtn"><i class="fas fa-plus"></i> Tambah Bookmark Halaman Ini</button>
+    </div>
+
+    <!-- Notes -->
+    <div class="rrs-content" id="tabCatatan">
+      <div class="rrs-quick-note">
+        <textarea placeholder="Tulis catatan tentang bagian yang sedang dibaca..." id="quickNoteInput" rows="4"></textarea>
+        <button class="rrs-note-save" id="saveNoteBtn"><i class="fas fa-save"></i> Simpan Catatan</button>
+      </div>
+      <div class="rrs-notes-list" id="notesList">
+        <div class="rrs-note-item"><div class="rrs-note-pg">Hal. 114</div><p>"Sistem yang baik bekerja bahkan saat motivasi rendah sekalipun."</p></div>
+      </div>
+    </div>
+
+    <!-- Highlights -->
+    <div class="rrs-content" id="tabSorotan">
+      <div class="rrs-hl-list">
+        <div class="rrs-hl-item hl-yellow"><p>"Kamu tidak naik ke level tujuanmu. Kamu turun ke level sistemmu."</p><span>Halaman 114</span></div>
+        <div class="rrs-hl-item hl-blue"><p>"Satu persen lebih baik setiap hari selama satu tahun berarti Anda menjadi 37 kali lebih baik."</p><span>Halaman 116</span></div>
+      </div>
+    </div>
+
+    <!-- Quick notes bottom section -->
+    <div class="rrs-bottom-section">
+      <div class="rrs-section-title">Catatan Cepat <button id="addQuickNoteBtn" style="background:none;border:none;color:#4F46E5;cursor:pointer;font-size:.85rem;"><i class="fas fa-plus"></i></button></div>
+      <textarea class="rrs-quick-input" placeholder="Tulis catatan tentang bagian yang sedang dibaca..."></textarea>
+    </div>
+  </aside>
+
+</div><!-- end reader-layout -->
+
+<!-- Font settings popup -->
+<div class="reader-popup" id="fontPopup" style="display:none;">
+  <div class="rp-title">Pengaturan Tampilan</div>
+  <div class="rp-row"><span>Ukuran Font</span>
+    <div class="rp-controls">
+      <button id="fontDecrease">A-</button>
+      <span id="fontSizeLabel">16px</span>
+      <button id="fontIncrease">A+</button>
+    </div>
+  </div>
+  <div class="rp-row"><span>Jenis Font</span>
+    <select id="fontFamily">
+      <option value="Inter">Inter (Sans-serif)</option>
+      <option value="Lora">Lora (Serif)</option>
+      <option value="Georgia">Georgia</option>
+      <option value="monospace">Monospace</option>
+    </select>
+  </div>
+  <div class="rp-row"><span>Line Spacing</span>
+    <input type="range" id="lineSpacing" min="1.4" max="2.5" step="0.1" value="1.85"/>
+  </div>
+  <div class="rp-row"><span>Lebar Konten</span>
+    <input type="range" id="contentWidth" min="500" max="900" step="50" value="680"/>
+  </div>
+  <div class="rp-themes">
+    <button class="rp-theme" data-theme="light" title="Terang">☀️ Terang</button>
+    <button class="rp-theme" data-theme="sepia" title="Sepia">📜 Sepia</button>
+    <button class="rp-theme" data-theme="dark" title="Gelap">🌙 Gelap</button>
+  </div>
+</div>
+
+<script src="baca-buku.js"></script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+/* ===== KATALOG PAGE CSS ===== */
+
+/* ---- NAVBAR extras (notif, avatar) ---- */
+.nav-search-kbd{
+  font-size:.65rem;color:#9CA3AF;background:#F3F4F6;
+  border:1px solid #E5E7EB;border-radius:4px;padding:1px 5px;margin-left:4px;
+}
+.nav-search input{width:180px;}
+.nav-notif{
+  position:relative;background:#F9FAFB;border:1px solid #E5E7EB;
+  border-radius:8px;width:34px;height:34px;display:flex;
+  align-items:center;justify-content:center;font-size:.85rem;color:#6B7280;
+}
+.notif-dot{
+  position:absolute;top:6px;right:6px;
+  width:7px;height:7px;border-radius:50%;
+  background:#4F46E5;border:1.5px solid #fff;
+}
+.nav-avatar{
+  width:34px;height:34px;border-radius:8px;
+  background:#4F46E5;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;cursor:pointer;
+}
+
+/* ---- KATALOG WRAP (3-column layout) ---- */
+.katalog-wrap{
+  display:grid;
+  grid-template-columns:220px 1fr 220px;
+  gap:0;
+  max-width:1440px;margin:0 auto;
+  padding:0;
+  background:#F9FAFB;
+  min-height:80vh;
+}
+
+/* ---- FILTER SIDEBAR ---- */
+.filter-sidebar{
+  background:#fff;border-right:1px solid #E5E7EB;
+  padding:20px 16px;
+  position:sticky;top:56px;
+  height:calc(100vh - 56px);
+  overflow-y:auto;
+}
+.filter-sidebar::-webkit-scrollbar{width:4px}
+.filter-sidebar::-webkit-scrollbar-thumb{background:#E5E7EB;border-radius:2px}
+
+.filter-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;
+}
+.filter-title{font-size:.9rem;font-weight:700;color:#111827}
+.filter-reset{
+  background:none;border:none;color:#4F46E5;
+  font-size:.78rem;font-weight:600;cursor:pointer;
+  padding:0;transition:opacity .15s;
+}
+.filter-reset:hover{opacity:.7}
+
+.filter-section{
+  border-bottom:1px solid #F3F4F6;padding-bottom:14px;margin-bottom:14px;
+}
+.filter-section:last-child{border-bottom:none}
+
+.filter-section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:10px;
+}
+.filter-section-head>span{font-size:.82rem;font-weight:700;color:#374151}
+.filter-see-all{font-size:.72rem;color:#4F46E5;font-weight:500}
+.filter-see-all:hover{text-decoration:underline}
+
+.fcheck{
+  display:flex;align-items:center;gap:8px;
+  padding:4px 0;cursor:pointer;font-size:.78rem;color:#4B5563;
+  position:relative;
+}
+.fcheck input{display:none}
+.fcheck-box{
+  width:15px;height:15px;border:1.5px solid #D1D5DB;border-radius:4px;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;background:#fff;
+}
+.fcheck input:checked + .fcheck-box{
+  background:#4F46E5;border-color:#4F46E5;
+}
+.fcheck input:checked + .fcheck-box::after{
+  content:'✓';font-size:.6rem;color:#fff;font-weight:700;line-height:1;
+}
+.fcheck-all{font-weight:600;color:#111827}
+.fcheck-count{margin-left:auto;font-size:.68rem;color:#9CA3AF}
+
+.filter-more{
+  background:none;border:none;color:#4F46E5;
+  font-size:.73rem;font-weight:500;cursor:pointer;
+  padding:4px 0;transition:opacity .15s;
+}
+.filter-more:hover{opacity:.7}
+
+/* Range slider */
+.filter-range-wrap{
+  position:relative;height:28px;margin-bottom:6px;
+}
+.filter-range{
+  -webkit-appearance:none;width:100%;height:4px;
+  background:#E5E7EB;border-radius:2px;outline:none;
+  position:absolute;top:50%;transform:translateY(-50%);
+  pointer-events:all;cursor:pointer;
+}
+.filter-range::-webkit-slider-thumb{
+  -webkit-appearance:none;width:14px;height:14px;
+  border-radius:50%;background:#4F46E5;cursor:pointer;
+  box-shadow:0 1px 4px rgba(79,70,229,0.4);
+}
+.filter-range-labels{
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+  font-size:.73rem;color:#6B7280;
+}
+.filter-range-labels span:first-child,.filter-range-labels span:last-child{
+  background:#F3F4F6;border:1px solid #E5E7EB;border-radius:5px;
+  padding:3px 8px;font-weight:600;color:#374151;min-width:50px;text-align:center;
+}
+
+/* Publisher search */
+.filter-search-pub{
+  display:flex;align-items:center;gap:7px;
+  background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;
+  padding:7px 10px;
+}
+.filter-search-pub i{font-size:.72rem;color:#9CA3AF}
+.filter-search-pub input{
+  border:none;background:transparent;outline:none;
+  font-size:.78rem;color:#374151;width:100%;font-family:inherit;
+}
+
+/* ---- KATALOG MAIN ---- */
+.katalog-main{
+  padding:24px 20px;
+  min-width:0;
+}
+
+/* Page header */
+.katalog-page-head{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  margin-bottom:18px;gap:16px;
+}
+.katalog-page-title{font-size:1.55rem;font-weight:800;color:#111827;margin-bottom:5px}
+.katalog-page-desc{font-size:.82rem;color:#6B7280;line-height:1.6;max-width:520px}
+.katalog-total-card{
+  display:flex;align-items:center;gap:14px;
+  background:#fff;border:1px solid #E5E7EB;border-radius:14px;
+  padding:14px 18px;flex-shrink:0;
+  box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+.katalog-total-label{font-size:.7rem;color:#6B7280;display:block;margin-bottom:2px}
+.katalog-total-num{font-size:1.6rem;font-weight:900;color:#111827;line-height:1.1}
+.katalog-total-sub{font-size:.7rem;color:#6B7280}
+.katalog-total-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:#EEF2FF;color:#4F46E5;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+}
+
+/* Search bar */
+.katalog-search-bar{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+}
+.ksearch-input-wrap{
+  flex:1;display:flex;align-items:center;gap:9px;
+  background:#fff;border:1.5px solid #E5E7EB;border-radius:10px;
+  padding:10px 14px;transition:border-color .18s;
+}
+.ksearch-input-wrap:focus-within{border-color:#4F46E5;box-shadow:0 0 0 3px rgba(79,70,229,0.08)}
+.ksearch-input-wrap i{color:#9CA3AF;font-size:.82rem;flex-shrink:0}
+.ksearch-input-wrap input{
+  border:none;background:transparent;outline:none;
+  font-size:.86rem;color:#111827;width:100%;font-family:inherit;
+}
+.ksearch-btn{
+  display:flex;align-items:center;gap:7px;
+  background:#4F46E5;color:#fff;border:none;
+  border-radius:10px;padding:10px 20px;
+  font-size:.85rem;font-weight:600;
+  transition:background .18s;white-space:nowrap;
+}
+.ksearch-btn:hover{background:#4338CA}
+.ksearch-advanced{
+  display:flex;align-items:center;gap:6px;
+  background:#fff;color:#374151;border:1.5px solid #E5E7EB;
+  border-radius:10px;padding:10px 14px;
+  font-size:.82rem;font-weight:500;white-space:nowrap;
+  transition:all .18s;
+}
+.ksearch-advanced:hover{border-color:#4F46E5;color:#4F46E5}
+.ksearch-advanced .fa-chevron-down{font-size:.6rem}
+
+/* Category tabs */
+.kcat-tabs{
+  display:flex;align-items:center;gap:8px;
+  flex-wrap:wrap;margin-bottom:16px;
+}
+.kcat-tab{
+  display:flex;align-items:center;gap:6px;
+  background:#fff;border:1.5px solid #E5E7EB;
+  border-radius:9px;padding:7px 14px;
+  font-size:.78rem;font-weight:500;color:#6B7280;
+  transition:all .18s;cursor:pointer;
+}
+.kcat-tab:hover{border-color:#4F46E5;color:#4F46E5;background:#EEF2FF}
+.kcat-tab.active{
+  background:#4F46E5;color:#fff;border-color:#4F46E5;
+  font-weight:600;
+}
+.kcat-tab.active .kcat-count{
+  background:rgba(255,255,255,0.2);color:#fff;
+}
+.kcat-count{
+  background:#F3F4F6;color:#9CA3AF;
+  border-radius:5px;padding:1px 6px;
+  font-size:.68rem;font-weight:600;
+}
+.kcat-more i{font-size:.75rem}
+
+/* Toolbar */
+.ktoolbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:14px;
+  padding:10px 14px;background:#fff;border:1px solid #E5E7EB;border-radius:10px;
+}
+.ktoolbar-results{font-size:.8rem;color:#6B7280}
+.ktoolbar-results strong{color:#111827;font-weight:700}
+.ktoolbar-right{display:flex;align-items:center;gap:10px}
+.ktoolbar-sort{display:flex;align-items:center;gap:6px;font-size:.78rem;color:#6B7280}
+.ktoolbar-sort select{
+  border:1px solid #E5E7EB;border-radius:7px;
+  padding:4px 8px;font-size:.78rem;color:#374151;
+  outline:none;cursor:pointer;background:#fff;font-family:inherit;
+}
+.ktoolbar-label{font-size:.75rem;color:#9CA3AF}
+.kview-btn{
+  width:30px;height:30px;border:1px solid #E5E7EB;background:#fff;
+  border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;color:#9CA3AF;cursor:pointer;transition:all .15s;
+}
+.kview-btn.active,.kview-btn:hover{background:#EEF2FF;color:#4F46E5;border-color:#4F46E5}
+
+/* Books grid */
+.kbooks-grid{
+  display:grid;grid-template-columns:repeat(6,1fr);
+  gap:12px;margin-bottom:12px;
+}
+.kbook-card{
+  background:#fff;border-radius:12px;overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,0.06);
+  position:relative;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+.kbook-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(79,70,229,0.14)}
+
+.kbook-badge{
+  position:absolute;top:7px;left:7px;z-index:3;
+  font-size:.56rem;font-weight:700;padding:2px 7px;
+  border-radius:4px;color:#fff;letter-spacing:.2px;
+}
+.kb-baru{background:#EF4444}
+.kb-gratis{background:#10B981}
+.kb-populer{background:#4F46E5}
+.kb-editors{background:#F59E0B}
+.kb-rekom{background:#8B5CF6}
+
+.kbook-cover{
+  height:140px;display:flex;align-items:center;justify-content:center;padding:12px;
+}
+.kbook-cover-inner{text-align:center;width:100%}
+.kbook-icon{font-size:1.8rem;margin-bottom:4px}
+.kbook-cover-title{
+  font-size:.72rem;font-weight:700;color:rgba(255,255,255,.92);line-height:1.3;
+}
+.kbook-cover-bigtitle{
+  font-size:1.1rem;font-weight:900;color:#fff;line-height:1.2;margin-bottom:3px;
+}
+.kbook-cover-auth{font-size:.6rem;color:rgba(255,255,255,.7)}
+
+.kbook-info{padding:8px 9px 10px;position:relative}
+.kbook-info h3{
+  font-size:.75rem;font-weight:700;color:#111827;
+  margin-bottom:2px;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.kbook-author{font-size:.66rem;color:#6B7280;margin-bottom:5px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.kbook-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px}
+.kbook-tag{
+  font-size:.58rem;background:#EEF2FF;color:#4F46E5;
+  border-radius:4px;padding:1px 5px;font-weight:500;
+}
+.kbook-format{
+  font-size:.58rem;background:#F3F4F6;color:#6B7280;
+  border-radius:4px;padding:1px 5px;font-weight:500;
+}
+.kbook-meta{display:flex;align-items:center;gap:8px}
+.kbook-rating{
+  display:flex;align-items:center;gap:3px;
+  font-size:.7rem;font-weight:700;color:#111827;
+}
+.kbook-rating .fa-star{color:#F59E0B;font-size:.65rem}
+.kbook-reads{font-size:.65rem;color:#9CA3AF;display:flex;align-items:center;gap:3px}
+.kbook-menu-btn{
+  position:absolute;top:8px;right:7px;
+  background:none;border:none;color:#D1D5DB;
+  font-size:.75rem;cursor:pointer;padding:2px;
+  border-radius:4px;transition:all .15s;
+}
+.kbook-menu-btn:hover{background:#F3F4F6;color:#6B7280}
+
+/* Pagination */
+.kpagination{
+  display:flex;align-items:center;gap:6px;
+  justify-content:center;padding:20px 0 8px;
+}
+.kpage-btn{
+  width:34px;height:34px;border:1.5px solid #E5E7EB;
+  background:#fff;border-radius:8px;
+  font-size:.8rem;font-weight:500;color:#374151;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+}
+.kpage-btn:hover,.kpage-btn.active{
+  background:#4F46E5;color:#fff;border-color:#4F46E5;
+}
+.kpage-btn:disabled{opacity:.4;pointer-events:none}
+.kpage-dots{font-size:.85rem;color:#9CA3AF;padding:0 2px}
+
+/* ---- RIGHT SIDEBAR ---- */
+.katalog-right-sidebar{
+  background:#fff;border-left:1px solid #E5E7EB;
+  padding:20px 14px;
+  position:sticky;top:56px;
+  height:calc(100vh - 56px);
+  overflow-y:auto;
+}
+.katalog-right-sidebar::-webkit-scrollbar{width:4px}
+.katalog-right-sidebar::-webkit-scrollbar-thumb{background:#E5E7EB;border-radius:2px}
+
+.krs-card{margin-bottom:20px}
+.krs-card-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:12px;
+}
+.krs-card-head h4{font-size:.84rem;font-weight:700;color:#111827}
+.krs-see-all{font-size:.72rem;color:#4F46E5;font-weight:500}
+.krs-see-all:hover{text-decoration:underline}
+
+/* Kategori populer list */
+.kpop-list{display:flex;flex-direction:column;gap:6px}
+.kpop-item{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 10px;background:#F9FAFB;border-radius:8px;
+  cursor:pointer;transition:background .15s;
+}
+.kpop-item:hover{background:#EEF2FF}
+.kpop-num{
+  width:20px;height:20px;border-radius:6px;
+  background:#4F46E5;color:#fff;font-size:.62rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.kpop-item:nth-child(2) .kpop-num{background:#7C3AED}
+.kpop-item:nth-child(3) .kpop-num{background:#2563EB}
+.kpop-item:nth-child(4) .kpop-num{background:#059669}
+.kpop-item:nth-child(5) .kpop-num{background:#D97706}
+.kpop-name{flex:1;font-size:.77rem;font-weight:500;color:#374151}
+.kpop-count{font-size:.68rem;color:#9CA3AF}
+
+/* Rekomendasi list */
+.kreko-list{display:flex;flex-direction:column;gap:10px}
+.kreko-item{display:flex;gap:10px;align-items:center;cursor:pointer;padding:4px;border-radius:8px;transition:background .15s}
+.kreko-item:hover{background:#F9FAFB}
+.kreko-cover{
+  width:38px;height:50px;border-radius:5px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;padding:3px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.15);
+}
+.kreko-info{flex:1;min-width:0}
+.kreko-info strong{display:block;font-size:.75rem;font-weight:700;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kreko-info>span{font-size:.66rem;color:#6B7280;display:block;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kreko-meta{display:flex;align-items:center;gap:5px}
+.kreko-rating{font-size:.67rem;font-weight:600;color:#111827;display:flex;align-items:center;gap:2px}
+.kreko-rating .fa-star{color:#F59E0B;font-size:.6rem}
+.kreko-fmt{font-size:.6rem;background:#F3F4F6;color:#6B7280;border-radius:3px;padding:1px 4px}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width:1200px){
+  .katalog-wrap{grid-template-columns:200px 1fr 200px}
+  .kbooks-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:960px){
+  .katalog-wrap{grid-template-columns:180px 1fr}
+  .katalog-right-sidebar{display:none}
+  .kbooks-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:680px){
+  .katalog-wrap{grid-template-columns:1fr}
+  .filter-sidebar{display:none}
+  .kbooks-grid{grid-template-columns:repeat(2,1fr)}
+}

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Buku - Vorynex Library</title>
+  <link rel="stylesheet" href="upload-buku.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="ub-navbar">
+  <div class="ub-nav-inner">
+    <div class="ub-logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="7" fill="#4F46E5"/><path d="M7 8h4v12H7zM13 8h4l4 6-4 6h-4V8z" fill="white"/></svg>
+      <div><span class="ub-logo-name">Vorynex Library</span><span class="ub-logo-sub">Baca, Belajar, Bertumbuh.</span></div>
+    </div>
+    <div class="ub-nav-right">
+      <div class="ub-nav-search"><i class="fas fa-search"></i><input type="text" placeholder="Cari buku, penulis, topik..."/><span class="ub-kbd">Ctrl+K</span></div>
+      <button class="ub-nav-btn"><i class="fas fa-moon"></i></button>
+      <button class="ub-nav-btn ub-notif"><i class="fas fa-bell"></i><span class="ub-notif-dot"></span></button>
+      <div class="ub-avatar">MN <i class="fas fa-chevron-down" style="font-size:.55rem;"></i></div>
+    </div>
+  </div>
+</nav>
+
+<!-- LAYOUT -->
+<div class="ub-layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="ub-sidebar">
+    <nav class="ub-side-nav">
+      <a href="index.html" class="ub-nav-item"><i class="fas fa-home"></i> Beranda</a>
+      <a href="katalog.html" class="ub-nav-item"><i class="fas fa-book"></i> Katalog Buku</a>
+      <a href="kategori.html" class="ub-nav-item"><i class="fas fa-th-large"></i> Kategori</a>
+      <a href="koleksi-digital.html" class="ub-nav-item"><i class="fas fa-layer-group"></i> Koleksi Digital</a>
+      <a href="rak-saya.html" class="ub-nav-item"><i class="fas fa-bookmark"></i> Rak Saya</a>
+      <a href="ai-library.html" class="ub-nav-item"><i class="fas fa-robot"></i> AI Library</a>
+      <a href="komunitas.html" class="ub-nav-item"><i class="fas fa-users"></i> Komunitas</a>
+      <a href="upload-buku.html" class="ub-nav-item active"><i class="fas fa-cloud-upload-alt"></i> Upload Buku</a>
+      <a href="bantuan.html" class="ub-nav-item"><i class="fas fa-question-circle"></i> Bantuan</a>
+    </nav>
+
+    <div class="ub-side-divider"></div>
+
+    <!-- Storage section -->
+    <div class="ub-storage-section">
+      <div class="ub-storage-label">Penyimpanan Saya</div>
+      <div class="ub-storage-info">
+        <i class="fas fa-cloud"></i>
+        <span id="storageText">2.45 GB / 10 GB</span>
+      </div>
+      <div class="ub-storage-bar-wrap">
+        <div class="ub-storage-bar"><div class="ub-storage-fill" id="storageFill" style="width:24.5%"></div></div>
+      </div>
+      <div class="ub-storage-pct" id="storagePct">24% digunakan</div>
+      <button class="ub-upgrade-btn"><i class="fas fa-crown"></i> Upgrade Storage</button>
+    </div>
+
+    <div class="ub-side-divider"></div>
+
+    <!-- Motivational card -->
+    <div class="ub-side-promo">
+      <div class="ub-side-promo-ico"><i class="fas fa-book-open"></i></div>
+      <strong>Bagikan Ilmu Anda</strong>
+      <p>Setiap buku yang Anda bagikan bisa memberi manfaat untuk banyak orang.</p>
+      <button class="ub-side-promo-btn" id="btnSideUpload">Mulai Upload</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="ub-main">
+    <div class="ub-page-header">
+      <div>
+        <h1 class="ub-page-title">Upload Buku</h1>
+        <p class="ub-page-desc">Bagikan ilmu, sebarkan manfaat.</p>
+      </div>
+    </div>
+
+    <!-- Stepper -->
+    <div class="ub-stepper">
+      <div class="ub-step active" id="step1btn">
+        <div class="ub-step-num">1</div>
+        <div class="ub-step-info"><span>Upload File</span><small>Pilih file buku</small></div>
+      </div>
+      <div class="ub-step-line"></div>
+      <div class="ub-step" id="step2btn">
+        <div class="ub-step-num">2</div>
+        <div class="ub-step-info"><span>Informasi Buku</span><small>Lengkapi detail</small></div>
+      </div>
+      <div class="ub-step-line"></div>
+      <div class="ub-step" id="step3btn">
+        <div class="ub-step-num">3</div>
+        <div class="ub-step-info"><span>Kategori &amp; Tag</span><small>Pilih kategori</small></div>
+      </div>
+      <div class="ub-step-line"></div>
+      <div class="ub-step" id="step4btn">
+        <div class="ub-step-num">4</div>
+        <div class="ub-step-info"><span>Tinjau &amp; Publikasi</span><small>Selesai</small></div>
+      </div>
+    </div>
+
+    <!-- STEP 1: Upload area -->
+    <div class="ub-step-content active" id="stepContent1">
+      <div class="ub-upload-zone" id="uploadZone">
+        <div class="ub-upload-icons">
+          <div class="ub-fmt-badge pdf">PDF</div>
+          <div class="ub-cloud-ico"><i class="fas fa-cloud-upload-alt"></i></div>
+          <div class="ub-fmt-badge epub">EPUB</div>
+        </div>
+        <h3>Upload file buku Anda</h3>
+        <p>Drag &amp; drop file ke sini atau klik tombol di bawah</p>
+        <input type="file" id="bookFileInput" accept=".pdf,.epub,.mobi,.azw3,.docx,.txt" style="display:none"/>
+        <button class="ub-pick-btn" id="btnPickFile"><i class="fas fa-upload"></i> Pilih File dari Perangkat</button>
+        <div class="ub-zone-meta">
+          <span>Format yang didukung: PDF, EPUB, MOBI, AZW3</span>
+          <span>Ukuran maksimal file: 100 MB</span>
+        </div>
+      </div>
+      <!-- File selected preview -->
+      <div class="ub-file-preview" id="filePreview" style="display:none">
+        <div class="ub-fp-icon"><i class="fas fa-file-pdf"></i></div>
+        <div class="ub-fp-info">
+          <strong id="fpName">filename.pdf</strong>
+          <span id="fpMeta">2.4 MB · PDF</span>
+          <div class="ub-fp-progress">
+            <div class="ub-fp-bar" id="fpBar"></div>
+          </div>
+          <span id="fpStatus" class="ub-fp-status">Mengupload...</span>
+        </div>
+        <button class="ub-fp-remove" id="fpRemove">×</button>
+      </div>
+      <div class="ub-step-nav">
+        <span></span>
+        <button class="ub-next-btn" id="goStep2" disabled>Lanjut: Informasi Buku <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Book info -->
+    <div class="ub-step-content" id="stepContent2">
+      <div class="ub-form-grid">
+        <div class="ub-form-group ub-full">
+          <label>Judul Buku <span class="ub-req">*</span></label>
+          <input type="text" id="bookTitle" placeholder="Masukkan judul buku"/>
+        </div>
+        <div class="ub-form-group">
+          <label>Nama Penulis <span class="ub-req">*</span></label>
+          <input type="text" id="bookAuthor" placeholder="Nama lengkap penulis"/>
+        </div>
+        <div class="ub-form-group">
+          <label>Penerbit</label>
+          <input type="text" id="bookPublisher" placeholder="Nama penerbit"/>
+        </div>
+        <div class="ub-form-group">
+          <label>Tahun Terbit</label>
+          <input type="number" id="bookYear" placeholder="2024" min="1000" max="2025"/>
+        </div>
+        <div class="ub-form-group">
+          <label>Bahasa <span class="ub-req">*</span></label>
+          <select id="bookLang">
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ar">Bahasa Arab</option>
+            <option value="en">Bahasa Inggris</option>
+            <option value="other">Lainnya</option>
+          </select>
+        </div>
+        <div class="ub-form-group">
+          <label>ISBN</label>
+          <input type="text" id="bookISBN" placeholder="978-xxx-xxx-xxx-x"/>
+        </div>
+        <div class="ub-form-group ub-full">
+          <label>Deskripsi / Sinopsis</label>
+          <textarea id="bookDesc" rows="4" placeholder="Tulis deskripsi singkat tentang buku ini..."></textarea>
+        </div>
+        <div class="ub-form-group">
+          <label>Upload Cover Buku</label>
+          <div class="ub-cover-upload" id="coverUpload">
+            <i class="fas fa-image"></i>
+            <span>Klik untuk upload cover</span>
+            <input type="file" id="coverInput" accept="image/*" style="display:none"/>
+          </div>
+        </div>
+        <div class="ub-form-group">
+          <label>Preview Cover</label>
+          <div class="ub-cover-preview" id="coverPreview">
+            <div class="ub-cover-placeholder"><i class="fas fa-book"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="ub-step-nav">
+        <button class="ub-prev-btn" id="backStep1"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <button class="ub-next-btn" id="goStep3">Lanjut: Kategori &amp; Tag <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Category & Tags -->
+    <div class="ub-step-content" id="stepContent3">
+      <div class="ub-form-group ub-full">
+        <label>Kategori Utama <span class="ub-req">*</span></label>
+        <div class="ub-cat-grid" id="catGrid">
+          <div class="ub-cat-btn" data-cat="agama"><i class="fas fa-mosque"></i> Agama</div>
+          <div class="ub-cat-btn" data-cat="pendidikan"><i class="fas fa-graduation-cap"></i> Pendidikan</div>
+          <div class="ub-cat-btn" data-cat="teknologi"><i class="fas fa-laptop-code"></i> Teknologi</div>
+          <div class="ub-cat-btn" data-cat="sains"><i class="fas fa-atom"></i> Sains</div>
+          <div class="ub-cat-btn" data-cat="hukum"><i class="fas fa-gavel"></i> Hukum</div>
+          <div class="ub-cat-btn" data-cat="bisnis"><i class="fas fa-chart-line"></i> Bisnis</div>
+          <div class="ub-cat-btn" data-cat="sastra"><i class="fas fa-pen-nib"></i> Sastra</div>
+          <div class="ub-cat-btn" data-cat="sejarah"><i class="fas fa-landmark"></i> Sejarah</div>
+          <div class="ub-cat-btn" data-cat="psikologi"><i class="fas fa-brain"></i> Psikologi</div>
+          <div class="ub-cat-btn" data-cat="lainnya"><i class="fas fa-ellipsis-h"></i> Lainnya</div>
+        </div>
+      </div>
+      <div class="ub-form-group ub-full">
+        <label>Lisensi</label>
+        <select id="bookLicense">
+          <option value="cc0">Creative Commons 0 (Domain Publik)</option>
+          <option value="ccby">CC BY — Atribusi</option>
+          <option value="ccbysa">CC BY-SA — Atribusi-BerbagiSerupa</option>
+          <option value="openaccess">Open Access</option>
+          <option value="freeuse">Bebas Digunakan untuk Pendidikan</option>
+          <option value="personal">Koleksi Pribadi (tidak dipublikasikan)</option>
+        </select>
+      </div>
+      <div class="ub-form-group ub-full">
+        <label>Tags (opsional)</label>
+        <div class="ub-tag-input-wrap">
+          <input type="text" id="tagInput" placeholder="Tambah tag lalu tekan Enter..."/>
+        </div>
+        <div class="ub-tags-list" id="tagsList">
+          <span class="ub-tag-item">kebiasaan<span class="ub-tag-rm">×</span></span>
+          <span class="ub-tag-item">produktivitas<span class="ub-tag-rm">×</span></span>
+        </div>
+      </div>
+      <div class="ub-form-group ub-full">
+        <label class="ub-check-label">
+          <input type="checkbox" id="checkRights"/>
+          <span>Saya menyatakan memiliki hak untuk mengupload konten ini dan tidak melanggar hak cipta pihak lain.</span>
+        </label>
+      </div>
+      <div class="ub-step-nav">
+        <button class="ub-prev-btn" id="backStep2"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <button class="ub-next-btn" id="goStep4">Tinjau &amp; Publikasi <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Review & Publish -->
+    <div class="ub-step-content" id="stepContent4">
+      <div class="ub-review-layout">
+        <div class="ub-review-left">
+          <h3>Tinjau Informasi Buku</h3>
+          <div class="ub-review-card" id="reviewCard">
+            <div class="ub-rv-row"><span>Judul</span><strong id="rvTitle">—</strong></div>
+            <div class="ub-rv-row"><span>Penulis</span><strong id="rvAuthor">—</strong></div>
+            <div class="ub-rv-row"><span>Penerbit</span><strong id="rvPub">—</strong></div>
+            <div class="ub-rv-row"><span>Tahun</span><strong id="rvYear">—</strong></div>
+            <div class="ub-rv-row"><span>Bahasa</span><strong id="rvLang">—</strong></div>
+            <div class="ub-rv-row"><span>Format File</span><strong id="rvFormat">—</strong></div>
+          </div>
+        </div>
+        <div class="ub-review-right">
+          <div class="ub-publish-options">
+            <h4>Opsi Publikasi</h4>
+            <label class="ub-radio-label"><input type="radio" name="pubType" value="public" checked/> <i class="fas fa-globe"></i> Publik — Tersedia untuk semua pengguna</label>
+            <label class="ub-radio-label"><input type="radio" name="pubType" value="private"/> <i class="fas fa-lock"></i> Privat — Hanya untuk saya</label>
+            <label class="ub-radio-label"><input type="radio" name="pubType" value="unlisted"/> <i class="fas fa-link"></i> Unlisted — Hanya yang punya tautan</label>
+          </div>
+          <button class="ub-publish-btn" id="btnPublish"><i class="fas fa-check"></i> Publikasikan Buku</button>
+        </div>
+      </div>
+      <div class="ub-step-nav">
+        <button class="ub-prev-btn" id="backStep3"><i class="fas fa-arrow-left"></i> Kembali</button>
+      </div>
+    </div>
+
+    <!-- Recent uploads -->
+    <div class="ub-recent-section">
+      <h3 class="ub-recent-title">Upload Terbaru</h3>
+      <div class="ub-recent-list" id="recentList">
+        <div class="ub-recent-item">
+          <div class="ub-ri-icon pdf"><i class="fas fa-file-pdf"></i></div>
+          <div class="ub-ri-info">
+            <strong>Atomic Habits - James Clear.pdf</strong>
+            <span>2.4 MB · PDF</span>
+          </div>
+          <span class="ub-ri-status ok"><i class="fas fa-check-circle"></i> Berhasil</span>
+          <span class="ub-ri-time">2 menit yang lalu</span>
+          <button class="ub-ri-more"><i class="fas fa-ellipsis-v"></i></button>
+        </div>
+        <div class="ub-recent-item">
+          <div class="ub-ri-icon epub"><i class="fas fa-file-alt"></i></div>
+          <div class="ub-ri-info">
+            <strong>Sapiens - Yuval Noah Harari.epub</strong>
+            <span>1.8 MB · EPUB</span>
+          </div>
+          <span class="ub-ri-status ok"><i class="fas fa-check-circle"></i> Berhasil</span>
+          <span class="ub-ri-time">1 jam yang lalu</span>
+          <button class="ub-ri-more"><i class="fas fa-ellipsis-v"></i></button>
+        </div>
+        <div class="ub-recent-item">
+          <div class="ub-ri-icon pdf"><i class="fas fa-file-pdf"></i></div>
+          <div class="ub-ri-info">
+            <strong>Deep Work - Cal Newport.pdf</strong>
+            <span>3.1 MB · PDF</span>
+          </div>
+          <span class="ub-ri-status ok"><i class="fas fa-check-circle"></i> Berhasil</span>
+          <span class="ub-ri-time">3 jam yang lalu</span>
+          <button class="ub-ri-more"><i class="fas fa-ellipsis-v"></i></button>
+        </div>
+      </div>
+      <a href="#" class="ub-see-all">Lihat Semua Upload <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Bottom stats -->
+    <div class="ub-bottom-stats">
+      <div class="ub-bs-left">
+        <div class="ub-bs-ico"><i class="fas fa-book-open"></i></div>
+        <div>
+          <strong>Terima kasih telah berbagi ilmu!</strong>
+          <p>Setiap buku yang Anda upload, bisa membantu ribuan pembaca untuk belajar dan tumbuh.</p>
+        </div>
+      </div>
+      <div class="ub-bs-right">
+        <div class="ub-bs-stat"><strong id="statUploads">128</strong><span>Total Upload</span></div>
+        <div class="ub-bs-stat"><strong id="statDownloads">12.5K</strong><span>Total Diunduh</span></div>
+        <div class="ub-bs-stat"><strong id="statReaders">4.8K</strong><span>Pembaca Terbantu</span></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="ub-right-sidebar">
+    <!-- Tips -->
+    <div class="ub-rs-card">
+      <div class="ub-rs-title"><i class="fas fa-lightbulb" style="color:#F59E0B;"></i> Tips Upload</div>
+      <div class="ub-tips-list">
+        <div class="ub-tip-item"><i class="fas fa-file-pdf"></i><span>Pastikan file dalam format yang didukung (PDF, EPUB, MOBI, AZW3).</span></div>
+        <div class="ub-tip-item"><i class="fas fa-image"></i><span>Gunakan cover buku yang jelas dan menarik untuk meningkatkan minat baca.</span></div>
+        <div class="ub-tip-item"><i class="fas fa-info-circle"></i><span>Lengkapi informasi buku agar mudah ditemukan oleh pembaca lain.</span></div>
+        <div class="ub-tip-item"><i class="fas fa-shield-alt"></i><span>Hindari upload konten yang melanggar hak cipta atau bersifat ilegal.</span></div>
+      </div>
+    </div>
+
+    <!-- Policy -->
+    <div class="ub-rs-card">
+      <div class="ub-rs-title"><i class="fas fa-shield-alt" style="color:#16A34A;"></i> Kebijakan Upload</div>
+      <p class="ub-rs-desc">Dengan mengupload buku, Anda setuju untuk mematuhi kebijakan komunitas Vorynex Library.</p>
+      <a href="disclaimer.html" class="ub-rs-link">Lihat Kebijakan <i class="fas fa-external-link-alt"></i></a>
+    </div>
+
+    <!-- Storage ring -->
+    <div class="ub-rs-card">
+      <div class="ub-rs-title">Ringkasan Penyimpanan</div>
+      <div class="ub-storage-ring-wrap">
+        <svg class="ub-ring-svg" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#E5E7EB" stroke-width="10"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#4F46E5" stroke-width="10"
+            stroke-dasharray="251.2" stroke-dashoffset="191" stroke-linecap="round"
+            transform="rotate(-90 50 50)" id="storageRingFill"/>
+          <text x="50" y="47" text-anchor="middle" class="ub-ring-pct" id="ringPct">24%</text>
+          <text x="50" y="59" text-anchor="middle" class="ub-ring-sub">digunakan</text>
+        </svg>
+        <div class="ub-ring-legend">
+          <div class="ub-rl-item"><span class="ub-rl-dot used"></span> Digunakan <strong>2.45 GB</strong></div>
+          <div class="ub-rl-item"><span class="ub-rl-dot free"></span> Tersedia <strong>7.55 GB</strong></div>
+        </div>
+      </div>
+      <button class="ub-manage-btn">Kelola Penyimpanan</button>
+    </div>
+  </aside>
+
+</div><!-- end ub-layout -->
+
+<!-- Success Modal -->
+<div class="ub-modal-overlay" id="successModal" style="display:none;">
+  <div class="ub-modal">
+    <div class="ub-modal-ico"><i class="fas fa-check-circle"></i></div>
+    <h3>Buku Berhasil Dipublikasikan!</h3>
+    <p>Buku Anda kini tersedia di koleksi Vorynex Library dan dapat diakses oleh semua pengguna.</p>
+    <div class="ub-modal-btns">
+      <a href="baca-buku.html" class="ub-modal-btn-primary">Baca Sekarang</a>
+      <button class="ub-modal-btn-outline" id="closeModal">Upload Buku Lain</button>
+    </div>
+  </div>
+</div>
+
+<script src="upload-buku.js"></script>
+</body>
+</html>

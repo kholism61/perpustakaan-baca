@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kategori - Vorynex Library</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="kategori.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="7" fill="#4F46E5"/>
+          <path d="M7 8h4v12H7zM13 8h4l4 6-4 6h-4V8z" fill="white"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Vorynex Library</span>
+        <span class="nav-logo-sub">Baca, Belajar, Bertumbuh.</span>
+      </div>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Beranda</a></li>
+      <li><a href="katalog.html" class="nav-link">Katalog Buku</a></li>
+      <li><a href="kategori.html" class="nav-link active">Kategori</a></li>
+      <li><a href="koleksi-digital.html" class="nav-link">Koleksi Digital</a></li>
+      <li><a href="rak-saya.html" class="nav-link">Rak Saya</a></li>
+      <li><a href="ai-library.html" class="nav-link">AI Library</a></li>
+      <li><a href="komunitas.html" class="nav-link">Komunitas</a></li>
+      <li><a href="bantuan.html" class="nav-link">Bantuan</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Cari buku, penulis, topik..." />
+        <span class="nav-search-kbd">Ctrl + K</span>
+      </div>
+      <button class="nav-darkbtn"><i class="fas fa-sun"></i></button>
+      <button class="nav-notif"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+      <div class="nav-avatar">MN</div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN LAYOUT -->
+<div class="kat-layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="kat-sidebar">
+
+    <!-- Semua Kategori active item -->
+    <div class="ksb-allcat">
+      <div class="ksb-allcat-left">
+        <div class="ksb-allcat-star"><i class="fas fa-star"></i></div>
+        <div>
+          <div class="ksb-allcat-title">Semua Kategori</div>
+          <div class="ksb-allcat-sub">35 Kategori</div>
+        </div>
+      </div>
+      <button class="ksb-allcat-more"><i class="fas fa-ellipsis-v"></i></button>
+    </div>
+
+    <div class="ksb-divider"></div>
+
+    <!-- Jelajahi Cepat -->
+    <div class="ksb-section-title">Jelajahi Cepat</div>
+    <nav class="ksb-nav">
+      <a href="#" class="ksb-nav-item">
+        <span class="ksb-nav-ico" style="background:#FFF5E6;color:#F59E0B;"><i class="fas fa-fire"></i></span>
+        Paling Populer
+      </a>
+      <a href="#" class="ksb-nav-item">
+        <span class="ksb-nav-ico" style="background:#EFF6FF;color:#3B82F6;"><i class="fas fa-layer-group"></i></span>
+        Kategori Baru
+      </a>
+      <a href="#" class="ksb-nav-item">
+        <span class="ksb-nav-ico" style="background:#F0FDF4;color:#22C55E;"><i class="fas fa-lock-open"></i></span>
+        Buku Gratis
+      </a>
+      <a href="#" class="ksb-nav-item">
+        <span class="ksb-nav-ico" style="background:#FAF5FF;color:#A855F7;"><i class="fas fa-robot"></i></span>
+        Rekomendasi AI
+      </a>
+      <a href="#" class="ksb-nav-item">
+        <span class="ksb-nav-ico" style="background:#FFF1F2;color:#F43F5E;"><i class="fas fa-flag"></i></span>
+        Koleksi Nasional
+      </a>
+    </nav>
+
+    <div class="ksb-divider"></div>
+
+    <!-- AI Assistant promo card -->
+    <div class="ksb-ai-card">
+      <div class="ksb-ai-title">
+        Temukan Buku<br/>Lebih Cepat dengan<br/>
+        <span class="ksb-ai-accent">AI Assistant</span>
+      </div>
+      <p class="ksb-ai-desc">
+        Tanya apa saja tentang buku dan dapatkan rekomendasi terbaik untukmu.
+      </p>
+      <button class="ksb-ai-btn">Tanya Sekarang <i class="fas fa-arrow-right"></i></button>
+      <div class="ksb-ai-robot">
+        <div class="ksb-robot-wrap">
+          <!-- Robot CSS illustration -->
+          <div class="sbr-head">
+            <div class="sbr-face">
+              <div class="sbr-eye"></div>
+              <div class="sbr-eye"></div>
+            </div>
+            <div class="sbr-antenna"></div>
+          </div>
+          <div class="sbr-body">
+            <div class="sbr-arm sbr-arm-l"></div>
+            <div class="sbr-torso">
+              <div class="sbr-screen"></div>
+            </div>
+            <div class="sbr-arm sbr-arm-r"></div>
+          </div>
+          <div class="sbr-legs">
+            <div class="sbr-leg"></div>
+            <div class="sbr-leg"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="kat-main">
+
+    <!-- Breadcrumb + header -->
+    <div class="kat-breadcrumb">
+      <a href="index.html">Beranda</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>Kategori</span>
+    </div>
+
+    <div class="kat-page-header">
+      <div class="kat-page-header-left">
+        <h1>Kategori</h1>
+        <p>Jelajahi ribuan buku berdasarkan kategori yang kamu minati.</p>
+      </div>
+      <div class="kat-page-header-right">
+        <div class="kat-search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Cari kategori..." id="katSearch"/>
+          <button><i class="fas fa-search"></i></button>
+        </div>
+        <div class="kat-total-card">
+          <div class="kat-total-ico"><i class="fas fa-th-large"></i></div>
+          <div>
+            <span class="kat-total-label">Total Kategori</span>
+            <div class="kat-total-num">35</div>
+            <span class="kat-total-sub">Kategori Tersedia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="kat-filter-tabs">
+      <button class="kat-tab active" data-filter="all">Semua Kategori</button>
+      <button class="kat-tab" data-filter="agama">Agama</button>
+      <button class="kat-tab" data-filter="pendidikan">Pendidikan</button>
+      <button class="kat-tab" data-filter="sains">Sains &amp; Teknologi</button>
+      <button class="kat-tab" data-filter="sosial">Sosial &amp; Humaniora</button>
+      <button class="kat-tab" data-filter="bahasa">Bahasa</button>
+      <button class="kat-tab" data-filter="bisnis">Bisnis &amp; Ekonomi</button>
+      <button class="kat-tab" data-filter="lainnya">Lainnya</button>
+    </div>
+
+    <!-- Categories Grid -->
+    <div class="kat-grid" id="katGrid">
+
+      <!-- ROW 1: Agama -->
+      <div class="kat-card" data-cat="agama">
+        <div class="kat-card-ico" style="background:#FFF5E6;color:#F97316;">
+          <i class="fas fa-mosque"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Agama</span>
+          <span class="kat-card-count">5.230 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="agama">
+        <div class="kat-card-ico" style="background:#F0FDF4;color:#22C55E;">
+          <i class="fas fa-book-open"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Al-Qur'an &amp; Tafsir</span>
+          <span class="kat-card-count">2.340 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="agama">
+        <div class="kat-card-ico" style="background:#EFF6FF;color:#3B82F6;">
+          <i class="fas fa-scroll"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Hadis</span>
+          <span class="kat-card-count">1.870 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="agama">
+        <div class="kat-card-ico" style="background:#FFF1F2;color:#F43F5E;">
+          <i class="fas fa-balance-scale"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Fikih</span>
+          <span class="kat-card-count">1.950 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="agama">
+        <div class="kat-card-ico" style="background:#FAF5FF;color:#A855F7;">
+          <i class="fas fa-star-and-crescent"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Akidah</span>
+          <span class="kat-card-count">1.240 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="agama">
+        <div class="kat-card-ico" style="background:#FFF5E6;color:#F59E0B;">
+          <i class="fas fa-landmark"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Sejarah Islam</span>
+          <span class="kat-card-count">1.560 buku</span>
+        </div>
+      </div>
+
+      <!-- ROW 2: Pendidikan & Teknologi -->
+      <div class="kat-card" data-cat="pendidikan">
+        <div class="kat-card-ico" style="background:#EFF6FF;color:#3B82F6;">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Pendidikan</span>
+          <span class="kat-card-count">18.540 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="sains">
+        <div class="kat-card-ico" style="background:#EDE9FE;color:#7C3AED;">
+          <i class="fas fa-laptop-code"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Teknologi</span>
+          <span class="kat-card-count">12.430 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="sains">
+        <div class="kat-card-ico" style="background:#F0FDF4;color:#22C55E;">
+          <i class="fas fa-brain"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">AI &amp; Machine Learning</span>
+          <span class="kat-card-count">2.150 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="sains">
+        <div class="kat-card-ico" style="background:#EFF6FF;color:#3B82F6;">
+          <i class="fas fa-code"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Pemrograman</span>
+          <span class="kat-card-count">6.780 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="sains">
+        <div class="kat-card-ico" style="background:#FFF1F2;color:#F43F5E;">
+          <i class="fas fa-paint-brush"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Desain</span>
+          <span class="kat-card-count">2.480 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="sains">
+        <div class="kat-card-ico" style="background:#EFF6FF;color:#06B6D4;">
+          <i class="fas fa-atom"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Sains</span>
+          <span class="kat-card-count">9.870 buku</span>
+        </div>
+      </div>
+
+      <!-- ROW 3: Matematika & Ilmu Alam -->
+      <div class="kat-card" data-cat="sains">
+        <div class="kat-card-ico" style="background:#FFF5E6;color:#F97316;">
+          <i class="fas fa-square-root-alt"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Matematika</span>
+          <span class="kat-card-count">4.210 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="sains">
+        <div class="kat-card-ico" style="background:#EDE9FE;color:#8B5CF6;">
+          <i class="fas fa-radiation-alt"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Fisika</span>
+          <span class="kat-card-count">3.120 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="sains">
+        <div class="kat-card-ico" style="background:#FFF1F2;color:#F43F5E;">
+          <i class="fas fa-flask"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Kimia</span>
+          <span class="kat-card-count">2.980 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="sains">
+        <div class="kat-card-ico" style="background:#F0FDF4;color:#16A34A;">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Biologi</span>
+          <span class="kat-card-count">3.450 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="sains">
+        <div class="kat-card-ico" style="background:#EFF6FF;color:#0EA5E9;">
+          <i class="fas fa-moon"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Astronomi</span>
+          <span class="kat-card-count">1.320 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="sains">
+        <div class="kat-card-ico" style="background:#F0FDF4;color:#22C55E;">
+          <i class="fas fa-globe-asia"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Geografi</span>
+          <span class="kat-card-count">2.110 buku</span>
+        </div>
+      </div>
+
+      <!-- ROW 4: Bahasa -->
+      <div class="kat-card" data-cat="bahasa">
+        <div class="kat-card-ico" style="background:#EFF6FF;color:#3B82F6;">
+          <i class="fas fa-flag"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Bahasa Indonesia</span>
+          <span class="kat-card-count">3.670 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="bahasa">
+        <div class="kat-card-ico" style="background:#FFF5E6;color:#F59E0B;">
+          <i class="fas fa-language"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Bahasa Arab</span>
+          <span class="kat-card-count">2.560 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="bahasa">
+        <div class="kat-card-ico" style="background:#F0FDF4;color:#22C55E;">
+          <i class="fas fa-spell-check"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Bahasa Inggris</span>
+          <span class="kat-card-count">4.890 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="bahasa">
+        <div class="kat-card-ico" style="background:#FAF5FF;color:#A855F7;">
+          <i class="fas fa-pen-nib"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Sastra</span>
+          <span class="kat-card-count">3.210 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="bahasa">
+        <div class="kat-card-ico" style="background:#FFF1F2;color:#F43F5E;">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Novel</span>
+          <span class="kat-card-count">6.430 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="lainnya">
+        <div class="kat-card-ico" style="background:#FFF5E6;color:#F97316;">
+          <i class="fas fa-image"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Komik</span>
+          <span class="kat-card-count">1.860 buku</span>
+        </div>
+      </div>
+
+      <!-- ROW 5: Bisnis & Sosial -->
+      <div class="kat-card" data-cat="bisnis">
+        <div class="kat-card-ico" style="background:#FFF5E6;color:#F97316;">
+          <i class="fas fa-briefcase"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Bisnis</span>
+          <span class="kat-card-count">5.670 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="bisnis">
+        <div class="kat-card-ico" style="background:#F0FDF4;color:#16A34A;">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Ekonomi</span>
+          <span class="kat-card-count">4.130 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="bisnis">
+        <div class="kat-card-ico" style="background:#EFF6FF;color:#3B82F6;">
+          <i class="fas fa-coins"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Investasi</span>
+          <span class="kat-card-count">2.890 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="sosial">
+        <div class="kat-card-ico" style="background:#FFF1F2;color:#F43F5E;">
+          <i class="fas fa-gavel"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Hukum</span>
+          <span class="kat-card-count">4.210 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="sosial">
+        <div class="kat-card-ico" style="background:#EDE9FE;color:#7C3AED;">
+          <i class="fas fa-vote-yea"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Politik</span>
+          <span class="kat-card-count">2.150 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="sosial">
+        <div class="kat-card-ico" style="background:#FFF1F2;color:#F43F5E;">
+          <i class="fas fa-brain"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Psikologi</span>
+          <span class="kat-card-count">3.420 buku</span>
+        </div>
+      </div>
+
+      <!-- ROW 6: Lainnya -->
+      <div class="kat-card" data-cat="lainnya">
+        <div class="kat-card-ico" style="background:#F0FDF4;color:#16A34A;">
+          <i class="fas fa-heartbeat"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Kedokteran</span>
+          <span class="kat-card-count">5.980 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="lainnya">
+        <div class="kat-card-ico" style="background:#EFF6FF;color:#3B82F6;">
+          <i class="fas fa-user-circle"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Biografi</span>
+          <span class="kat-card-count">4.760 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="sosial">
+        <div class="kat-card-ico" style="background:#FFF5E6;color:#F59E0B;">
+          <i class="fas fa-history"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Sejarah</span>
+          <span class="kat-card-count">6.210 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="lainnya">
+        <div class="kat-card-ico" style="background:#EDE9FE;color:#8B5CF6;">
+          <i class="fas fa-encyclopedia"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Ensiklopedia</span>
+          <span class="kat-card-count">1.850 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="lainnya">
+        <div class="kat-card-ico" style="background:#FFF1F2;color:#F43F5E;">
+          <i class="fas fa-child"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Anak-anak</span>
+          <span class="kat-card-count">2.940 buku</span>
+        </div>
+      </div>
+
+      <div class="kat-card" data-cat="lainnya">
+        <div class="kat-card-ico" style="background:#F9FAFB;color:#6B7280;">
+          <i class="fas fa-ellipsis-h"></i>
+        </div>
+        <div class="kat-card-info">
+          <span class="kat-card-name">Lainnya</span>
+          <span class="kat-card-count">1.120 buku</span>
+        </div>
+      </div>
+
+    </div><!-- end kat-grid -->
+
+    <!-- Bottom request banner -->
+    <div class="kat-request-banner">
+      <div class="kat-request-left">
+        <div class="kat-request-ico"><i class="fas fa-book-medical"></i></div>
+        <div>
+          <strong>Tidak menemukan kategori yang kamu cari?</strong>
+          <p>Kamu bisa request kategori atau upload buku untuk menambah koleksi kami.</p>
+        </div>
+      </div>
+      <button class="kat-request-btn">Request Kategori <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+  </main>
+</div><!-- end kat-layout -->
+
+<!-- AI BANNER -->
+<section class="ai-section">
+  <div class="main-container">
+    <div class="ai-card">
+      <div class="ai-card-left">
+        <div class="ai-illus">
+          <img src="ai-library-bg.jpg" alt="AI Library" class="ai-illus-photo" />
+          <div class="ai-robot-illus">
+            <div class="ai-robot-head">
+              <div class="ai-robot-face">
+                <div class="ai-robot-eye"></div>
+                <div class="ai-robot-eye"></div>
+              </div>
+              <div class="ai-robot-antenna"></div>
+            </div>
+            <div class="ai-robot-body">
+              <div class="ai-robot-arm ai-robot-arm-l"></div>
+              <div class="ai-robot-torso"></div>
+              <div class="ai-robot-arm ai-robot-arm-r"></div>
+            </div>
+          </div>
+          <div class="ai-sparkle s1">✦</div>
+          <div class="ai-sparkle s2">·</div>
+          <div class="ai-sparkle s3">✦</div>
+        </div>
+      </div>
+      <div class="ai-card-center">
+        <div class="ai-badge"><i class="fas fa-robot"></i> AI Library</div>
+        <h3>Punya Pertanyaan tentang Buku?</h3>
+        <p>AI Assistant siap membantumu memahami, merangkum,<br/>menerjemahkan, dan menjawab semua pertanyaanmu.</p>
+      </div>
+      <div class="ai-card-right">
+        <button class="btn-ai">Tanya AI Sekarang <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="main-container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="7" fill="#4F46E5"/>
+            <path d="M7 8h4v12H7zM13 8h4l4 6-4 6h-4V8z" fill="white"/>
+          </svg>
+          <div>
+            <span class="footer-logo-name">Vorynex Library</span>
+            <span class="footer-logo-sub">Baca, Belajar, Bertumbuh.</span>
+          </div>
+        </div>
+        <p>Perpustakaan digital cerdas yang menyediakan akses buku berkualitas untuk semua. Belajar tanpa batas, kapan pun, di mana pun.</p>
+        <div class="footer-socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Katalog</h5><ul>
+        <li><a href="#">Semua Buku</a></li><li><a href="#">Buku Baru</a></li>
+        <li><a href="#">Buku Populer</a></li><li><a href="#">Buku Gratis</a></li>
+        <li><a href="#">Ebook</a></li><li><a href="#">Audiobook</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Kategori Populer</h5><ul>
+        <li><a href="#">Agama</a></li><li><a href="#">Pendidikan</a></li>
+        <li><a href="#">Teknologi</a></li><li><a href="#">Sains</a></li>
+        <li><a href="#">Hukum</a></li><li><a href="#">Bisnis</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Koleksi Digital</h5><ul>
+        <li><a href="#">Trending</a></li><li><a href="#">Editor's Choice</a></li>
+        <li><a href="#">Paling Banyak Dibaca</a></li><li><a href="#">Baru Ditambahkan</a></li>
+        <li><a href="#">Koleksi Nasional</a></li><li><a href="#">Open Access</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Bantuan</h5><ul>
+        <li><a href="bantuan.html">Pusat Bantuan</a></li><li><a href="cara-menggunakan.html">Cara Menggunakan</a></li>
+        <li><a href="faq.html">FAQ</a></li><li><a href="hubungi-kami.html">Hubungi Kami</a></li>
+        <li><a href="privacy-policy.html">Kebijakan Privasi</a></li><li><a href="disclaimer.html">Disclaimer</a></li>
+      </ul></div>
+      <div class="footer-col">
+        <h5>Unduh Aplikasi</h5>
+        <p class="footer-app-desc">Baca di mana saja dengan aplikasi Vorynex Library.</p>
+        <a href="#" class="app-btn"><i class="fab fa-google-play"></i><div><span>GET IT ON</span><strong>Google Play</strong></div></a>
+        <a href="#" class="app-btn" style="margin-top:8px;"><i class="fab fa-apple"></i><div><span>Download on the</span><strong>App Store</strong></div></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="main-container footer-bottom-row">
+      <span>© 2025 Vorynex Library. All rights reserved.</span>
+      <div class="footer-bottom-right">
+        <span>Bahasa <select><option>Indonesia</option></select></span>
+        <span>Mata Uang <select><option>IDR</option></select></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+<script src="kategori.js"></script>
+</body>
+</html>

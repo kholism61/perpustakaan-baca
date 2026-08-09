@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rak Saya - Vorynex Library</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="rak-saya.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="7" fill="#4F46E5"/>
+          <path d="M7 8h4v12H7zM13 8h4l4 6-4 6h-4V8z" fill="white"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Vorynex Library</span>
+        <span class="nav-logo-sub">Baca, Belajar, Bertumbuh.</span>
+      </div>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Beranda</a></li>
+      <li><a href="katalog.html" class="nav-link"><i class="fas fa-book"></i> Katalog Buku</a></li>
+      <li><a href="kategori.html" class="nav-link"><i class="fas fa-th-large"></i> Kategori</a></li>
+      <li><a href="koleksi-digital.html" class="nav-link"><i class="fas fa-layer-group"></i> Koleksi Digital</a></li>
+      <li><a href="rak-saya.html" class="nav-link active"><i class="fas fa-bookmark"></i> Rak Saya</a></li>
+      <li><a href="ai-library.html" class="nav-link"><i class="fas fa-robot"></i> AI Library</a></li>
+      <li><a href="komunitas.html" class="nav-link"><i class="fas fa-users"></i> Komunitas</a></li>
+      <li><a href="bantuan.html" class="nav-link"><i class="fas fa-question-circle"></i> Bantuan</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Cari buku, penulis, topik..."/>
+        <span class="nav-search-kbd">Ctrl + K</span>
+      </div>
+      <button class="nav-darkbtn"><i class="fas fa-moon"></i></button>
+      <button class="nav-notif"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+      <div class="nav-avatar">MN</div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE BODY: 3-column layout -->
+<div class="rs-layout">
+
+  <!-- ===== LEFT SIDEBAR ===== -->
+  <aside class="rs-sidebar">
+
+    <!-- Rak Saya header -->
+    <div class="rss-header">
+      <div class="rss-header-ico"><i class="fas fa-bookmark"></i></div>
+      <span>Rak Saya</span>
+    </div>
+
+    <div class="rss-divider"></div>
+
+    <!-- Koleksi Pribadi -->
+    <div class="rss-section-label">KOLEKSI PRIBADI</div>
+    <nav class="rss-nav">
+      <a href="#" class="rss-item" data-section="sedang">
+        <span class="rss-item-left"><i class="fas fa-book-open"></i> Sedang Dibaca</span>
+        <span class="rss-badge">12</span>
+      </a>
+      <a href="#" class="rss-item" data-section="ingin">
+        <span class="rss-item-left"><i class="fas fa-clock"></i> Ingin Dibaca</span>
+        <span class="rss-badge">28</span>
+      </a>
+      <a href="#" class="rss-item" data-section="selesai">
+        <span class="rss-item-left"><i class="fas fa-check-circle"></i> Selesai Dibaca</span>
+        <span class="rss-badge">45</span>
+      </a>
+      <a href="#" class="rss-item" data-section="favorit">
+        <span class="rss-item-left"><i class="fas fa-star"></i> Favorit</span>
+        <span class="rss-badge">32</span>
+      </a>
+      <a href="#" class="rss-item" data-section="catatan">
+        <span class="rss-item-left"><i class="fas fa-edit"></i> Catatan Saya</span>
+        <span class="rss-badge">18</span>
+      </a>
+      <a href="#" class="rss-item" data-section="kutipan">
+        <span class="rss-item-left"><i class="fas fa-quote-right"></i> Kutipan Saya</span>
+        <span class="rss-badge">56</span>
+      </a>
+      <a href="#" class="rss-item" data-section="riwayat">
+        <span class="rss-item-left"><i class="fas fa-history"></i> Riwayat Membaca</span>
+        <span class="rss-badge"></span>
+      </a>
+    </nav>
+
+    <div class="rss-divider"></div>
+
+    <!-- Koleksi Saya -->
+    <div class="rss-section-label">KOLEKSI SAYA</div>
+    <nav class="rss-nav">
+      <a href="#" class="rss-item rss-item-new">
+        <span class="rss-item-left"><i class="fas fa-plus-circle"></i> Buat Koleksi Baru</span>
+        <span class="rss-new-btn"><i class="fas fa-plus"></i></span>
+      </a>
+      <a href="#" class="rss-item">
+        <span class="rss-item-left">
+          <span class="rss-folder-ico" style="background:#EDE9FE;color:#7C3AED;"><i class="fas fa-folder"></i></span>
+          Belajar Fikih
+        </span>
+        <span class="rss-badge">8</span>
+      </a>
+      <a href="#" class="rss-item">
+        <span class="rss-item-left">
+          <span class="rss-folder-ico" style="background:#F0FDF4;color:#16A34A;"><i class="fas fa-folder"></i></span>
+          Pengembangan Diri
+        </span>
+        <span class="rss-badge">15</span>
+      </a>
+      <a href="#" class="rss-item">
+        <span class="rss-item-left">
+          <span class="rss-folder-ico" style="background:#FFF5E6;color:#F97316;"><i class="fas fa-folder"></i></span>
+          Bisnis &amp; Keuangan
+        </span>
+        <span class="rss-badge">11</span>
+      </a>
+      <a href="#" class="rss-item">
+        <span class="rss-item-left">
+          <span class="rss-folder-ico" style="background:#EFF6FF;color:#3B82F6;"><i class="fas fa-folder"></i></span>
+          AI &amp; Teknologi
+        </span>
+        <span class="rss-badge">9</span>
+      </a>
+      <a href="#" class="rss-item">
+        <span class="rss-item-left">
+          <span class="rss-folder-ico" style="background:#FFF1F2;color:#F43F5E;"><i class="fas fa-folder"></i></span>
+          Sejarah Islam
+        </span>
+        <span class="rss-badge">12</span>
+      </a>
+    </nav>
+
+    <button class="rss-lihat-koleksi">Lihat Semua Koleksi <i class="fas fa-chevron-down"></i></button>
+
+    <div class="rss-divider"></div>
+
+    <!-- Storage bar -->
+    <div class="rss-storage">
+      <div class="rss-storage-label">Penyimpanan Rak</div>
+      <div class="rss-storage-bar-wrap">
+        <div class="rss-storage-bar">
+          <div class="rss-storage-fill" style="width:24%"></div>
+        </div>
+      </div>
+      <div class="rss-storage-info">2.4 GB / 10 GB</div>
+    </div>
+
+    <button class="rss-upgrade-btn"><i class="fas fa-crown"></i> Upgrade Sekarang</button>
+
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="rs-main">
+
+    <!-- Page header -->
+    <div class="rs-page-header">
+      <div>
+        <div class="rs-page-title-row">
+          <div class="rs-page-title-ico"><i class="fas fa-bookmark"></i></div>
+          <h1 class="rs-page-title">Rak Saya</h1>
+        </div>
+        <p class="rs-page-desc">Tempat semua koleksi buku favorit dan aktivitas membaca Anda.</p>
+      </div>
+      <div class="rs-header-right">
+        <div class="rs-search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Cari di rak saya..."/>
+          <button><i class="fas fa-search"></i></button>
+        </div>
+        <button class="rs-tambah-btn"><i class="fas fa-plus"></i> Tambah Buku</button>
+      </div>
+    </div>
+
+    <!-- Stats cards row -->
+    <div class="rs-stats-row">
+      <div class="rs-stat-card">
+        <div class="rs-stat-ico" style="background:#EEF2FF;color:#4F46E5;"><i class="fas fa-book-open"></i></div>
+        <div>
+          <div class="rs-stat-num">125</div>
+          <div class="rs-stat-label">Total Buku</div>
+          <a href="#" class="rs-stat-link">Lihat Semua</a>
+        </div>
+      </div>
+      <div class="rs-stat-card">
+        <div class="rs-stat-ico" style="background:#EFF6FF;color:#3B82F6;"><i class="fas fa-book-reader"></i></div>
+        <div>
+          <div class="rs-stat-num">12</div>
+          <div class="rs-stat-label">Sedang Dibaca</div>
+          <a href="#" class="rs-stat-link">Lihat Semua</a>
+        </div>
+      </div>
+      <div class="rs-stat-card">
+        <div class="rs-stat-ico" style="background:#F0FDF4;color:#16A34A;"><i class="fas fa-check-circle"></i></div>
+        <div>
+          <div class="rs-stat-num">45</div>
+          <div class="rs-stat-label">Selesai Dibaca</div>
+          <a href="#" class="rs-stat-link">Lihat Semua</a>
+        </div>
+      </div>
+      <div class="rs-stat-card">
+        <div class="rs-stat-ico" style="background:#FEFCE8;color:#CA8A04;"><i class="fas fa-star"></i></div>
+        <div>
+          <div class="rs-stat-num">32</div>
+          <div class="rs-stat-label">Favorit</div>
+          <a href="#" class="rs-stat-link">Lihat Semua</a>
+        </div>
+      </div>
+      <div class="rs-stat-card">
+        <div class="rs-stat-ico" style="background:#FFF1F2;color:#F43F5E;"><i class="fas fa-sticky-note"></i></div>
+        <div>
+          <div class="rs-stat-num">18</div>
+          <div class="rs-stat-label">Catatan</div>
+          <a href="#" class="rs-stat-link">Lihat Semua</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEDANG DIBACA -->
+    <div class="rs-section-head">
+      <h2 class="rs-section-title">Sedang Dibaca</h2>
+      <a href="#" class="rs-see-all">Lihat Semua (12) <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="rs-reading-row">
+
+      <div class="rs-reading-card">
+        <button class="rs-card-more"><i class="fas fa-ellipsis-v"></i></button>
+        <div class="rs-reading-cover" style="background:linear-gradient(160deg,#1e3a8a,#3b82f6);">
+          <div class="rs-cover-txt">
+            <div class="rs-cover-big">Deep<br/>Work</div>
+            <div class="rs-cover-auth">Cal Newport</div>
+          </div>
+        </div>
+        <div class="rs-reading-info">
+          <strong>Deep Work</strong>
+          <span>Cal Newport</span>
+          <div class="rs-progress-wrap">
+            <div class="rs-progress-bar"><div class="rs-progress-fill" style="width:65%;background:#4F46E5;"></div></div>
+            <span class="rs-progress-pct">65%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rs-reading-card">
+        <button class="rs-card-more"><i class="fas fa-ellipsis-v"></i></button>
+        <div class="rs-reading-cover" style="background:linear-gradient(160deg,#92400e,#f59e0b);">
+          <div class="rs-cover-txt">
+            <div class="rs-cover-big" style="font-size:.9rem;">Atomic<br/>Habits</div>
+            <div class="rs-cover-auth">James Clear</div>
+          </div>
+        </div>
+        <div class="rs-reading-info">
+          <strong>Atomic Habits</strong>
+          <span>James Clear</span>
+          <div class="rs-progress-wrap">
+            <div class="rs-progress-bar"><div class="rs-progress-fill" style="width:40%;background:#F59E0B;"></div></div>
+            <span class="rs-progress-pct">40%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rs-reading-card">
+        <button class="rs-card-more"><i class="fas fa-ellipsis-v"></i></button>
+        <div class="rs-reading-cover" style="background:linear-gradient(160deg,#14532d,#22c55e);">
+          <div class="rs-cover-txt">
+            <div class="rs-cover-big" style="font-size:.85rem;">Psikologi<br/>Pendidikan</div>
+            <div class="rs-cover-auth">Dr. Sardiman A.M.</div>
+          </div>
+        </div>
+        <div class="rs-reading-info">
+          <strong>Psikologi Pendidikan</strong>
+          <span>Dr. Sardiman A.M.</span>
+          <div class="rs-progress-wrap">
+            <div class="rs-progress-bar"><div class="rs-progress-fill" style="width:30%;background:#22C55E;"></div></div>
+            <span class="rs-progress-pct">30%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rs-reading-card">
+        <button class="rs-card-more"><i class="fas fa-ellipsis-v"></i></button>
+        <div class="rs-reading-cover" style="background:linear-gradient(160deg,#1e3a5f,#0ea5e9);">
+          <div class="rs-cover-txt">
+            <div class="rs-cover-big" style="font-size:.85rem;">Fikih<br/>Lengkap</div>
+            <div class="rs-cover-auth">Syaikh Abdul Aziz</div>
+          </div>
+        </div>
+        <div class="rs-reading-info">
+          <strong>Fikih Lengkap</strong>
+          <span>Syaikh Abdul Aziz</span>
+          <div class="rs-progress-wrap">
+            <div class="rs-progress-bar"><div class="rs-progress-fill" style="width:20%;background:#0EA5E9;"></div></div>
+            <span class="rs-progress-pct">20%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rs-reading-card">
+        <button class="rs-card-more"><i class="fas fa-ellipsis-v"></i></button>
+        <div class="rs-reading-cover" style="background:linear-gradient(160deg,#0f172a,#1e3a5f);">
+          <div class="rs-cover-txt">
+            <div class="rs-cover-big" style="font-size:.75rem;">Sejarah<br/>Peradaban Islam</div>
+            <div class="rs-cover-auth">Prof. Dr. Badri Yatim</div>
+          </div>
+        </div>
+        <div class="rs-reading-info">
+          <strong>Sejarah Peradaban Islam</strong>
+          <span>Prof. Dr. Badri Yatim</span>
+          <div class="rs-progress-wrap">
+            <div class="rs-progress-bar"><div class="rs-progress-fill" style="width:10%;background:#6366F1;"></div></div>
+            <span class="rs-progress-pct">10%</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end sedang dibaca -->
+
+    <!-- KOLEKSI SAYA (folders) -->
+    <div class="rs-section-head" style="margin-top:24px;">
+      <h2 class="rs-section-title">Koleksi Saya</h2>
+      <a href="#" class="rs-see-all">Kelola Koleksi <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="rs-folders-row">
+
+      <div class="rs-folder-card">
+        <div class="rs-folder-ico" style="background:#EDE9FE;color:#7C3AED;"><i class="fas fa-folder-open"></i></div>
+        <button class="rs-folder-add"><i class="fas fa-plus"></i></button>
+        <div class="rs-folder-name">Belajar Fikih</div>
+        <div class="rs-folder-count">8 Buku</div>
+      </div>
+
+      <div class="rs-folder-card">
+        <div class="rs-folder-ico" style="background:#F0FDF4;color:#16A34A;"><i class="fas fa-folder-open"></i></div>
+        <button class="rs-folder-add"><i class="fas fa-plus"></i></button>
+        <div class="rs-folder-name">Pengembangan Diri</div>
+        <div class="rs-folder-count">15 Buku</div>
+      </div>
+
+      <div class="rs-folder-card">
+        <div class="rs-folder-ico" style="background:#FFF5E6;color:#F97316;"><i class="fas fa-folder-open"></i></div>
+        <button class="rs-folder-add"><i class="fas fa-plus"></i></button>
+        <div class="rs-folder-name">Bisnis &amp; Keuangan</div>
+        <div class="rs-folder-count">11 Buku</div>
+      </div>
+
+      <div class="rs-folder-card">
+        <div class="rs-folder-ico" style="background:#EFF6FF;color:#3B82F6;"><i class="fas fa-folder-open"></i></div>
+        <button class="rs-folder-add"><i class="fas fa-plus"></i></button>
+        <div class="rs-folder-name">AI &amp; Teknologi</div>
+        <div class="rs-folder-count">9 Buku</div>
+      </div>
+
+      <div class="rs-folder-card">
+        <div class="rs-folder-ico" style="background:#FFF1F2;color:#F43F5E;"><i class="fas fa-folder-open"></i></div>
+        <button class="rs-folder-add"><i class="fas fa-plus"></i></button>
+        <div class="rs-folder-name">Sejarah Islam</div>
+        <div class="rs-folder-count">12 Buku</div>
+      </div>
+
+      <div class="rs-folder-card rs-folder-new">
+        <div class="rs-folder-new-ico"><i class="fas fa-plus"></i></div>
+        <div class="rs-folder-name">Buat Koleksi Baru</div>
+      </div>
+
+    </div>
+
+    <!-- INGIN DIBACA -->
+    <div class="rs-section-head" style="margin-top:24px;">
+      <h2 class="rs-section-title">Ingin Dibaca</h2>
+      <a href="#" class="rs-see-all">Lihat Semua (28) <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="rs-wishlist-row">
+
+      <div class="rs-wish-card">
+        <div class="rs-wish-cover">
+          <img src="rs-book6.jpg" alt="Psychology of Money" class="rs-wish-img"/>
+          <div class="rs-wish-overlay" style="background:linear-gradient(160deg,rgba(240,253,244,.5),rgba(34,197,94,.4));"></div>
+        </div>
+        <div class="rs-wish-info">
+          <strong>The Psychology of Money</strong>
+          <span>Morgan Housel</span>
+        </div>
+      </div>
+
+      <div class="rs-wish-card">
+        <div class="rs-wish-cover">
+          <img src="rs-book1.jpg" alt="Kebiasaan Orang Berhasil" class="rs-wish-img"/>
+          <div class="rs-wish-overlay" style="background:linear-gradient(160deg,rgba(30,41,59,.5),rgba(71,85,105,.4));"></div>
+        </div>
+        <div class="rs-wish-info">
+          <strong>Kebiasaan Orang Berhasil</strong>
+          <span>Stephen R. Covey</span>
+        </div>
+      </div>
+
+      <div class="rs-wish-card">
+        <div class="rs-wish-cover">
+          <img src="rs-book3.jpg" alt="Al-Qur'an dan Tarimnya" class="rs-wish-img"/>
+          <div class="rs-wish-overlay" style="background:linear-gradient(160deg,rgba(20,83,45,.5),rgba(22,163,74,.4));"></div>
+        </div>
+        <div class="rs-wish-info">
+          <strong>Al-Qur'an dan Tarimnya</strong>
+          <span>M. Quraish Shihab</span>
+        </div>
+      </div>
+
+      <div class="rs-wish-card">
+        <div class="rs-wish-cover">
+          <img src="rs-book2.jpg" alt="Sapiens" class="rs-wish-img"/>
+          <div class="rs-wish-overlay" style="background:linear-gradient(160deg,rgba(30,41,59,.5),rgba(71,85,105,.4));"></div>
+        </div>
+        <div class="rs-wish-info">
+          <strong>Sapiens</strong>
+          <span>Yuval Noah Harari</span>
+        </div>
+      </div>
+
+      <div class="rs-wish-card">
+        <div class="rs-wish-cover">
+          <img src="rs-book4.jpg" alt="Clean Code" class="rs-wish-img"/>
+          <div class="rs-wish-overlay" style="background:linear-gradient(160deg,rgba(15,23,42,.5),rgba(30,58,95,.4));"></div>
+        </div>
+        <div class="rs-wish-info">
+          <strong>Clean Code</strong>
+          <span>A Handbook of Agile Software Craftsmanship</span>
+        </div>
+      </div>
+
+      <div class="rs-wish-card">
+        <div class="rs-wish-cover">
+          <img src="rs-book5.jpg" alt="Hukum Internasional" class="rs-wish-img"/>
+          <div class="rs-wish-overlay" style="background:linear-gradient(160deg,rgba(68,64,60,.5),rgba(168,162,158,.4));"></div>
+        </div>
+        <div class="rs-wish-info">
+          <strong>Hukum Internasional</strong>
+          <span>Dr. Hikmahanto Juwana</span>
+        </div>
+      </div>
+
+      <div class="rs-wish-card">
+        <div class="rs-wish-cover">
+          <img src="rs-book7.jpg" alt="The 5AM Club" class="rs-wish-img"/>
+          <div class="rs-wish-overlay" style="background:linear-gradient(160deg,rgba(146,64,14,.5),rgba(217,119,6,.4));"></div>
+        </div>
+        <div class="rs-wish-info">
+          <strong>The 5AM Club</strong>
+          <span>Robin Sharma</span>
+        </div>
+      </div>
+
+      <div class="rs-wish-card">
+        <div class="rs-wish-cover">
+          <img src="rs-book8.jpg" alt="Muslim Productivity" class="rs-wish-img"/>
+          <div class="rs-wish-overlay" style="background:linear-gradient(160deg,rgba(20,83,45,.5),rgba(22,163,74,.4));"></div>
+        </div>
+        <div class="rs-wish-info">
+          <strong>Muslim Productivity</strong>
+          <span>Mohammed Faris</span>
+        </div>
+      </div>
+
+    </div><!-- end ingin dibaca -->
+
+  </main>
+
+  <!-- ===== RIGHT SIDEBAR ===== -->
+  <aside class="rs-right-sidebar">
+
+    <!-- Aktivitas Membaca Chart -->
+    <div class="rsrs-card">
+      <div class="rsrs-head">
+        <h4>Aktivitas Membaca</h4>
+        <div class="rsrs-period">
+          <span>7 Hari Terakhir</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+      <!-- Bar chart -->
+      <div class="rs-chart">
+        <div class="rs-chart-bars">
+          <div class="rs-bar-group">
+            <div class="rs-bar" style="height:55px;"></div>
+            <span>20 Mei</span>
+          </div>
+          <div class="rs-bar-group">
+            <div class="rs-bar" style="height:75px;"></div>
+            <span>21 Mei</span>
+          </div>
+          <div class="rs-bar-group">
+            <div class="rs-bar" style="height:90px;background:#4F46E5;"></div>
+            <span>22 Mei</span>
+          </div>
+          <div class="rs-bar-group">
+            <div class="rs-bar" style="height:65px;"></div>
+            <span>23 Mei</span>
+          </div>
+          <div class="rs-bar-group">
+            <div class="rs-bar" style="height:80px;background:#4F46E5;"></div>
+            <span>24 Mei</span>
+          </div>
+          <div class="rs-bar-group">
+            <div class="rs-bar" style="height:50px;"></div>
+            <span>25 Mei</span>
+          </div>
+          <div class="rs-bar-group">
+            <div class="rs-bar" style="height:70px;background:#4F46E5;"></div>
+            <span>26 Mei</span>
+          </div>
+        </div>
+        <div class="rs-chart-yaxis">
+          <span>120</span><span>90</span><span>60</span><span>30</span><span>0</span>
+        </div>
+      </div>
+      <div class="rs-chart-summary">
+        <div>
+          <div class="rs-chart-big">8h 45m</div>
+          <div class="rs-chart-sublabel">Total Waktu Membaca</div>
+        </div>
+        <div>
+          <div class="rs-chart-big">1h 15m</div>
+          <div class="rs-chart-sublabel">Rata-rata per Hari</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Terakhir Dibaca -->
+    <div class="rsrs-card">
+      <div class="rsrs-head">
+        <h4>Terakhir Dibaca</h4>
+        <a href="#" class="rsrs-link">Lihat Semua</a>
+      </div>
+      <div class="rs-recent-list">
+
+        <div class="rs-recent-item">
+          <div class="rs-recent-cover" style="background:linear-gradient(160deg,#1e3a8a,#3b82f6);">
+            <span>Deep Work</span>
+          </div>
+          <div class="rs-recent-info">
+            <strong>Deep Work</strong>
+            <span>Cal Newport</span>
+            <span class="rs-recent-time">Dilanjutkan 2 jam lalu</span>
+          </div>
+          <button class="rs-recent-more"><i class="fas fa-ellipsis-v"></i></button>
+        </div>
+
+        <div class="rs-recent-item">
+          <div class="rs-recent-cover" style="background:linear-gradient(160deg,#92400e,#f59e0b);">
+            <span>Atomic</span>
+          </div>
+          <div class="rs-recent-info">
+            <strong>Atomic Habits</strong>
+            <span>James Clear</span>
+            <span class="rs-recent-time">Dilanjutkan kemarin</span>
+          </div>
+          <button class="rs-recent-more"><i class="fas fa-ellipsis-v"></i></button>
+        </div>
+
+        <div class="rs-recent-item">
+          <div class="rs-recent-cover" style="background:linear-gradient(160deg,#14532d,#22c55e);">
+            <span>Psiko</span>
+          </div>
+          <div class="rs-recent-info">
+            <strong>Psikologi Pendidikan</strong>
+            <span>Dr. Sardiman A.M.</span>
+            <span class="rs-recent-time">Dilanjutkan 2 hari lalu</span>
+          </div>
+          <button class="rs-recent-more"><i class="fas fa-ellipsis-v"></i></button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Kutipan Favorit -->
+    <div class="rsrs-card rsrs-quote-card">
+      <div class="rsrs-head">
+        <h4>Kutipan Favorit</h4>
+        <a href="#" class="rsrs-link">Lihat Semua</a>
+      </div>
+      <div class="rs-quote-box">
+        <div class="rs-quote-mark">"</div>
+        <p class="rs-quote-text">Ilmu itu lebih baik daripada harta. Ilmu akan menjaga engkau dan engkau menjaga harta."</p>
+        <div class="rs-quote-author">— Ali bin Abi Thalib</div>
+      </div>
+    </div>
+
+  </aside>
+
+</div><!-- end rs-layout -->
+
+<!-- AI BANNER -->
+<section class="ai-section">
+  <div class="main-container">
+    <div class="ai-card">
+      <div class="ai-card-left">
+        <div class="ai-illus">
+          <img src="ai-library-bg.jpg" alt="AI Library" class="ai-illus-photo"/>
+          <div class="ai-robot-illus">
+            <div class="ai-robot-head">
+              <div class="ai-robot-face"><div class="ai-robot-eye"></div><div class="ai-robot-eye"></div></div>
+              <div class="ai-robot-antenna"></div>
+            </div>
+            <div class="ai-robot-body">
+              <div class="ai-robot-arm ai-robot-arm-l"></div>
+              <div class="ai-robot-torso"></div>
+              <div class="ai-robot-arm ai-robot-arm-r"></div>
+            </div>
+          </div>
+          <div class="ai-sparkle s1">✦</div><div class="ai-sparkle s2">·</div><div class="ai-sparkle s3">✦</div>
+        </div>
+      </div>
+      <div class="ai-card-center">
+        <div class="ai-badge"><i class="fas fa-robot"></i> AI Library</div>
+        <h3>Punya Pertanyaan tentang Buku?</h3>
+        <p>AI Assistant siap membantumu memahami, merangkum,<br/>menerjemahkan, dan menjawab semua pertanyaanmu.</p>
+      </div>
+      <div class="ai-card-right">
+        <button class="btn-ai">Tanya AI Sekarang <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="main-container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="7" fill="#4F46E5"/><path d="M7 8h4v12H7zM13 8h4l4 6-4 6h-4V8z" fill="white"/></svg>
+          <div><span class="footer-logo-name">Vorynex Library</span><span class="footer-logo-sub">Baca, Belajar, Bertumbuh.</span></div>
+        </div>
+        <p>Perpustakaan digital cerdas yang menyediakan akses buku berkualitas untuk semua.</p>
+        <div class="footer-socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Katalog</h5><ul>
+        <li><a href="#">Semua Buku</a></li><li><a href="#">Buku Baru</a></li>
+        <li><a href="#">Buku Populer</a></li><li><a href="#">Buku Gratis</a></li>
+        <li><a href="#">Ebook</a></li><li><a href="#">Audiobook</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Kategori Populer</h5><ul>
+        <li><a href="#">Agama</a></li><li><a href="#">Pendidikan</a></li>
+        <li><a href="#">Teknologi</a></li><li><a href="#">Sains</a></li>
+        <li><a href="#">Hukum</a></li><li><a href="#">Bisnis</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Koleksi Digital</h5><ul>
+        <li><a href="#">Trending</a></li><li><a href="#">Editor's Choice</a></li>
+        <li><a href="#">Paling Banyak Dibaca</a></li><li><a href="#">Baru Ditambahkan</a></li>
+        <li><a href="#">Koleksi Nasional</a></li><li><a href="#">Open Access</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Bantuan</h5><ul>
+        <li><a href="bantuan.html">Pusat Bantuan</a></li><li><a href="cara-menggunakan.html">Cara Menggunakan</a></li>
+        <li><a href="faq.html">FAQ</a></li><li><a href="hubungi-kami.html">Hubungi Kami</a></li>
+        <li><a href="privacy-policy.html">Kebijakan Privasi</a></li><li><a href="disclaimer.html">Disclaimer</a></li>
+      </ul></div>
+      <div class="footer-col">
+        <h5>Unduh Aplikasi</h5>
+        <p class="footer-app-desc">Baca di mana saja dengan aplikasi Vorynex Library.</p>
+        <a href="#" class="app-btn"><i class="fab fa-google-play"></i><div><span>GET IT ON</span><strong>Google Play</strong></div></a>
+        <a href="#" class="app-btn" style="margin-top:8px;"><i class="fab fa-apple"></i><div><span>Download on the</span><strong>App Store</strong></div></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="main-container footer-bottom-row">
+      <span>© 2025 Vorynex Library. All rights reserved.</span>
+      <div class="footer-bottom-right">
+        <span>Bahasa <select><option>Indonesia</option></select></span>
+        <span>Mata Uang <select><option>IDR</option></select></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+<script src="rak-saya.js"></script>
+</body>
+</html>

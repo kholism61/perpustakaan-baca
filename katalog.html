@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Buku - Vorynex Library</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="katalog.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="7" fill="#4F46E5"/>
+          <path d="M7 8h4v12H7zM13 8h4l4 6-4 6h-4V8z" fill="white"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Vorynex Library</span>
+        <span class="nav-logo-sub">Baca, Belajar, Bertumbuh.</span>
+      </div>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Beranda</a></li>
+      <li><a href="katalog.html" class="nav-link active">Katalog Buku</a></li>
+      <li><a href="kategori.html" class="nav-link">Kategori</a></li>
+      <li><a href="koleksi-digital.html" class="nav-link">Koleksi Digital</a></li>
+      <li><a href="rak-saya.html" class="nav-link">Rak Saya</a></li>
+      <li><a href="ai-library.html" class="nav-link">AI Library</a></li>
+      <li><a href="komunitas.html" class="nav-link">Komunitas</a></li>
+      <li><a href="bantuan.html" class="nav-link">Bantuan</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Cari buku, penulis, topik..." />
+        <span class="nav-search-kbd">⌘K</span>
+      </div>
+      <button class="nav-darkbtn"><i class="fas fa-moon"></i></button>
+      <button class="nav-notif"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+      <div class="nav-avatar">MN</div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== KATALOG MAIN ===== -->
+<div class="katalog-wrap">
+
+  <!-- LEFT FILTER SIDEBAR -->
+  <aside class="filter-sidebar">
+    <div class="filter-header">
+      <span class="filter-title">Filter</span>
+      <button class="filter-reset">Reset</button>
+    </div>
+
+    <!-- Kategori -->
+    <div class="filter-section">
+      <div class="filter-section-head">
+        <span>Kategori</span>
+        <a href="#" class="filter-see-all">Lihat Semua</a>
+      </div>
+      <label class="fcheck fcheck-all checked">
+        <input type="checkbox" checked/><span class="fcheck-box"></span> Semua Kategori
+      </label>
+      <label class="fcheck"><input type="checkbox"/><span class="fcheck-box"></span> Agama <span class="fcheck-count">18.230</span></label>
+      <label class="fcheck"><input type="checkbox"/><span class="fcheck-box"></span> Al-Qur'an &amp; Tafsir <span class="fcheck-count">2.340</span></label>
+      <label class="fcheck"><input type="checkbox"/><span class="fcheck-box"></span> Hadis <span class="fcheck-count">1.670</span></label>
+      <label class="fcheck"><input type="checkbox"/><span class="fcheck-box"></span> Akidah <span class="fcheck-count">1.340</span></label>
+      <label class="fcheck"><input type="checkbox"/><span class="fcheck-box"></span> Sejarah Islam <span class="fcheck-count">1.560</span></label>
+      <button class="filter-more">+ Lainnya</button>
+    </div>
+
+    <!-- Format -->
+    <div class="filter-section">
+      <div class="filter-section-head">
+        <span>Format</span>
+      </div>
+      <label class="fcheck fcheck-all checked">
+        <input type="checkbox" checked/><span class="fcheck-box"></span> Semua Format
+      </label>
+      <label class="fcheck"><input type="checkbox"/><span class="fcheck-box"></span> PDF <span class="fcheck-count">95.640</span></label>
+      <label class="fcheck"><input type="checkbox"/><span class="fcheck-box"></span> EPUB <span class="fcheck-count">18.230</span></label>
+      <label class="fcheck"><input type="checkbox"/><span class="fcheck-box"></span> Audiobook <span class="fcheck-count">6.540</span></label>
+      <label class="fcheck"><input type="checkbox"/><span class="fcheck-box"></span> Text <span class="fcheck-count">4.130</span></label>
+    </div>
+
+    <!-- Bahasa -->
+    <div class="filter-section">
+      <div class="filter-section-head">
+        <span>Bahasa</span>
+        <a href="#" class="filter-see-all">Lihat Semua</a>
+      </div>
+      <label class="fcheck fcheck-all checked">
+        <input type="checkbox" checked/><span class="fcheck-box"></span> Semua Bahasa
+      </label>
+      <label class="fcheck"><input type="checkbox"/><span class="fcheck-box"></span> Bahasa Indonesia <span class="fcheck-count">102.540</span></label>
+      <label class="fcheck"><input type="checkbox"/><span class="fcheck-box"></span> Bahasa Inggris <span class="fcheck-count">18.350</span></label>
+      <label class="fcheck"><input type="checkbox"/><span class="fcheck-box"></span> Bahasa Arab <span class="fcheck-count">5.640</span></label>
+      <label class="fcheck"><input type="checkbox"/><span class="fcheck-box"></span> Lainnya <span class="fcheck-count">2.010</span></label>
+    </div>
+
+    <!-- Tahun Terbit -->
+    <div class="filter-section">
+      <div class="filter-section-head"><span>Tahun Terbit</span></div>
+      <div class="filter-range-wrap">
+        <input type="range" class="filter-range" min="1000" max="2024" value="1000" id="rangeMin"/>
+        <input type="range" class="filter-range" min="1000" max="2024" value="2024" id="rangeMax"/>
+      </div>
+      <div class="filter-range-labels">
+        <span id="labelMin">1000</span>
+        <span>—</span>
+        <span id="labelMax">2024</span>
+      </div>
+    </div>
+
+    <!-- Penerbit -->
+    <div class="filter-section">
+      <div class="filter-section-head"><span>Penerbit</span></div>
+      <div class="filter-search-pub">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Cari Penerbit" />
+      </div>
+    </div>
+  </aside>
+
+  <!-- CENTER CONTENT -->
+  <main class="katalog-main">
+    <!-- Page header -->
+    <div class="katalog-page-head">
+      <div class="katalog-page-title-wrap">
+        <h1 class="katalog-page-title">Katalog Buku</h1>
+        <p class="katalog-page-desc">Temukan ribuan buku berkualitas dari berbagai kategori. Baca online atau unduh untuk dibaca kapan pun.</p>
+      </div>
+      <div class="katalog-total-card">
+        <div>
+          <span class="katalog-total-label">Total Koleksi</span>
+          <div class="katalog-total-num">128.540</div>
+          <span class="katalog-total-sub">Buku Tersedia</span>
+        </div>
+        <div class="katalog-total-icon">
+          <i class="fas fa-book-open"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search bar -->
+    <div class="katalog-search-bar">
+      <div class="ksearch-input-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Cari buku, penulis, penerbit, atau kata kunci..." id="katalogSearch"/>
+      </div>
+      <button class="ksearch-btn"><i class="fas fa-search"></i> Cari</button>
+      <button class="ksearch-advanced">
+        <i class="fas fa-sliders-h"></i> Pencarian Lanjutan <i class="fas fa-chevron-down"></i>
+      </button>
+    </div>
+
+    <!-- Category tabs -->
+    <div class="kcat-tabs">
+      <button class="kcat-tab active">
+        <i class="fas fa-border-all"></i> Semua
+        <span class="kcat-count">128.540</span>
+      </button>
+      <button class="kcat-tab">
+        <i class="fas fa-mosque"></i> Agama
+        <span class="kcat-count">15.230</span>
+      </button>
+      <button class="kcat-tab">
+        <i class="fas fa-graduation-cap"></i> Pendidikan
+        <span class="kcat-count">18.540</span>
+      </button>
+      <button class="kcat-tab">
+        <i class="fas fa-laptop-code"></i> Teknologi
+        <span class="kcat-count">12.430</span>
+      </button>
+      <button class="kcat-tab">
+        <i class="fas fa-flask"></i> Sains
+        <span class="kcat-count">9.870</span>
+      </button>
+      <button class="kcat-tab">
+        <i class="fas fa-balance-scale"></i> Hukum
+        <span class="kcat-count">7.560</span>
+      </button>
+      <button class="kcat-tab">
+        <i class="fas fa-chart-bar"></i> Bisnis
+        <span class="kcat-count">8.340</span>
+      </button>
+      <button class="kcat-tab">
+        <i class="fas fa-pen-nib"></i> Sastra
+        <span class="kcat-count">10.230</span>
+      </button>
+      <button class="kcat-tab kcat-more">
+        <i class="fas fa-ellipsis-h"></i> Lainnya
+      </button>
+    </div>
+
+    <!-- Results toolbar -->
+    <div class="ktoolbar">
+      <span class="ktoolbar-results">Hasil: <strong>128.540</strong> buku ditemukan</span>
+      <div class="ktoolbar-right">
+        <div class="ktoolbar-sort">
+          <span>Urutkan:</span>
+          <select>
+            <option>Terbaru</option>
+            <option>Terpopuler</option>
+            <option>Rating Tertinggi</option>
+            <option>Judul A-Z</option>
+          </select>
+        </div>
+        <span class="ktoolbar-label">Tampilan:</span>
+        <button class="kview-btn active" id="viewGrid"><i class="fas fa-th-large"></i></button>
+        <button class="kview-btn" id="viewList"><i class="fas fa-list"></i></button>
+        <button class="kview-btn" id="viewCompact"><i class="fas fa-table"></i></button>
+      </div>
+    </div>
+
+    <!-- Books Grid -->
+    <div class="kbooks-grid" id="kbooksGrid">
+
+      <div class="kbook-card">
+        <span class="kbook-badge kb-baru">Baru</span>
+        <div class="kbook-cover" style="background:linear-gradient(160deg,#0f172a,#1e3a5f);">
+          <div class="kbook-cover-inner">
+            <div class="kbook-icon">🕌</div>
+            <div class="kbook-cover-title">Sejarah Peradaban Islam</div>
+          </div>
+        </div>
+        <div class="kbook-info">
+          <h3>Sejarah Peradaban Islam</h3>
+          <p class="kbook-author">Prof. Dr. Badri Yatim</p>
+          <div class="kbook-tags">
+            <span class="kbook-tag">Sejarah Islam</span>
+            <span class="kbook-format">PDF</span>
+          </div>
+          <div class="kbook-meta">
+            <span class="kbook-rating"><i class="fas fa-star"></i> 4.8</span>
+            <span class="kbook-reads"><i class="fas fa-download"></i> 12.4K</span>
+          </div>
+        </div>
+        <button class="kbook-menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+      </div>
+
+      <div class="kbook-card">
+        <span class="kbook-badge kb-gratis">Gratis</span>
+        <div class="kbook-cover" style="background:linear-gradient(160deg,#92400e,#f59e0b);">
+          <div class="kbook-cover-inner">
+            <div class="kbook-cover-bigtitle">Atomic<br/>Habits</div>
+            <div class="kbook-cover-auth">James Clear</div>
+          </div>
+        </div>
+        <div class="kbook-info">
+          <h3>Atomic Habits</h3>
+          <p class="kbook-author">James Clear East</p>
+          <div class="kbook-tags">
+            <span class="kbook-tag">Pengembangan Diri</span>
+            <span class="kbook-format">EPUB</span>
+          </div>
+          <div class="kbook-meta">
+            <span class="kbook-rating"><i class="fas fa-star"></i> 4.9</span>
+            <span class="kbook-reads"><i class="fas fa-download"></i> 32.7K</span>
+          </div>
+        </div>
+        <button class="kbook-menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+      </div>
+
+      <div class="kbook-card">
+        <span class="kbook-badge kb-populer">Populer</span>
+        <div class="kbook-cover" style="background:linear-gradient(160deg,#1e3a8a,#3b82f6);">
+          <div class="kbook-cover-inner">
+            <div class="kbook-cover-bigtitle">Deep<br/>Work</div>
+            <div class="kbook-cover-auth">Cal Newport</div>
+          </div>
+        </div>
+        <div class="kbook-info">
+          <h3>Deep Work</h3>
+          <p class="kbook-author">Cal Newport</p>
+          <div class="kbook-tags">
+            <span class="kbook-tag">Produktivitas</span>
+            <span class="kbook-format">PDF</span>
+          </div>
+          <div class="kbook-meta">
+            <span class="kbook-rating"><i class="fas fa-star"></i> 4.7</span>
+            <span class="kbook-reads"><i class="fas fa-download"></i> 16.9K</span>
+          </div>
+        </div>
+        <button class="kbook-menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+      </div>
+
+      <div class="kbook-card">
+        <span class="kbook-badge kb-baru">Baru</span>
+        <div class="kbook-cover" style="background:linear-gradient(160deg,#14532d,#16a34a);">
+          <div class="kbook-cover-inner">
+            <div class="kbook-icon">👨‍🏫</div>
+            <div class="kbook-cover-title">Psikologi Pendidikan</div>
+          </div>
+        </div>
+        <div class="kbook-info">
+          <h3>Psikologi Pendidikan</h3>
+          <p class="kbook-author">Dr. Sardiman A.M.</p>
+          <div class="kbook-tags">
+            <span class="kbook-tag">Psikologi</span>
+            <span class="kbook-format">PDF</span>
+          </div>
+          <div class="kbook-meta">
+            <span class="kbook-rating"><i class="fas fa-star"></i> 4.6</span>
+            <span class="kbook-reads"><i class="fas fa-download"></i> 9.7K</span>
+          </div>
+        </div>
+        <button class="kbook-menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+      </div>
+
+      <div class="kbook-card">
+        <span class="kbook-badge kb-editors">Editor's Choice</span>
+        <div class="kbook-cover" style="background:linear-gradient(160deg,#44403c,#a8a29e);">
+          <div class="kbook-cover-inner">
+            <div class="kbook-cover-title">Hukum Internasional</div>
+          </div>
+        </div>
+        <div class="kbook-info">
+          <h3>Hukum Internasional</h3>
+          <p class="kbook-author">Dr. Hikmahanto Juwana</p>
+          <div class="kbook-tags">
+            <span class="kbook-tag">Hukum</span>
+          </div>
+          <div class="kbook-meta">
+            <span class="kbook-rating"><i class="fas fa-star"></i> 4.6</span>
+            <span class="kbook-reads"><i class="fas fa-download"></i> 8.3K</span>
+          </div>
+        </div>
+        <button class="kbook-menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+      </div>
+
+      <div class="kbook-card">
+        <span class="kbook-badge kb-baru">Baru</span>
+        <div class="kbook-cover" style="background:linear-gradient(160deg,#e2e8f0,#f8fafc);">
+          <div class="kbook-cover-inner">
+            <div class="kbook-cover-bigtitle" style="color:#1e293b;">THINKING,<br/>Fast and Slow</div>
+            <div class="kbook-cover-auth" style="color:#64748b;">Daniel Kahneman</div>
+          </div>
+        </div>
+        <div class="kbook-info">
+          <h3>Thinking, Fast and Slow</h3>
+          <p class="kbook-author">Daniel Kahneman</p>
+          <div class="kbook-tags">
+            <span class="kbook-tag">Psikologi</span>
+          </div>
+          <div class="kbook-meta">
+            <span class="kbook-rating"><i class="fas fa-star"></i> 4.7</span>
+            <span class="kbook-reads"><i class="fas fa-download"></i> 14.2K</span>
+          </div>
+        </div>
+        <button class="kbook-menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+      </div>
+
+    </div><!-- end row 1 -->
+
+    <!-- Row 2 -->
+    <div class="kbooks-grid" id="kbooksGrid2">
+
+      <div class="kbook-card">
+        <span class="kbook-badge kb-populer">Populer</span>
+        <div class="kbook-cover" style="background:linear-gradient(160deg,#1e293b,#475569);">
+          <div class="kbook-cover-inner">
+            <div class="kbook-cover-bigtitle" style="font-size:1.4rem;">Sapiens</div>
+            <div class="kbook-cover-auth">Yuval Noah Harari</div>
+          </div>
+        </div>
+        <div class="kbook-info">
+          <h3>Sapiens</h3>
+          <p class="kbook-author">Yuval Noah Harari</p>
+          <div class="kbook-tags"><span class="kbook-tag">Sejarah</span><span class="kbook-format">PDF</span></div>
+          <div class="kbook-meta">
+            <span class="kbook-rating"><i class="fas fa-star"></i> 4.8</span>
+            <span class="kbook-reads"><i class="fas fa-download"></i> 28.1K</span>
+          </div>
+        </div>
+        <button class="kbook-menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+      </div>
+
+      <div class="kbook-card">
+        <span class="kbook-badge kb-gratis">Gratis</span>
+        <div class="kbook-cover" style="background:linear-gradient(160deg,#14532d,#166534);">
+          <div class="kbook-cover-inner">
+            <div class="kbook-cover-bigtitle">AL-QUR'AN<br/>&amp; TAFSIR</div>
+            <div class="kbook-cover-auth">Ibnu Katsir</div>
+          </div>
+        </div>
+        <div class="kbook-info">
+          <h3>Al-Qur'an &amp; Tafsir</h3>
+          <p class="kbook-author">Ibnu Katsir</p>
+          <div class="kbook-tags"><span class="kbook-tag">Al-Qur'an</span><span class="kbook-format">PDF</span></div>
+          <div class="kbook-meta">
+            <span class="kbook-rating"><i class="fas fa-star"></i> 5.0</span>
+            <span class="kbook-reads"><i class="fas fa-download"></i> 45.2K</span>
+          </div>
+        </div>
+        <button class="kbook-menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+      </div>
+
+      <div class="kbook-card">
+        <div class="kbook-cover" style="background:linear-gradient(160deg,#f0fdf4,#dcfce7);">
+          <div class="kbook-cover-inner">
+            <div class="kbook-cover-bigtitle" style="color:#1e293b;font-size:.95rem;">The Psychology<br/>of Money</div>
+            <div class="kbook-cover-auth" style="color:#64748b;">Morgan Housel</div>
+          </div>
+        </div>
+        <div class="kbook-info">
+          <h3>The Psychology of Money</h3>
+          <p class="kbook-author">Morgan Housel</p>
+          <div class="kbook-tags"><span class="kbook-tag">Keuangan</span><span class="kbook-format">EPUB</span></div>
+          <div class="kbook-meta">
+            <span class="kbook-rating"><i class="fas fa-star"></i> 4.8</span>
+            <span class="kbook-reads"><i class="fas fa-download"></i> 21.3K</span>
+          </div>
+        </div>
+        <button class="kbook-menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+      </div>
+
+      <div class="kbook-card">
+        <span class="kbook-badge kb-baru">Baru</span>
+        <div class="kbook-cover" style="background:linear-gradient(160deg,#1e1b4b,#4338ca);">
+          <div class="kbook-cover-inner">
+            <div class="kbook-cover-bigtitle">Sistem<br/>Ekonomi<br/>Islam</div>
+          </div>
+        </div>
+        <div class="kbook-info">
+          <h3>Sistem Ekonomi Islam</h3>
+          <p class="kbook-author">Dr. M. Umar Chapra</p>
+          <div class="kbook-tags"><span class="kbook-tag">Ekonomi</span><span class="kbook-format">PDF</span></div>
+          <div class="kbook-meta">
+            <span class="kbook-rating"><i class="fas fa-star"></i> 4.5</span>
+            <span class="kbook-reads"><i class="fas fa-download"></i> 7.8K</span>
+          </div>
+        </div>
+        <button class="kbook-menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+      </div>
+
+      <div class="kbook-card">
+        <span class="kbook-badge kb-populer">Populer</span>
+        <div class="kbook-cover" style="background:linear-gradient(160deg,#0f172a,#334155);">
+          <div class="kbook-cover-inner">
+            <div class="kbook-cover-bigtitle" style="font-size:.95rem;">Clean Code</div>
+            <div class="kbook-cover-auth">Andrew H. Knoll</div>
+          </div>
+        </div>
+        <div class="kbook-info">
+          <h3>Clean Code</h3>
+          <p class="kbook-author">Robert C. Martin</p>
+          <div class="kbook-tags"><span class="kbook-tag">Pemrograman</span><span class="kbook-format">PDF</span></div>
+          <div class="kbook-meta">
+            <span class="kbook-rating"><i class="fas fa-star"></i> 4.9</span>
+            <span class="kbook-reads"><i class="fas fa-download"></i> 19.5K</span>
+          </div>
+        </div>
+        <button class="kbook-menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+      </div>
+
+      <div class="kbook-card">
+        <span class="kbook-badge kb-gratis">Gratis</span>
+        <div class="kbook-cover" style="background:linear-gradient(160deg,#1e3a5f,#2563eb);">
+          <div class="kbook-cover-inner">
+            <div class="kbook-cover-bigtitle">Bumi</div>
+            <div class="kbook-cover-auth" style="font-size:.65rem;">Sejarah Singkat Planet Kita</div>
+          </div>
+        </div>
+        <div class="kbook-info">
+          <h3>Bumi: Sejarah Singkat</h3>
+          <p class="kbook-author">Andrew H. Knoll</p>
+          <div class="kbook-tags"><span class="kbook-tag">Sains</span><span class="kbook-format">EPUB</span></div>
+          <div class="kbook-meta">
+            <span class="kbook-rating"><i class="fas fa-star"></i> 4.6</span>
+            <span class="kbook-reads"><i class="fas fa-download"></i> 11.2K</span>
+          </div>
+        </div>
+        <button class="kbook-menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+      </div>
+
+    </div><!-- end row 2 -->
+
+    <!-- Pagination -->
+    <div class="kpagination">
+      <button class="kpage-btn kpage-prev" disabled><i class="fas fa-chevron-left"></i></button>
+      <button class="kpage-btn active">1</button>
+      <button class="kpage-btn">2</button>
+      <button class="kpage-btn">3</button>
+      <span class="kpage-dots">...</span>
+      <button class="kpage-btn">48</button>
+      <button class="kpage-btn kpage-next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="katalog-right-sidebar">
+
+    <!-- Kategori Populer -->
+    <div class="krs-card">
+      <div class="krs-card-head">
+        <h4>Kategori Populer</h4>
+        <a href="#" class="krs-see-all">Lihat Semua</a>
+      </div>
+      <div class="kpop-list">
+        <div class="kpop-item">
+          <span class="kpop-num">1</span>
+          <span class="kpop-name">Agama</span>
+          <span class="kpop-count">15.230</span>
+        </div>
+        <div class="kpop-item">
+          <span class="kpop-num">2</span>
+          <span class="kpop-name">Pendidikan</span>
+          <span class="kpop-count">18.540</span>
+        </div>
+        <div class="kpop-item">
+          <span class="kpop-num">3</span>
+          <span class="kpop-name">Teknologi</span>
+          <span class="kpop-count">12.430</span>
+        </div>
+        <div class="kpop-item">
+          <span class="kpop-num">4</span>
+          <span class="kpop-name">Sains</span>
+          <span class="kpop-count">9.870</span>
+        </div>
+        <div class="kpop-item">
+          <span class="kpop-num">5</span>
+          <span class="kpop-name">Hukum</span>
+          <span class="kpop-count">7.560</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rekomendasi Untuk Anda -->
+    <div class="krs-card">
+      <div class="krs-card-head">
+        <h4>Rekomendasi Untuk Anda</h4>
+        <a href="#" class="krs-see-all">Lihat Semua</a>
+      </div>
+      <div class="kreko-list">
+
+        <div class="kreko-item">
+          <div class="kreko-cover" style="background:linear-gradient(135deg,#1e3a5f,#3b82f6);">
+            <span style="font-size:.55rem;color:#fff;font-weight:700;">Ikigai</span>
+          </div>
+          <div class="kreko-info">
+            <strong>Ikigai</strong>
+            <span>Hector Garcia</span>
+            <div class="kreko-meta">
+              <span class="kreko-rating"><i class="fas fa-star"></i> 4.7</span>
+              <span class="kreko-fmt">PDF</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kreko-item">
+          <div class="kreko-cover" style="background:linear-gradient(135deg,#1e293b,#334155);">
+            <span style="font-size:.5rem;color:#fff;font-weight:700;">Mindset</span>
+          </div>
+          <div class="kreko-info">
+            <strong>Mindset</strong>
+            <span>Carol S. Dweck</span>
+            <div class="kreko-meta">
+              <span class="kreko-rating"><i class="fas fa-star"></i> 4.7</span>
+              <span class="kreko-fmt">EPUB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kreko-item">
+          <div class="kreko-cover" style="background:linear-gradient(135deg,#92400e,#d97706);">
+            <span style="font-size:.45rem;color:#fff;font-weight:700;">Filsafat Lengkap</span>
+          </div>
+          <div class="kreko-info">
+            <strong>Filsafat Lengkap</strong>
+            <span>Syaikh Abdul Aziz</span>
+            <div class="kreko-meta">
+              <span class="kreko-rating"><i class="fas fa-star"></i> 4.6</span>
+              <span class="kreko-fmt">PDF</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kreko-item">
+          <div class="kreko-cover" style="background:linear-gradient(135deg,#14532d,#16a34a);">
+            <span style="font-size:.5rem;color:#fff;font-weight:700;">Zero to One</span>
+          </div>
+          <div class="kreko-info">
+            <strong>Zero to One</strong>
+            <span>Peter Thiel</span>
+            <div class="kreko-meta">
+              <span class="kreko-rating"><i class="fas fa-star"></i> 4.5</span>
+              <span class="kreko-fmt">PDF</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kreko-item">
+          <div class="kreko-cover" style="background:linear-gradient(135deg,#1e1b4b,#4338ca);">
+            <span style="font-size:.5rem;color:#fff;font-weight:700;">1984</span>
+          </div>
+          <div class="kreko-info">
+            <strong>1984</strong>
+            <span>George Orwell</span>
+            <div class="kreko-meta">
+              <span class="kreko-rating"><i class="fas fa-star"></i> 4.6</span>
+              <span class="kreko-fmt">EPUB</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </aside>
+
+</div><!-- end katalog-wrap -->
+
+<!-- ===== AI BANNER (same as home) ===== -->
+<section class="ai-section">
+  <div class="main-container">
+    <div class="ai-card">
+      <div class="ai-card-left">
+        <div class="ai-illus">
+          <img src="ai-library-bg.jpg" alt="AI Library" class="ai-illus-photo" />
+          <div class="ai-robot-illus">
+            <div class="ai-robot-head">
+              <div class="ai-robot-face">
+                <div class="ai-robot-eye"></div>
+                <div class="ai-robot-eye"></div>
+              </div>
+              <div class="ai-robot-antenna"></div>
+            </div>
+            <div class="ai-robot-body">
+              <div class="ai-robot-arm ai-robot-arm-l"></div>
+              <div class="ai-robot-torso"></div>
+              <div class="ai-robot-arm ai-robot-arm-r"></div>
+            </div>
+          </div>
+          <div class="ai-sparkle s1">✦</div>
+          <div class="ai-sparkle s2">·</div>
+          <div class="ai-sparkle s3">✦</div>
+        </div>
+      </div>
+      <div class="ai-card-center">
+        <div class="ai-badge"><i class="fas fa-robot"></i> AI Library</div>
+        <h3>Punya Pertanyaan tentang Buku?</h3>
+        <p>AI Assistant siap membantumu memahami, merangkum,<br/>menerjemahkan, dan menjawab semua pertanyaanmu.</p>
+      </div>
+      <div class="ai-card-right">
+        <button class="btn-ai">Tanya AI Sekarang <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER (same as home) ===== -->
+<footer class="footer">
+  <div class="main-container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="7" fill="#4F46E5"/>
+            <path d="M7 8h4v12H7zM13 8h4l4 6-4 6h-4V8z" fill="white"/>
+          </svg>
+          <div>
+            <span class="footer-logo-name">Vorynex Library</span>
+            <span class="footer-logo-sub">Baca, Belajar, Bertumbuh.</span>
+          </div>
+        </div>
+        <p>Perpustakaan digital cerdas yang menyediakan akses buku berkualitas untuk semua. Belajar tanpa batas, kapan pun, di mana pun.</p>
+        <div class="footer-socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Katalog</h5>
+        <ul>
+          <li><a href="#">Semua Buku</a></li>
+          <li><a href="#">Buku Baru</a></li>
+          <li><a href="#">Buku Populer</a></li>
+          <li><a href="#">Buku Gratis</a></li>
+          <li><a href="#">Ebook</a></li>
+          <li><a href="#">Audiobook</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Kategori Populer</h5>
+        <ul>
+          <li><a href="#">Agama</a></li>
+          <li><a href="#">Pendidikan</a></li>
+          <li><a href="#">Teknologi</a></li>
+          <li><a href="#">Sains</a></li>
+          <li><a href="#">Hukum</a></li>
+          <li><a href="#">Bisnis</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Koleksi Digital</h5>
+        <ul>
+          <li><a href="#">Trending</a></li>
+          <li><a href="#">Editor's Choice</a></li>
+          <li><a href="#">Paling Banyak Dibaca</a></li>
+          <li><a href="#">Baru Ditambahkan</a></li>
+          <li><a href="#">Koleksi Nasional</a></li>
+          <li><a href="#">Open Access</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Bantuan</h5>
+        <ul>
+          <li><a href="bantuan.html">Pusat Bantuan</a></li>
+          <li><a href="cara-menggunakan.html">Cara Menggunakan</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="hubungi-kami.html">Hubungi Kami</a></li>
+          <li><a href="privacy-policy.html">Kebijakan Privasi</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Unduh Aplikasi</h5>
+        <p class="footer-app-desc">Baca di mana saja dengan aplikasi Vorynex Library.</p>
+        <a href="#" class="app-btn">
+          <i class="fab fa-google-play"></i>
+          <div><span>GET IT ON</span><strong>Google Play</strong></div>
+        </a>
+        <a href="#" class="app-btn" style="margin-top:8px;">
+          <i class="fab fa-apple"></i>
+          <div><span>Download on the</span><strong>App Store</strong></div>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="main-container footer-bottom-row">
+      <span>© 2025 Vorynex Library. All rights reserved.</span>
+      <div class="footer-bottom-right">
+        <span>Bahasa <select><option>Indonesia</option></select></span>
+        <span>Mata Uang <select><option>IDR</option></select></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="katalog.js"></script>
+</body>
+</html>

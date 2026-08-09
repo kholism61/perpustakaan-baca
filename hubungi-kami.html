@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hubungi Kami - Vorynex Library</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="pages.css"/>
+  <link rel="stylesheet" href="hubungi-kami.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo"><div class="nav-logo-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="7" fill="#4F46E5"/><path d="M7 8h4v12H7zM13 8h4l4 6-4 6h-4V8z" fill="white"/></svg></div><div class="nav-logo-text"><span class="nav-logo-name">Vorynex Library</span><span class="nav-logo-sub">Baca, Belajar, Bertumbuh.</span></div></div>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Beranda</a></li>
+      <li><a href="katalog.html" class="nav-link">Katalog Buku</a></li>
+      <li><a href="kategori.html" class="nav-link">Kategori</a></li>
+      <li><a href="koleksi-digital.html" class="nav-link">Koleksi Digital</a></li>
+      <li><a href="rak-saya.html" class="nav-link">Rak Saya</a></li>
+      <li><a href="ai-library.html" class="nav-link">AI Library</a></li>
+      <li><a href="komunitas.html" class="nav-link">Komunitas</a></li>
+      <li><a href="bantuan.html" class="nav-link active">Bantuan</a></li>
+    </ul>
+    <div class="nav-right"><div class="nav-search"><i class="fas fa-search"></i><input type="text" placeholder="Cari buku..."/></div><button class="nav-darkbtn"><i class="fas fa-moon"></i></button><button class="nav-notif"><i class="fas fa-bell"></i><span class="notif-dot"></span></button><div class="nav-avatar">MN</div></div>
+  </div>
+</nav>
+
+<section class="pg-hero" style="background:linear-gradient(135deg,#0f766e 0%,#0284c7 100%);">
+  <div class="pg-hero-inner">
+    <div class="pg-hero-badge"><i class="fas fa-envelope"></i> Hubungi Kami</div>
+    <h1>Ada yang Bisa Kami Bantu?</h1>
+    <p>Tim Vorynex Library siap membantu Anda 7 hari seminggu. Pilih saluran komunikasi yang paling nyaman untuk Anda.</p>
+  </div>
+</section>
+
+<div class="pg-container">
+
+  <!-- Contact channels -->
+  <section class="pg-section">
+    <div class="hk-channels">
+      <div class="hk-channel-card hk-primary">
+        <div class="hk-ch-ico"><i class="fas fa-comment-dots"></i></div>
+        <h3>Live Chat</h3>
+        <p>Obrolan langsung dengan tim support kami. Respons rata-rata kurang dari 5 menit.</p>
+        <div class="hk-ch-meta"><span class="hk-online"><i class="fas fa-circle"></i> Online sekarang</span><span>24 jam / 7 hari</span></div>
+        <button class="hk-ch-btn hk-btn-white">Mulai Chat Sekarang</button>
+      </div>
+      <div class="hk-channel-card">
+        <div class="hk-ch-ico" style="background:#EFF6FF;color:#2563EB;"><i class="fas fa-envelope"></i></div>
+        <h3>Email Support</h3>
+        <p>Kirim email dengan detail pertanyaan Anda. Kami akan membalas dalam 1×24 jam kerja.</p>
+        <div class="hk-ch-detail">support@vorynex.com</div>
+        <a href="mailto:support@vorynex.com" class="hk-ch-btn hk-btn-indigo">Kirim Email</a>
+      </div>
+      <div class="hk-channel-card">
+        <div class="hk-ch-ico" style="background:#F0FDF4;color:#16A34A;"><i class="fab fa-whatsapp"></i></div>
+        <h3>WhatsApp</h3>
+        <p>Hubungi kami via WhatsApp untuk respons cepat dari tim support kami.</p>
+        <div class="hk-ch-detail">+62 812-3456-7890</div>
+        <a href="https://wa.me/6281234567890" class="hk-ch-btn hk-btn-green" target="_blank">Chat WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact form + info -->
+  <section class="pg-section pg-section-alt">
+    <div class="hk-form-layout">
+      <div class="hk-form-left">
+        <div class="pg-section-label">KIRIM PESAN</div>
+        <h2 class="pg-section-title" style="font-size:1.3rem;">Formulir Kontak</h2>
+        <p style="font-size:.85rem;color:#6B7280;margin-bottom:24px;">Isi formulir di bawah dan kami akan merespons secepatnya.</p>
+        <form class="hk-form" id="hkForm">
+          <div class="hk-form-row">
+            <div class="hk-form-group">
+              <label>Nama Lengkap <span class="hk-req">*</span></label>
+              <input type="text" placeholder="Masukkan nama lengkap Anda" required/>
+            </div>
+            <div class="hk-form-group">
+              <label>Email <span class="hk-req">*</span></label>
+              <input type="email" placeholder="email@contoh.com" required/>
+            </div>
+          </div>
+          <div class="hk-form-group">
+            <label>Subjek <span class="hk-req">*</span></label>
+            <select required>
+              <option value="" disabled selected>Pilih kategori pertanyaan</option>
+              <option>Masalah Akun &amp; Login</option>
+              <option>Cara Menggunakan Platform</option>
+              <option>Pembayaran &amp; Langganan</option>
+              <option>Masalah Teknis</option>
+              <option>Pelaporan Konten</option>
+              <option>Hak Cipta &amp; DMCA</option>
+              <option>Saran &amp; Masukan</option>
+              <option>Kerjasama &amp; Kemitraan</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <div class="hk-form-group">
+            <label>Pesan <span class="hk-req">*</span></label>
+            <textarea placeholder="Jelaskan pertanyaan atau masalah Anda secara detail..." rows="6" required></textarea>
+          </div>
+          <div class="hk-form-group">
+            <label>Lampiran (opsional)</label>
+            <div class="hk-file-drop" id="hkFileDrop">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Seret file ke sini atau <span class="hk-file-link">klik untuk memilih</span></span>
+              <span style="font-size:.7rem;color:#9CA3AF;">PNG, JPG, PDF maks. 5MB</span>
+              <input type="file" id="hkFileInput" style="display:none;" accept=".png,.jpg,.jpeg,.pdf"/>
+            </div>
+          </div>
+          <button type="submit" class="hk-submit-btn">
+            <i class="fas fa-paper-plane"></i> Kirim Pesan
+          </button>
+        </form>
+      </div>
+
+      <div class="hk-form-right">
+        <div class="pg-section-label">INFORMASI KONTAK</div>
+        <h2 class="pg-section-title" style="font-size:1.3rem;">Detail Kontak</h2>
+
+        <div class="hk-info-list">
+          <div class="hk-info-item">
+            <div class="hk-info-ico" style="background:#EEF2FF;color:#4F46E5;"><i class="fas fa-envelope"></i></div>
+            <div>
+              <strong>Email Umum</strong>
+              <a href="mailto:support@vorynex.com">support@vorynex.com</a>
+            </div>
+          </div>
+          <div class="hk-info-item">
+            <div class="hk-info-ico" style="background:#FFF1F2;color:#F43F5E;"><i class="fas fa-exclamation-triangle"></i></div>
+            <div>
+              <strong>Laporan DMCA / Hak Cipta</strong>
+              <a href="mailto:dmca@vorynex.com">dmca@vorynex.com</a>
+            </div>
+          </div>
+          <div class="hk-info-item">
+            <div class="hk-info-ico" style="background:#F0FDF4;color:#16A34A;"><i class="fas fa-shield-alt"></i></div>
+            <div>
+              <strong>Privasi &amp; Data</strong>
+              <a href="mailto:privacy@vorynex.com">privacy@vorynex.com</a>
+            </div>
+          </div>
+          <div class="hk-info-item">
+            <div class="hk-info-ico" style="background:#FFF5E6;color:#F97316;"><i class="fas fa-handshake"></i></div>
+            <div>
+              <strong>Kerjasama &amp; Kemitraan</strong>
+              <a href="mailto:partner@vorynex.com">partner@vorynex.com</a>
+            </div>
+          </div>
+          <div class="hk-info-item">
+            <div class="hk-info-ico" style="background:#EDE9FE;color:#7C3AED;"><i class="fas fa-phone"></i></div>
+            <div>
+              <strong>Telepon</strong>
+              <span>+62 812-3456-7890</span>
+            </div>
+          </div>
+          <div class="hk-info-item">
+            <div class="hk-info-ico" style="background:#EFF6FF;color:#3B82F6;"><i class="fas fa-clock"></i></div>
+            <div>
+              <strong>Jam Operasional</strong>
+              <span>Senin – Jumat, 08.00 – 17.00 WIB</span>
+              <span style="font-size:.7rem;color:#9CA3AF;">Live chat tersedia 24/7</span>
+            </div>
+          </div>
+          <div class="hk-info-item">
+            <div class="hk-info-ico" style="background:#F9FAFB;color:#6B7280;"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <strong>Alamat</strong>
+              <span>Vorynex Library, c/o Muhammad Nurcholis</span>
+              <span>Universitas Al-Azhar, Cairo, Mesir</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hk-social-row">
+          <strong>Ikuti kami:</strong>
+          <div class="hk-socials">
+            <a href="#" class="hk-soc fb"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="hk-soc ig"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hk-soc tw"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" class="hk-soc yt"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Response time card -->
+        <div class="hk-response-card">
+          <div class="hk-rc-title"><i class="fas fa-bolt"></i> Waktu Respons Kami</div>
+          <div class="hk-rc-row"><span>Live Chat</span><span class="hk-rc-val hk-fast">&lt; 5 menit</span></div>
+          <div class="hk-rc-row"><span>WhatsApp</span><span class="hk-rc-val hk-fast">&lt; 30 menit</span></div>
+          <div class="hk-rc-row"><span>Email</span><span class="hk-rc-val hk-medium">&lt; 24 jam</span></div>
+          <div class="hk-rc-row"><span>Formulir Kontak</span><span class="hk-rc-val hk-medium">&lt; 48 jam</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="main-container"><div class="footer-grid">
+    <div class="footer-brand"><div class="footer-logo"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="7" fill="#4F46E5"/><path d="M7 8h4v12H7zM13 8h4l4 6-4 6h-4V8z" fill="white"/></svg><div><span class="footer-logo-name">Vorynex Library</span><span class="footer-logo-sub">Baca, Belajar, Bertumbuh.</span></div></div><p>Perpustakaan digital untuk semua.</p><div class="footer-socials"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div>
+    <div class="footer-col"><h5>Jelajahi</h5><ul><li><a href="katalog.html">Katalog Buku</a></li><li><a href="kategori.html">Kategori</a></li><li><a href="koleksi-digital.html">Koleksi Digital</a></li></ul></div>
+    <div class="footer-col"><h5>Layanan</h5><ul><li><a href="ai-library.html">AI Library</a></li><li><a href="komunitas.html">Komunitas</a></li><li><a href="bantuan.html">Bantuan</a></li></ul></div>
+    <div class="footer-col"><h5>Info</h5><ul><li><a href="tentang-kami.html">Tentang Kami</a></li><li><a href="faq.html">FAQ</a></li><li><a href="cara-menggunakan.html">Cara Menggunakan</a></li><li><a href="hubungi-kami.html" style="color:#fff;font-weight:700;">Hubungi Kami</a></li></ul></div>
+    <div class="footer-col"><h5>Legal</h5><ul><li><a href="privacy-policy.html">Kebijakan Privasi</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
+    <div class="footer-col"><h5>Unduh Aplikasi</h5><a href="#" class="app-btn"><i class="fab fa-google-play"></i><div><span>GET IT ON</span><strong>Google Play</strong></div></a></div>
+  </div></div>
+  <div class="footer-bottom"><div class="main-container footer-bottom-row"><span>© 2025 Vorynex Library. All rights reserved.</span></div></div>
+</footer>
+<button class="fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+<script src="pages.js"></script>
+<script src="hubungi-kami.js"></script>
+</body>
+</html>
