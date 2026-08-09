@@ -7,6 +7,7 @@
   <title>Dukung Vorynex - Vorynex Library</title>
   <link rel="stylesheet" href="style.css"/>
   <link rel="stylesheet" href="donasi.css"/>
+  <link rel="stylesheet" href="donasi-payments.css"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 </head>
@@ -70,11 +71,21 @@
       <div class="dn-method-title">Metode pembayaran</div>
       <div class="dn-methods">
         <button class="selected" data-method="QRIS"><i class="fas fa-qrcode"></i><span>QRIS<small>Semua e-wallet</small></span><i class="fas fa-circle-check"></i></button>
-        <button data-method="Saweria"><i class="fas fa-mug-hot"></i><span>Saweria<small>Donasi praktis</small></span><i class="far fa-circle"></i></button>
-        <button data-method="Trakteer"><i class="fas fa-cookie-bite"></i><span>Trakteer<small>Dukung kreator</small></span><i class="far fa-circle"></i></button>
+        <button data-method="PayPal"><i class="fab fa-paypal"></i><span>PayPal<small>Donasi internasional</small></span><i class="far fa-circle"></i></button>
       </div>
       <button class="dn-pay" id="donateButton"><i class="fas fa-heart"></i> Donasi <span id="payAmount">Rp25.000</span></button>
-      <p class="dn-secure"><i class="fas fa-lock"></i> Pembayaran akan diarahkan ke penyedia resmi setelah tautan donasi diaktifkan.</p>
+      <p class="dn-secure"><i class="fas fa-lock"></i> Pembayaran aman melalui QRIS resmi atau PayPal.</p>
+      <div class="dn-paypal-box" id="paypalOptions" hidden>
+        <span>Pilih nominal internasional</span>
+        <div class="preset-amounts">
+          <a href="https://www.paypal.com/ncp/payment/CUEW253D7GJSC" target="_blank" rel="noopener noreferrer">$5</a>
+          <a href="https://www.paypal.com/ncp/payment/CUEW253D7GJSC" target="_blank" rel="noopener noreferrer">$10</a>
+          <a href="https://www.paypal.com/ncp/payment/CUEW253D7GJSC" target="_blank" rel="noopener noreferrer">$25</a>
+        </div>
+        <a href="https://www.paypal.com/ncp/payment/CUEW253D7GJSC" target="_blank" rel="noopener noreferrer" class="paypal-btn"><i class="fab fa-paypal"></i> Donasi Internasional via PayPal</a>
+        <p class="donation-note"><i class="fas fa-lock"></i> Secure payment powered by PayPal</p>
+      </div>
+      <div class="donation-info"><strong>Kontak Konfirmasi</strong><p><i class="fas fa-envelope"></i> nurcholism51@gmail.com</p></div>
     </div>
   </section>
 
@@ -91,7 +102,7 @@
 
 <footer class="dn-footer"><div><a href="index.html" class="dn-footer-brand">Vorynex Library</a><p>Ilmu yang dibagikan adalah cahaya yang terus hidup.</p></div><div><a href="tentang-kami.html">Tentang Kami</a><a href="hubungi-kami.html">Hubungi Kami</a><a href="privacy-policy.html">Privasi</a></div><span>© 2026 Vorynex Library</span></footer>
 
-<div class="dn-modal" id="donationModal" aria-hidden="true"><div class="dn-modal-box"><button id="closeDonationModal" aria-label="Tutup">×</button><div class="dn-modal-icon"><i class="fas fa-heart"></i></div><h3>Gerbang donasi sedang disiapkan</h3><p>Tampilan donasi sudah siap. Tambahkan link QRIS, Saweria, atau Trakteer resmi agar pembayaran dapat diproses dengan aman.</p><a href="hubungi-kami.html">Hubungi Pengelola</a></div></div>
+<div class="dn-modal" id="donationModal" aria-hidden="true"><div class="dn-modal-box dn-qris-modal"><button id="closeDonationModal" aria-label="Tutup">×</button><div class="dn-modal-icon"><i class="fas fa-qrcode"></i></div><h3>Scan QRIS untuk Berdonasi</h3><p>Scan melalui aplikasi bank atau e-wallet. Periksa nama penerima <strong>Muhammad Nurcholis</strong> sebelum membayar.</p><img src="qris-donasi.png" alt="QRIS donasi resmi Muhammad Nurcholis" class="dn-qris-image"/><div class="dn-qris-amount">Nominal pilihan: <strong id="modalAmount">Rp25.000</strong></div><a href="qris-donasi.png" download="QRIS-Vorynex-Library.png" class="dn-download-qris"><i class="fas fa-download"></i> Simpan QRIS</a><div class="dn-modal-contact">Konfirmasi: <a href="mailto:nurcholism51@gmail.com">nurcholism51@gmail.com</a></div></div></div>
 <script src="donasi.js"></script>
 </body>
 </html>

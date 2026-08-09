@@ -1,0 +1,17 @@
+.dn-paypal-box{margin-top:15px;padding:15px;border:1px solid #bfdbfe;background:#f8fbff;border-radius:11px}
+.dn-paypal-box[hidden]{display:none}
+.dn-paypal-box>span{display:block;font-size:.7rem;font-weight:700;color:#374151;margin-bottom:9px}
+.preset-amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.preset-amounts a{text-align:center;text-decoration:none;color:#1e40af;background:#fff;border:1px solid #bfdbfe;padding:8px;border-radius:7px;font-size:.75rem;font-weight:800}
+.preset-amounts a:hover{background:#dbeafe}
+.paypal-btn{display:flex;align-items:center;justify-content:center;gap:7px;background:#0070ba;color:#fff;text-decoration:none;border-radius:8px;padding:11px;margin-top:10px;font-size:.74rem;font-weight:700}
+.paypal-btn:hover{background:#005ea6}
+.donation-note{text-align:center;color:#64748b;font-size:.61rem;margin-top:8px}
+.donation-info{margin-top:15px;padding-top:13px;border-top:1px solid #e5e7eb}
+.donation-info strong{font-size:.7rem}.donation-info p{font-size:.68rem;color:#6b7280;margin-top:5px}.donation-info i{color:#4f46e5;margin-right:4px}
+.dn-qris-modal{max-width:480px;padding:25px}.dn-qris-modal>p{margin-bottom:14px}
+.dn-qris-image{display:block;width:min(100%,300px);max-height:410px;object-fit:contain;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px}
+.dn-qris-amount{font-size:.75rem;color:#4b5563;margin-top:12px}.dn-qris-amount strong{color:#4f46e5}
+.dn-modal .dn-download-qris{display:inline-flex;align-items:center;gap:6px;margin-top:12px}
+.dn-modal-contact{font-size:.66rem;color:#6b7280;margin-top:12px}.dn-modal .dn-modal-contact a{display:inline;background:none;color:#4f46e5;padding:0;margin:0;font-size:inherit}
+@media(max-height:800px){.dn-qris-modal{padding:18px}.dn-modal-icon{width:42px;height:42px}.dn-qris-modal h3{margin:9px}.dn-qris-image{max-height:380px;width:min(100%,260px)}}

@@ -3,7 +3,11 @@ const methodButtons = document.querySelectorAll('.dn-methods button');
 const customAmount = document.getElementById('customAmount');
 const payAmount = document.getElementById('payAmount');
 const modal = document.getElementById('donationModal');
+const paypalOptions = document.getElementById('paypalOptions');
+const donateButton = document.getElementById('donateButton');
+const modalAmount = document.getElementById('modalAmount');
 let selectedAmount = 25000;
+let selectedMethod = 'QRIS';
 
 const formatRupiah = value => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(value);
 const updateAmount = () => payAmount.textContent = formatRupiah(selectedAmount);
@@ -31,14 +35,19 @@ methodButtons.forEach(button => button.addEventListener('click', () => {
   });
   button.classList.add('selected');
   button.querySelector('i:last-child').className = 'fas fa-circle-check';
+  selectedMethod = button.dataset.method;
+  const isPaypal = selectedMethod === 'PayPal';
+  paypalOptions.hidden = !isPaypal;
+  donateButton.style.display = isPaypal ? 'none' : '';
 }));
 
-document.getElementById('donateButton').addEventListener('click', () => {
+donateButton.addEventListener('click', () => {
   if (selectedAmount < 1000) {
     customAmount.focus();
     customAmount.parentElement.style.borderColor = '#ef4444';
     return;
   }
+  modalAmount.textContent = formatRupiah(selectedAmount);
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
 });
