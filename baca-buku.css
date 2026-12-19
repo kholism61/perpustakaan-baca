@@ -12,7 +12,7 @@ body{font-family:'Inter',sans-serif;background:#F9FAFB;color:#111827;}
 }
 .rtb-left,.rtb-right{display:flex;align-items:center;gap:8px;}
 .rtb-center{font-size:.88rem;font-weight:700;color:#111827;white-space:nowrap;}
-.rtb-back{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:#4F46E5;padding:5px 10px;border-radius:7px;transition:background .15s;}
+.rtb-back,.rtb-back:visited,.rtb-back:hover,.rtb-back:focus-visible{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:#4F46E5;padding:5px 10px;border-radius:7px;transition:background .15s;text-decoration:none!important;}
 .rtb-back:hover{background:#EEF2FF;}
 .rtb-tools{display:flex;gap:4px;}
 .rtb-btn{background:none;border:1px solid #E5E7EB;border-radius:7px;padding:5px 10px;font-size:.78rem;font-weight:500;color:#6B7280;cursor:pointer;transition:all .15s;font-family:inherit;display:flex;align-items:center;gap:4px;}
