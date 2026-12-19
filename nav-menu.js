@@ -95,34 +95,16 @@ document.addEventListener('keydown', (event) => {
 });
 
 
-// Desktop fullscreen control.
-(() => {
-  if (window.matchMedia('(max-width: 900px)').matches) return;
-  const host = document.querySelector('.nav-right, .ub-nav-right, .rtb-right');
-  if (!host || host.querySelector('.vorynex-window-controls')) return;
+// Shared Firebase account avatar and menu for every room.
+if (!document.querySelector('script[data-vorynex-account]')) {
+  const accountStyles = document.createElement('link');
+  accountStyles.rel = 'stylesheet';
+  accountStyles.href = 'account-nav.css';
+  document.head.append(accountStyles);
 
-  const controls = document.createElement('div');
-  controls.className = 'vorynex-window-controls';
-  controls.setAttribute('role', 'group');
-  controls.setAttribute('aria-label', 'Kontrol jendela');
-  controls.innerHTML = '<button class="vorynex-window-control maximize" type="button" aria-label="Layar penuh" title="Layar penuh"></button>';
-  host.append(controls);
-
-  const fullscreenButton = controls.querySelector('.maximize');
-
-  const syncFullscreenButton = () => {
-    const active = Boolean(document.fullscreenElement);
-    fullscreenButton.setAttribute('aria-label', active ? 'Keluar layar penuh' : 'Layar penuh');
-    fullscreenButton.title = active ? 'Keluar layar penuh' : 'Layar penuh';
-  };
-  fullscreenButton.addEventListener('click', async () => {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.documentElement.requestFullscreen();
-    } catch {
-      document.body.classList.toggle('vorynex-maximized');
-    }
-    syncFullscreenButton();
-  });
-  document.addEventListener('fullscreenchange', syncFullscreenButton);
-})();
+  const accountScript = document.createElement('script');
+  accountScript.type = 'module';
+  accountScript.src = 'account-nav.js';
+  accountScript.dataset.vorynexAccount = 'true';
+  document.body.append(accountScript);
+}
