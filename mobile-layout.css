@@ -1,0 +1,196 @@
+.ub-mobile-room-nav { display: none; }
+
+@media (max-width: 900px) {
+  .nav-container {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 5px 10px !important;
+    padding: 7px 14px 8px !important;
+  }
+
+  .nav-logo { min-width: 0; gap: 7px; }
+  .nav-logo-icon img { width: 38px; height: 38px; }
+  .nav-logo-name { font-size: .86rem; white-space: nowrap; }
+  .nav-logo-sub { display: none; }
+  .nav-center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+  }
+  .nav-menu {
+    display: flex !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: calc(100vw - 82px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-menu::-webkit-scrollbar { display: none; }
+  .nav-menu > li:nth-child(n) { display: list-item !important; flex: 0 0 auto; }
+  .nav-link { padding: 6px 9px; font-size: .76rem; }
+  .nav-more { flex: 0 0 auto; }
+  .nav-more-btn { width: 34px; height: 34px; }
+  .nav-more-menu {
+    position: fixed;
+    top: auto;
+    right: 12px;
+    bottom: calc(70px + env(safe-area-inset-bottom));
+    width: min(280px, calc(100vw - 24px));
+    max-height: min(68dvh, 560px);
+  }
+  .nav-right { gap: 5px; }
+  .nav-search { display: none !important; }
+  .nav-darkbtn, .nav-notif { width: 34px; height: 34px; flex: 0 0 34px; }
+  .nav-avatar { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; font-size: .72rem; }
+}
+
+@media (max-width: 760px) {
+  body { overflow-x: hidden; }
+
+  .katalog-wrap, .kat-layout, .kd-layout, .rs-layout, .kom-layout,
+  .ail-wrapper, .ub-layout, .reader-layout {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .katalog-main, .kat-main, .kd-main, .rs-main, .kom-main, .ail-main,
+  .ub-main { min-width: 0 !important; padding: 16px 14px !important; }
+  .katalog-page-head, .kat-page-header { flex-direction: column; align-items: stretch; gap: 12px; }
+  .katalog-total-card, .kat-total-card { width: 100%; }
+  .katalog-search-bar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+  .ksearch-input-wrap { grid-column: 1 / -1; min-width: 0; }
+  .ksearch-btn, .ksearch-advanced { justify-content: center; padding: 10px 8px; font-size: .76rem; }
+  .ktoolbar { align-items: flex-start; flex-direction: column; gap: 10px; padding: 10px; }
+  .ktoolbar-results { width: 100%; }
+  .ktoolbar-right { width: 100%; flex-wrap: wrap; gap: 7px; }
+  .ktoolbar-sort { flex: 1 1 100%; justify-content: space-between; }
+  .ktoolbar-sort select { min-width: 0; }
+  .ktoolbar-label { display: none; }
+  .kbooks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px; }
+  .kat-filter-tabs, .kom-cat-tabs { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  .kat-filter-tabs::-webkit-scrollbar, .kom-cat-tabs::-webkit-scrollbar { display: none; }
+  .kd-paling-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .ail-features-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+  .mobile-drawer-launcher {
+    position: fixed;
+    z-index: 480;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 8px;
+    max-width: calc(100vw - 24px);
+    padding: 7px;
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+    background: rgba(255,255,255,.96);
+    box-shadow: 0 8px 28px rgba(17,24,39,.18);
+    transform: translateX(-50%);
+    backdrop-filter: blur(10px);
+  }
+  .mobile-drawer-trigger {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 10px;
+    background: #4f46e5;
+    color: #fff;
+    font: 600 .83rem/1 Inter, sans-serif;
+    white-space: nowrap;
+  }
+  .mobile-drawer-trigger i { font-size: .85rem; }
+  .mobile-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 490;
+    border: 0;
+    background: rgba(15,23,42,.48);
+  }
+  .mobile-drawer {
+    position: fixed !important;
+    z-index: 500 !important;
+    inset: auto 0 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: min(82dvh, 720px) !important;
+    margin: 0 !important;
+    padding: 22px 16px calc(76px + env(safe-area-inset-bottom)) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    border: 0 !important;
+    border-radius: 20px 20px 0 0 !important;
+    box-shadow: 0 -12px 42px rgba(15,23,42,.2) !important;
+    transform: translateY(105%);
+    transition: transform .24s ease;
+    visibility: hidden;
+  }
+  .mobile-drawer::before {
+    content: "";
+    position: sticky;
+    top: -14px;
+    display: block;
+    width: 42px;
+    height: 4px;
+    margin: -10px auto 18px;
+    border-radius: 99px;
+    background: #cbd5e1;
+  }
+  .mobile-drawer.mobile-drawer-open {
+    transform: translateY(0);
+    visibility: visible;
+  }
+  body.mobile-drawer-visible { overflow: hidden; }
+  .fab-top { bottom: 82px; }
+}
+
+@media (max-width: 420px) {
+  .nav-container { padding-inline: 10px !important; }
+  .nav-link { padding-inline: 7px; font-size: .72rem; }
+  .mobile-drawer-trigger { padding-inline: 12px; }
+}
+
+@media (max-width: 760px) {
+  .ub-mobile-room-nav {
+    display: flex;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ub-mobile-room-nav::-webkit-scrollbar { display: none; }
+  .ub-mobile-room-nav a {
+    flex: 0 0 auto;
+    padding: 7px 9px;
+    border-radius: 7px;
+    color: #4b5563;
+    font-size: .72rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .ub-mobile-room-nav a:hover { background: #eef2ff; color: #4f46e5; }
+  .ub-nav-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; height: auto; gap: 4px 8px; padding: 7px 12px; }
+  .ub-mobile-room-nav { grid-column: 1 / -1; grid-row: 2; }
+  .ub-logo>img { width: 38px; height: 38px; }
+  .ub-nav-search { display: none; }
+  .ub-nav-btn { padding: 7px; }
+  .ub-right-sidebar { display: block !important; }
+}
+
+@media (min-width: 761px) {
+  .mobile-drawer-launcher, .mobile-drawer-backdrop { display: none !important; }
+}
