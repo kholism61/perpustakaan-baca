@@ -51,7 +51,9 @@ Pull request dipersilakan. Baca [CONTRIBUTING.md](CONTRIBUTING.md) (tersedia dal
 
 ### Lisensi
 
-Lisensi MIT hanya berlaku untuk kode sumber proyek ini. Lisensi itu tidak melisensikan buku, sampul, foto, logo, merek, atau materi pihak ketiga. Lihat [LICENSE](LICENSE) dan [Disclaimer](disclaimer.html).
+Kode sumber Vorynex Library dilisensikan di bawah GNU Affero General Public License versi 3 saja (**AGPL-3.0-only**). Anda tetap boleh menggunakan, menyalin, memodifikasi, dan mem-fork kode dengan mengikuti lisensi. Jika versi yang dimodifikasi dijalankan sebagai layanan jaringan, AGPL mewajibkan pengguna layanan mendapat akses ke kode sumber versi tersebut. Lihat [LICENSE](LICENSE).
+
+Perubahan lisensi ini berlaku untuk versi sejak perubahan lisensi. Riwayat versi yang sebelumnya diterbitkan dengan MIT tetap tersedia dengan ketentuan MIT aslinya. AGPL hanya mencakup kode proyek; lisensi ini tidak memberikan hak atas buku, sampul, foto, logo, merek, atau materi pihak ketiga. Baca juga [Disclaimer](disclaimer.html) dan aturan kontribusi.
 
 <a id="english"></a>
 ## English
@@ -102,4 +104,6 @@ Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the contri
 
 ### License
 
-The MIT License applies to this project's source code only. It does not license books, covers, photos, logos, trademarks, or third-party materials. See [LICENSE](LICENSE) and the [Disclaimer](disclaimer.html).
+Vorynex Library source code is licensed under the GNU Affero General Public License version 3 only (**AGPL-3.0-only**). You may use, copy, modify, and fork the code under its terms. If you run a modified version as a network service, AGPL requires users of that service to be offered access to its corresponding source code. See [LICENSE](LICENSE).
+
+This license change applies to versions from the change onward. Earlier revisions published under MIT remain available under their original MIT terms. AGPL covers the project code only; it does not grant rights to books, covers, photos, logos, trademarks, or third-party materials. Also read the [Disclaimer](disclaimer.html) and contribution rules.

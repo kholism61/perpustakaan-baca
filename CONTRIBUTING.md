@@ -21,7 +21,7 @@ Terima kasih telah membantu Vorynex Library. Proyek ini masih prototipe; katalog
 - Tujuan pendidikan, akses gratis, kepemilikan salinan, atau label “Open Access” bukan dengan sendirinya izin untuk mengunggah dan mendistribusikan buku.
 - Laporkan masalah dengan langkah reproduksi dan screenshot bila membantu.
 
-Kontribusi kode yang diterima diterbitkan di bawah lisensi MIT proyek ini. Lisensi MIT tidak berlaku untuk buku atau materi pihak ketiga.
+Dengan mengirim kontribusi kode, Anda menyatakan berhak mengirimkannya dan setuju bahwa kontribusi yang diterima diterbitkan di bawah GNU Affero General Public License versi 3 saja (AGPL-3.0-only). Jangan sertakan kode atau aset pihak ketiga tanpa hak dan lisensi yang sesuai. AGPL tidak berlaku untuk buku atau materi pihak ketiga.
 
 ## English
 
@@ -44,4 +44,4 @@ Thanks for helping with Vorynex Library. This project is still a prototype; cata
 - Educational intent, free access, owning a copy, or an “Open Access” label does not by itself grant permission to upload and redistribute a book.
 - Report issues with reproduction steps and screenshots when useful.
 
-Accepted code contributions are published under this project's MIT License. The MIT License does not apply to books or third-party materials.
+By submitting code, you confirm that you have the right to contribute it and agree that accepted contributions are released under the GNU Affero General Public License version 3 only (AGPL-3.0-only). Do not include third-party code or assets without the appropriate rights and license. AGPL does not apply to books or third-party materials.
