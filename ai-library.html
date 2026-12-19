@@ -332,8 +332,17 @@
 
 </div><!-- end ail-wrapper -->
 
-<!-- ===== BOTTOM CHAT INPUT (fixed) ===== -->
-<div class="ail-chat-bar">
+<!-- AI chat opens from the floating button on every screen size. -->
+<div class="ail-chat-backdrop" id="ailChatBackdrop" hidden></div>
+<section class="ail-chat-popover" id="ailChatPopover" role="dialog" aria-modal="true" aria-labelledby="ailChatTitle" hidden>
+  <div class="ail-chat-popover-head">
+    <div class="ail-chat-popover-brand">
+      <span class="ail-chat-popover-icon"><i class="fas fa-robot"></i></span>
+      <span><strong id="ailChatTitle">AI Assistant</strong><small>Tanya apa saja tentang buku</small></span>
+    </div>
+    <button class="ail-chat-close" id="ailChatClose" type="button" aria-label="Tutup chat AI"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="ail-chat-bar">
   <div class="ail-chat-inner">
     <div class="ail-chat-input-wrap">
       <input type="text" id="ailChatInput" placeholder="Ajukan pertanyaan tentang buku apa pun..." />
@@ -353,6 +362,10 @@
   </div>
   <p class="ail-chat-note">AI Library menggunakan sumber dari koleksi terpercaya untuk memberikan jawaban terbaik.</p>
 </div>
+</section>
+<button class="ail-chat-fab" id="ailChatFab" type="button" aria-label="Buka chat AI" aria-controls="ailChatPopover" aria-expanded="false">
+  <i class="fas fa-robot" aria-hidden="true"></i>
+</button>
 
 <!-- Mini footer (no full footer for AI page like the screenshot) -->
 <footer class="ail-mini-footer">

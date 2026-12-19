@@ -144,6 +144,35 @@ document.querySelectorAll('.ail-recent-item').forEach(item => {
   });
 });
 
+// Floating AI chat popup
+const ailChatFab = document.getElementById('ailChatFab');
+const ailChatPopover = document.getElementById('ailChatPopover');
+const ailChatBackdrop = document.getElementById('ailChatBackdrop');
+const ailChatClose = document.getElementById('ailChatClose');
+const ailChatInput = document.getElementById('ailChatInput');
+const closeAilChat = () => {
+  if (!ailChatPopover || !ailChatBackdrop || !ailChatFab) return;
+  ailChatPopover.hidden = true;
+  ailChatBackdrop.hidden = true;
+  ailChatFab.setAttribute('aria-expanded', 'false');
+};
+ailChatFab?.addEventListener('click', () => {
+  if (!ailChatPopover || !ailChatBackdrop) return;
+  const shouldOpen = ailChatPopover.hidden;
+  ailChatPopover.hidden = !shouldOpen;
+  ailChatBackdrop.hidden = !shouldOpen;
+  ailChatFab.setAttribute('aria-expanded', String(shouldOpen));
+  if (shouldOpen) ailChatInput?.focus();
+});
+ailChatClose?.addEventListener('click', closeAilChat);
+ailChatBackdrop?.addEventListener('click', closeAilChat);
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && ailChatPopover && !ailChatPopover.hidden) {
+    closeAilChat();
+    ailChatFab?.focus();
+  }
+});
+
 // Dark mode
 const darkBtn = document.querySelector('.nav-darkbtn');
 let isDark = false;

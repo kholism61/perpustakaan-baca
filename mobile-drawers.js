@@ -17,7 +17,8 @@
   ]);
 
   const sidebars = [...document.querySelectorAll('aside')].filter((aside) =>
-    [...aside.classList].some((className) => sidebarLabels.has(className))
+    [...aside.classList].some((className) => sidebarLabels.has(className)) &&
+    !aside.classList.contains('ail-sidebar')
   );
   if (!sidebars.length) return;
   const isMobile = window.matchMedia('(max-width: 760px)').matches;
