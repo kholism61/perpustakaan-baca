@@ -37,7 +37,7 @@ try {
   onAuthStateChanged(auth, (user) => {
     signedIn.hidden = !user;
     form.hidden = Boolean(user);
-    document.querySelector(".auth-actions").hidden = Boolean(user);
+    document.querySelector(".signup-prompt").hidden = Boolean(user);
     if (user) $("userEmail").textContent = user.email || "akun Google";
   });
 } catch (error) {
@@ -51,8 +51,17 @@ toggleMode.addEventListener("click", () => {
   $("password").autocomplete = isRegistering ? "new-password" : "current-password";
   $("authTitle").textContent = isRegistering ? "Buat akun" : "Masuk ke akun";
   submitButton.textContent = isRegistering ? "Daftar" : "Masuk";
-  toggleMode.textContent = isRegistering ? "Sudah punya akun? Masuk" : "Belum punya akun? Daftar";
+  $("signupLead").textContent = isRegistering ? "Sudah punya akun?" : "Belum punya akun?";
+  toggleMode.textContent = isRegistering ? "Masuk sekarang" : "Daftar sekarang";
   showMessage("");
+});
+
+$("togglePassword").addEventListener("click", () => {
+  const input = $("password");
+  const visible = input.type === "password";
+  input.type = visible ? "text" : "password";
+  $("togglePassword").setAttribute("aria-pressed", String(visible));
+  $("togglePassword").setAttribute("aria-label", visible ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
 });
 
 form.addEventListener("submit", async (event) => {

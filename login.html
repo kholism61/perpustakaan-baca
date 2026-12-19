@@ -3,32 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#5546ed">
-  <title>Masuk atau Daftar — Vorynex Library</title>
+  <meta name="theme-color" content="#211b4b">
+  <title>Masuk — Vorynex Library</title>
   <link rel="icon" type="image/svg+xml" href="logo-mark.svg">
   <link rel="stylesheet" href="login.css">
 </head>
-<body>
-  <main class="auth-shell">
-    <a class="brand" href="beranda.html"><img src="logo-mark.svg" alt=""><span>Vorynex Library<small>Baca, Belajar, Bertumbuh.</small></span></a>
+<body class="auth-page">
+  <header class="auth-header">
+    <a class="brand" href="beranda.html"><img src="logo-mark.svg" alt=""><span>Vorynex Library</span></a>
+    <label class="language-pill" aria-label="Bahasa halaman"><span aria-hidden="true">◎</span><select><option>Bahasa Indonesia</option></select><span aria-hidden="true">⌄</span></label>
+  </header>
+  <main class="auth-layout">
+    <section class="auth-promo" aria-label="Tentang Vorynex Library">
+      <div class="promo-copy">
+        <p class="promo-kicker">RUANG BACA DIGITAL</p>
+        <h1>Akses Ilmu<br>Tanpa <span>Batas</span></h1>
+        <p class="promo-desc">Masuk ke akun Anda untuk menjelajahi katalog buku, koleksi digital, dan berbagai sumber ilmu.</p>
+        <ul class="promo-features">
+          <li><span class="feature-icon" aria-hidden="true">▣</span><span><strong>Koleksi Digital Lengkap</strong><small>Buku, jurnal, dan referensi pilihan</small></span></li>
+          <li><span class="feature-icon" aria-hidden="true">ϟ</span><span><strong>Akses Fleksibel</strong><small>Baca kapan pun, di mana pun</small></span></li>
+          <li><span class="feature-icon" aria-hidden="true">♧</span><span><strong>Komunitas Pembaca</strong><small>Diskusi dan berbagi pengetahuan</small></span></li>
+        </ul>
+      </div>
+      <div class="promo-shape" aria-hidden="true"></div>
+    </section>
     <section class="auth-card" aria-labelledby="authTitle">
-      <p class="eyebrow">AKUN VORYNEX</p>
-      <h1 id="authTitle">Masuk ke akun</h1>
-      <p class="intro">Gunakan email dan kata sandi untuk melanjutkan.</p>
+      <a class="card-brand" href="beranda.html"><img src="logo-mark.svg" alt=""><span>Vorynex Library</span></a>
+      <h2 id="authTitle">Masuk ke Akun Anda</h2>
+      <p class="intro">Gunakan akun Vorynex untuk melanjutkan</p>
       <form id="authForm">
-        <label id="nameField" hidden>Nama<input id="displayName" name="name" autocomplete="name" maxlength="80"></label>
-        <label>Email<input id="email" name="email" type="email" autocomplete="email" required maxlength="254"></label>
-        <label>Kata sandi<input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" maxlength="128"></label>
-        <button class="submit" id="submitButton" type="submit">Masuk</button>
+        <label class="name-field" id="nameField" hidden>Nama<input id="displayName" name="name" autocomplete="name" maxlength="80" placeholder="Nama Anda"></label>
+        <label>Email
+          <span class="input-wrap"><span class="input-icon" aria-hidden="true">✉</span><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="Masukkan email Anda"></span>
+        </label>
+        <div class="password-field">
+          <div class="password-heading"><label for="password">Kata Sandi</label><button class="text-button" id="resetPassword" type="button">Lupa kata sandi?</button></div>
+          <span class="input-wrap"><span class="input-icon" aria-hidden="true">▣</span><input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" maxlength="128" placeholder="Masukkan kata sandi"><button class="password-toggle" id="togglePassword" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false">◉</button></span>
+        </div>
+        <button class="submit" id="submitButton" type="submit"><span aria-hidden="true">↪</span> Masuk</button>
       </form>
       <p class="message" id="message" role="status" aria-live="polite"></p>
-      <div class="auth-actions"><button id="toggleMode" type="button">Belum punya akun? Daftar</button><button id="resetPassword" type="button">Lupa kata sandi?</button></div>
+      <div class="divider"><span></span><span>Login menggunakan email</span><span></span></div>
       <section class="signed-in" id="signedIn" hidden>
         <p>Login sebagai <strong id="userEmail"></strong></p>
         <button class="submit secondary" id="signOut" type="button">Keluar</button>
       </section>
+      <p class="signup-prompt"><span id="signupLead">Belum punya akun?</span> <button id="toggleMode" type="button">Daftar sekarang</button></p>
+      <p class="footnote">Dengan melanjutkan, Anda menyetujui ketentuan penggunaan dan kebijakan privasi Vorynex Library.</p>
     </section>
-    <p class="footnote">Akun hanya mengaktifkan autentikasi. Buku yang diunggah belum otomatis dipublikasikan.</p>
   </main>
   <script type="module" src="login.js"></script>
 </body>
