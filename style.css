@@ -18,7 +18,7 @@ button{font-family:inherit;cursor:pointer}
   box-shadow:0 1px 6px rgba(0,0,0,0.06);
 }
 .nav-container{
-  display:flex;align-items:center;gap:20px;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;
   padding-top:12px;padding-bottom:12px;
 }
 .nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
@@ -26,8 +26,9 @@ button{font-family:inherit;cursor:pointer}
 .nav-logo-text{display:flex;flex-direction:column;line-height:1.25}
 .nav-logo-name{font-size:.95rem;font-weight:700;color:#4F46E5}
 .nav-logo-sub{font-size:.65rem;color:#9CA3AF}
-.nav-menu{display:flex;align-items:center;gap:0;flex:1;min-width:0}
+.nav-menu{display:flex;align-items:center;gap:0;min-width:0}
 .nav-menu>li:nth-child(n+5){display:none}
+.nav-center{display:flex;align-items:center;justify-content:center;gap:18px;min-width:0}
 .nav-link{
   display:flex;align-items:center;gap:4px;
   padding:6px 11px;font-size:.82rem;font-weight:500;color:#6B7280;
@@ -646,6 +647,8 @@ button{font-family:inherit;cursor:pointer}
 }
 
 @media (max-width:900px){
+  .nav-container{grid-template-columns:auto minmax(0,1fr) auto;gap:12px}
+  .nav-center{justify-content:flex-end;gap:8px}
   .nav-menu{display:flex}
   .nav-menu>li:nth-child(n+2){display:none}
   .hero-container{flex-direction:column;gap:28px}
@@ -659,6 +662,9 @@ button{font-family:inherit;cursor:pointer}
 }
 
 @media (max-width:640px){
+  .nav-container{gap:8px}
+  .nav-logo-sub{display:none}
+  .nav-search input{width:90px}
   .books-row{grid-template-columns:repeat(2,1fr)}
   .format-row{grid-template-columns:repeat(2,1fr)}
   .footer-grid{grid-template-columns:1fr 1fr}
