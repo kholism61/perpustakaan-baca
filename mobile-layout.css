@@ -72,7 +72,7 @@
     max-height: min(72dvh, 560px);
   }
 
-  body { overflow-x: hidden; }
+  html, body { width: 100%; max-width: 100%; overflow-x: clip !important; }
 
   .katalog-wrap, .kat-layout, .kd-layout, .rs-layout, .kom-layout,
   .ail-wrapper, .ub-layout, .reader-layout {
@@ -133,6 +133,35 @@
     height: 160px;
   }
   .ail-features-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+  .rs-layout {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    overflow-x: clip !important;
+  }
+  .rs-main { width: 100%; max-width: 100%; overflow-x: clip; }
+  .rs-page-header { flex-direction: column; align-items: stretch; gap: 12px; }
+  .rs-page-header > div:first-child, .rs-page-title-row { min-width: 0; }
+  .rs-page-desc { max-width: 100%; line-height: 1.5; }
+  .rs-header-right {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: 100%;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  .rs-search-box { width: 100%; min-width: 0; }
+  .rs-search-box input { width: 100% !important; min-width: 0; }
+  .rs-stats-row, .rs-reading-row, .rs-folders-row, .rs-wishlist-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    min-width: 0;
+  }
+  .rs-stat-card, .rs-reading-card, .rs-folder-card, .rs-wish-card { min-width: 0; }
+  .rs-stat-card { gap: 8px; padding: 11px 9px; }
+  .rs-stat-card > div:last-child { min-width: 0; }
+  .rs-section-head { min-width: 0; gap: 8px; }
+  .rs-section-title { min-width: 0; }
 
   .mobile-drawer-launcher {
     position: fixed;
