@@ -114,8 +114,8 @@
         <div class="reader-load-area" id="readerLoadArea">
           <div class="rla-icon"><i class="fas fa-file-pdf"></i></div>
           <h3>Buka File Buku</h3>
-          <p>Pilih file PDF, EPUB dari perangkat Anda untuk mulai membaca</p>
-          <input type="file" id="pdfFileInput" accept=".pdf,.epub,.txt" style="display:none"/>
+          <p>Buka PDF dari perangkat. Berkas dibaca langsung di browser dan tidak dikirim ke server.</p>
+          <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" style="display:none"/>
           <button class="rla-btn" id="btnOpenFile"><i class="fas fa-folder-open"></i> Buka File</button>
           <div class="rla-demo-btns">
             <span>Atau coba:</span>
@@ -152,8 +152,14 @@
           </div>
           <div class="reader-page-num" id="pageNum">114 / 320</div>
         </div>
-        <div class="reader-pdf-area" id="readerPdfArea" style="display:none">
-          <iframe id="pdfViewer" title="Pembaca PDF"></iframe>
+        <div class="reader-pdf-area" id="readerPdfArea" style="display:none" aria-live="polite">
+          <p class="reader-pdf-notice">PDF diproses di browser ini memakai PDF.js. Konten teks yang diekstrak dapat memuat materi berhak cipta; jangan salin atau bagikan tanpa izin.</p>
+          <div class="reader-pdf-status" id="pdfStatus">Menyiapkan pembaca PDF…</div>
+          <div class="reader-pdf-canvas-wrap"><canvas id="pdfCanvas" aria-label="Halaman PDF"></canvas></div>
+          <details class="reader-pdf-text-details">
+            <summary>Teks yang diekstrak dari halaman ini</summary>
+            <pre id="pdfExtractedText"></pre>
+          </details>
         </div>
       </div>
 

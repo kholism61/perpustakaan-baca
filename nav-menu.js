@@ -18,6 +18,22 @@ const allRoomLinks = [
   ['disclaimer.html', 'Disclaimer']
 ];
 
+// All catalog/community counts shown in this static prototype are illustrative.
+if (!document.querySelector('.prototype-notice')) {
+  const header = document.querySelector('.navbar, .ub-navbar, .reader-topbar');
+  if (header) {
+    const notice = document.createElement('aside');
+    notice.className = 'prototype-notice';
+    notice.setAttribute('role', 'note');
+    notice.textContent = 'Pratinjau prototipe: katalog, angka statistik, dan aktivitas komunitas adalah data contoh. Unggahan hanya tersimpan di browser Anda; koleksi publik belum tersedia.';
+    if (header.classList.contains('reader-topbar')) {
+      document.body.insertBefore(notice, document.getElementById('readerLayout'));
+    } else {
+      header.insertAdjacentElement('afterend', notice);
+    }
+  }
+}
+
 if (!document.querySelector('.nav-more')) {
   const uploadNav = document.querySelector('.ub-nav-inner');
   if (uploadNav) {

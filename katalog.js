@@ -170,5 +170,5 @@ document.querySelectorAll('.kbook-card').forEach((card, i) => {
 // Update result count when filter changes
 function updateResultCount() {
   const count = document.querySelector('.ktoolbar-results strong');
-  if (count) count.textContent = '128.540';
+  if (count) count.textContent = 'Demo';
 }

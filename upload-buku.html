@@ -83,7 +83,7 @@
     <div class="ub-page-header">
       <div>
         <h1 class="ub-page-title">Upload Buku</h1>
-        <p class="ub-page-desc">Bagikan ilmu, sebarkan manfaat.</p>
+        <p class="ub-page-desc">Simpan PDF pribadi di browser perangkat ini.</p>
       </div>
     </div>
 
@@ -106,7 +106,7 @@
       <div class="ub-step-line"></div>
       <div class="ub-step" id="step4btn">
         <div class="ub-step-num">4</div>
-        <div class="ub-step-info"><span>Tinjau &amp; Publikasi</span><small>Selesai</small></div>
+        <div class="ub-step-info"><span>Tinjau &amp; Simpan</span><small>Selesai</small></div>
       </div>
     </div>
 
@@ -118,12 +118,12 @@
           <div class="ub-cloud-ico"><i class="fas fa-cloud-upload-alt"></i></div>
           <div class="ub-fmt-badge epub">EPUB</div>
         </div>
-        <h3>Upload file buku Anda</h3>
-        <p>Drag &amp; drop file ke sini atau klik tombol di bawah</p>
-        <input type="file" id="bookFileInput" accept=".pdf,.epub,.mobi,.azw3,.docx,.txt" style="display:none"/>
+        <h3>Simpan PDF di perangkat ini</h3>
+        <p>Pilih PDF yang Anda berhak simpan. File tidak diunggah ke server atau dibagikan.</p>
+        <input type="file" id="bookFileInput" accept=".pdf,application/pdf" style="display:none"/>
         <button class="ub-pick-btn" id="btnPickFile"><i class="fas fa-upload"></i> Pilih File dari Perangkat</button>
         <div class="ub-zone-meta">
-          <span>Format yang didukung: PDF, EPUB, MOBI, AZW3</span>
+          <span>Format: PDF. Pembaca memerlukan koneksi internet untuk memuat PDF.js.</span>
           <span>Ukuran maksimal file: 100 MB</span>
         </div>
       </div>
@@ -136,7 +136,7 @@
           <div class="ub-fp-progress">
             <div class="ub-fp-bar" id="fpBar"></div>
           </div>
-          <span id="fpStatus" class="ub-fp-status">Mengupload...</span>
+          <span id="fpStatus" class="ub-fp-status">Menunggu penyimpanan lokal...</span>
         </div>
         <button class="ub-fp-remove" id="fpRemove">×</button>
       </div>
@@ -163,7 +163,7 @@
         </div>
         <div class="ub-form-group">
           <label>Tahun Terbit</label>
-          <input type="number" id="bookYear" placeholder="2024" min="1000" max="2025"/>
+          <input type="number" id="bookYear" placeholder="2024" min="1000" max="2100"/>
         </div>
         <div class="ub-form-group">
           <label>Bahasa <span class="ub-req">*</span></label>
@@ -221,15 +221,17 @@
         </div>
       </div>
       <div class="ub-form-group ub-full">
-        <label>Lisensi</label>
+        <label>Status hak / lisensi (metadata)</label>
         <select id="bookLicense">
-          <option value="cc0">Creative Commons 0 (Domain Publik)</option>
-          <option value="ccby">CC BY — Atribusi</option>
-          <option value="ccbysa">CC BY-SA — Atribusi-BerbagiSerupa</option>
-          <option value="openaccess">Open Access</option>
-          <option value="freeuse">Bebas Digunakan untuk Pendidikan</option>
-          <option value="personal">Koleksi Pribadi (tidak dipublikasikan)</option>
+          <option value="personal" selected>Simpan lokal pribadi — tidak dibagikan</option>
+          <option value="public-domain">Domain publik — wajib cantumkan sumber bukti</option>
+          <option value="cc0">CC0 — wajib cantumkan deklarasi/sumber</option>
+          <option value="cc-by">Creative Commons — CC BY</option>
+          <option value="cc-by-sa">Creative Commons — CC BY-SA</option>
+          <option value="permission">Izin tertulis pemegang hak</option>
         </select>
+        <small class="ub-rights-help">Label lisensi bukan verifikasi dan tidak memberi izin baru. “Open Access” atau tujuan pendidikan saja bukan bukti izin distribusi.</small>
+        <input type="url" id="rightsSource" placeholder="Sumber lisensi atau tautan bukti izin (opsional untuk simpan lokal)"/>
       </div>
       <div class="ub-form-group ub-full">
         <label>Tags (opsional)</label>
@@ -244,16 +246,16 @@
       <div class="ub-form-group ub-full">
         <label class="ub-check-label">
           <input type="checkbox" id="checkRights"/>
-          <span>Saya menyatakan memiliki hak untuk mengupload konten ini dan tidak melanggar hak cipta pihak lain.</span>
+          <span>Saya memperoleh berkas ini secara sah. Saya paham berkas hanya disimpan di browser perangkat ini dan tidak dibagikan ke pengguna lain. Saya tidak akan menyebarkannya ke publik tanpa hak atau izin distribusi yang sesuai.</span>
         </label>
       </div>
       <div class="ub-step-nav">
         <button class="ub-prev-btn" id="backStep2"><i class="fas fa-arrow-left"></i> Kembali</button>
-        <button class="ub-next-btn" id="goStep4">Tinjau &amp; Publikasi <i class="fas fa-arrow-right"></i></button>
+        <button class="ub-next-btn" id="goStep4">Tinjau &amp; Simpan <i class="fas fa-arrow-right"></i></button>
       </div>
     </div>
 
-    <!-- STEP 4: Review & Publish -->
+    <!-- STEP 4: Review & Save Locally -->
     <div class="ub-step-content" id="stepContent4">
       <div class="ub-review-layout">
         <div class="ub-review-left">
@@ -269,12 +271,10 @@
         </div>
         <div class="ub-review-right">
           <div class="ub-publish-options">
-            <h4>Opsi Publikasi</h4>
-            <label class="ub-radio-label"><input type="radio" name="pubType" value="public" checked/> <i class="fas fa-globe"></i> Publik — Tersedia untuk semua pengguna</label>
-            <label class="ub-radio-label"><input type="radio" name="pubType" value="private"/> <i class="fas fa-lock"></i> Privat — Hanya untuk saya</label>
-            <label class="ub-radio-label"><input type="radio" name="pubType" value="unlisted"/> <i class="fas fa-link"></i> Unlisted — Hanya yang punya tautan</label>
+            <h4>Penyimpanan</h4>
+            <p class="ub-rs-desc">Berkas hanya disimpan di browser pada perangkat ini. Fitur publikasi dan berbagi belum tersedia.</p>
           </div>
-          <button class="ub-publish-btn" id="btnPublish"><i class="fas fa-check"></i> Publikasikan Buku</button>
+          <button class="ub-publish-btn" id="btnPublish"><i class="fas fa-lock"></i> Simpan di Browser Ini</button>
         </div>
       </div>
       <div class="ub-step-nav">
@@ -282,42 +282,11 @@
       </div>
     </div>
 
-    <!-- Recent uploads -->
+    <!-- Local browser files -->
     <div class="ub-recent-section">
-      <h3 class="ub-recent-title">Upload Terbaru</h3>
-      <div class="ub-recent-list" id="recentList">
-        <div class="ub-recent-item">
-          <div class="ub-ri-icon pdf"><i class="fas fa-file-pdf"></i></div>
-          <div class="ub-ri-info">
-            <strong>Atomic Habits - James Clear.pdf</strong>
-            <span>2.4 MB · PDF</span>
-          </div>
-          <span class="ub-ri-status ok"><i class="fas fa-check-circle"></i> Berhasil</span>
-          <span class="ub-ri-time">2 menit yang lalu</span>
-          <button class="ub-ri-more"><i class="fas fa-ellipsis-v"></i></button>
-        </div>
-        <div class="ub-recent-item">
-          <div class="ub-ri-icon epub"><i class="fas fa-file-alt"></i></div>
-          <div class="ub-ri-info">
-            <strong>Sapiens - Yuval Noah Harari.epub</strong>
-            <span>1.8 MB · EPUB</span>
-          </div>
-          <span class="ub-ri-status ok"><i class="fas fa-check-circle"></i> Berhasil</span>
-          <span class="ub-ri-time">1 jam yang lalu</span>
-          <button class="ub-ri-more"><i class="fas fa-ellipsis-v"></i></button>
-        </div>
-        <div class="ub-recent-item">
-          <div class="ub-ri-icon pdf"><i class="fas fa-file-pdf"></i></div>
-          <div class="ub-ri-info">
-            <strong>Deep Work - Cal Newport.pdf</strong>
-            <span>3.1 MB · PDF</span>
-          </div>
-          <span class="ub-ri-status ok"><i class="fas fa-check-circle"></i> Berhasil</span>
-          <span class="ub-ri-time">3 jam yang lalu</span>
-          <button class="ub-ri-more"><i class="fas fa-ellipsis-v"></i></button>
-        </div>
-      </div>
-      <a href="#" class="ub-see-all">Lihat Semua Upload <i class="fas fa-arrow-right"></i></a>
+      <h3 class="ub-recent-title">PDF Tersimpan di Browser Ini</h3>
+      <p class="ub-local-only-note">Berkas hanya tersedia pada browser dan perangkat yang menyimpannya. Ini bukan katalog publik.</p>
+      <div class="ub-recent-list" id="recentList"><div class="ub-local-empty">Berkas yang Anda simpan di perangkat ini akan muncul di sini.</div></div>
     </div>
 
     <!-- Bottom stats -->
@@ -325,14 +294,12 @@
       <div class="ub-bs-left">
         <div class="ub-bs-ico"><i class="fas fa-book-open"></i></div>
         <div>
-          <strong>Terima kasih telah berbagi ilmu!</strong>
-          <p>Setiap buku yang Anda upload, bisa membantu ribuan pembaca untuk belajar dan tumbuh.</p>
+          <strong>Berkas tetap berada di perangkat Anda</strong>
+          <p>Penyimpanan lokal tidak mengirim atau membagikan buku ke pembaca lain.</p>
         </div>
       </div>
       <div class="ub-bs-right">
-        <div class="ub-bs-stat"><strong id="statUploads">128</strong><span>Total Upload</span></div>
-        <div class="ub-bs-stat"><strong id="statDownloads">12.5K</strong><span>Total Diunduh</span></div>
-        <div class="ub-bs-stat"><strong id="statReaders">4.8K</strong><span>Pembaca Terbantu</span></div>
+        <div class="ub-bs-stat"><strong id="statUploads">0</strong><span>Tersimpan lokal</span></div>
       </div>
     </div>
 
@@ -344,9 +311,9 @@
     <div class="ub-rs-card">
       <div class="ub-rs-title"><i class="fas fa-lightbulb" style="color:#F59E0B;"></i> Tips Upload</div>
       <div class="ub-tips-list">
-        <div class="ub-tip-item"><i class="fas fa-file-pdf"></i><span>Pastikan file dalam format yang didukung (PDF, EPUB, MOBI, AZW3).</span></div>
+        <div class="ub-tip-item"><i class="fas fa-file-pdf"></i><span>Pembaca dalam aplikasi saat ini mendukung PDF. Berkas tetap lokal.</span></div>
         <div class="ub-tip-item"><i class="fas fa-image"></i><span>Gunakan cover buku yang jelas dan menarik untuk meningkatkan minat baca.</span></div>
-        <div class="ub-tip-item"><i class="fas fa-info-circle"></i><span>Lengkapi informasi buku agar mudah ditemukan oleh pembaca lain.</span></div>
+        <div class="ub-tip-item"><i class="fas fa-info-circle"></i><span>Metadata membantu Anda mengenali berkas yang tersimpan di browser ini.</span></div>
         <div class="ub-tip-item"><i class="fas fa-shield-alt"></i><span>Hindari upload konten yang melanggar hak cipta atau bersifat ilegal.</span></div>
       </div>
     </div>
@@ -358,24 +325,10 @@
       <a href="disclaimer.html" class="ub-rs-link">Lihat Kebijakan <i class="fas fa-external-link-alt"></i></a>
     </div>
 
-    <!-- Storage ring -->
+    <!-- Local storage privacy -->
     <div class="ub-rs-card">
-      <div class="ub-rs-title">Ringkasan Penyimpanan</div>
-      <div class="ub-storage-ring-wrap">
-        <svg class="ub-ring-svg" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="40" fill="none" stroke="#E5E7EB" stroke-width="10"/>
-          <circle cx="50" cy="50" r="40" fill="none" stroke="#4F46E5" stroke-width="10"
-            stroke-dasharray="251.2" stroke-dashoffset="191" stroke-linecap="round"
-            transform="rotate(-90 50 50)" id="storageRingFill"/>
-          <text x="50" y="47" text-anchor="middle" class="ub-ring-pct" id="ringPct">24%</text>
-          <text x="50" y="59" text-anchor="middle" class="ub-ring-sub">digunakan</text>
-        </svg>
-        <div class="ub-ring-legend">
-          <div class="ub-rl-item"><span class="ub-rl-dot used"></span> Digunakan <strong>2.45 GB</strong></div>
-          <div class="ub-rl-item"><span class="ub-rl-dot free"></span> Tersedia <strong>7.55 GB</strong></div>
-        </div>
-      </div>
-      <button class="ub-manage-btn">Kelola Penyimpanan</button>
+      <div class="ub-rs-title">Privasi Berkas</div>
+      <p class="ub-rs-desc">Berkas disimpan pada IndexedDB browser ini. Pengguna lain tidak dapat melihatnya lewat situs. Kapasitas bergantung pada browser dan perangkat Anda.</p>
     </div>
   </aside>
 
@@ -385,8 +338,8 @@
 <div class="ub-modal-overlay" id="successModal" style="display:none;">
   <div class="ub-modal">
     <div class="ub-modal-ico"><i class="fas fa-check-circle"></i></div>
-    <h3>Buku Berhasil Dipublikasikan!</h3>
-    <p>Buku Anda kini tersedia di koleksi Vorynex Library dan dapat diakses oleh semua pengguna.</p>
+    <h3>Buku Tersimpan di Browser Ini</h3>
+    <p>Berkas dan metadata tersimpan secara lokal pada browser ini. Berkas tidak diunggah ke server atau dibagikan ke publik.</p>
     <div class="ub-modal-btns">
       <a href="baca-buku.html" class="ub-modal-btn-primary">Baca Sekarang</a>
       <button class="ub-modal-btn-outline" id="closeModal">Upload Buku Lain</button>

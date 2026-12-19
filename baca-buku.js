@@ -39,50 +39,116 @@ document.getElementById('loadDemo1')?.addEventListener('click', () => {
 });
 document.getElementById('loadDemo2')?.addEventListener('click', () => loadDemo('deep-work'));
 
-// Open file
+// Read and render PDF pages inside this app. The file is parsed in-browser only.
 document.getElementById('btnOpenFile')?.addEventListener('click', () => {
   document.getElementById('pdfFileInput').click();
 });
+
 document.getElementById('pdfFileInput')?.addEventListener('change', function() {
-  const file = this.files[0];
-  if (!file) return;
-  const ext = file.name.split('.').pop().toLowerCase();
-  document.getElementById('readerLoadArea').style.display = 'none';
-  document.getElementById('readerTextArea').style.display = 'block';
-  document.getElementById('readerBookTitle').textContent = file.name.replace(/\.[^/.]+$/, '');
-  document.getElementById('rlsTitle').textContent = file.name.replace(/\.[^/.]+$/, '');
-  document.getElementById('infoFormat').textContent = ext.toUpperCase();
-  document.getElementById('infoSize').textContent = (file.size / 1024 / 1024).toFixed(1) + ' MB';
-  document.getElementById('chapterTitle').textContent = 'File berhasil dimuat';
-  document.getElementById('readerBodyText').innerHTML = `<p>File "<strong>${file.name}</strong>" telah berhasil dimuat (${(file.size/1024/1024).toFixed(2)} MB). Dalam versi produksi, konten buku akan ditampilkan di sini menggunakan PDF.js atau epub.js untuk parsing file secara langsung di browser.</p><p>Fitur yang tersedia: highlight teks, catatan, bookmark, daftar isi, pengaturan font, dan banyak lagi.</p>`;
-  updateProgress();
+  const file = this.files?.[0];
+  if (file) showPdf(file).catch(showPdfError);
 });
 
-// Render PDF asli di dalam ruang baca (file lokal maupun hasil upload).
-let activePdfUrl = '';
-function showPdf(file, meta = {}) {
-  if (!file || (!file.type.includes('pdf') && !/\.pdf$/i.test(file.name || meta.fileName || ''))) {
-    alert('Saat ini ruang baca langsung mendukung file PDF. Format lain tetap dapat disimpan dari halaman upload.');
+let activePdfDocument = null;
+let pdfRenderVersion = 0;
+let activePdfRenderTask = null;
+let zoomLevel = 100;
+let pdfjsPromise = null;
+
+function loadPdfJs() {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs')
+      .then(lib => {
+        lib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+        return lib;
+      })
+      .catch(error => { pdfjsPromise = null; throw error; });
+  }
+  return pdfjsPromise;
+}
+
+async function showPdf(file, meta = {}) {
+  if (!file || (!(file.type || '').includes('pdf') && !/\.pdf$/i.test(file.name || meta.fileName || ''))) {
+    alert('Pembaca dalam aplikasi saat ini mendukung PDF.');
     return;
   }
-  if (activePdfUrl) URL.revokeObjectURL(activePdfUrl);
-  activePdfUrl = URL.createObjectURL(file);
+
+  const status = document.getElementById('pdfStatus');
+  status.textContent = 'Membuka PDF di perangkat…';
   document.getElementById('readerLoadArea').style.display = 'none';
   document.getElementById('readerTextArea').style.display = 'none';
   document.getElementById('readerPdfArea').style.display = 'block';
   document.getElementById('readerPage').classList.add('pdf-active');
-  document.getElementById('pdfViewer').src = activePdfUrl + '#toolbar=1&navpanes=0&view=FitH';
-  const title = meta.title || file.name.replace(/\.[^/.]+$/, '');
-  document.getElementById('readerBookTitle').textContent = title;
-  document.getElementById('rlsTitle').textContent = title;
-  document.getElementById('rlsAuthor').textContent = meta.author || 'Koleksi Pribadi';
-  document.getElementById('infoFormat').textContent = 'PDF';
-  document.getElementById('infoSize').textContent = (file.size / 1048576).toFixed(2) + ' MB';
+  document.querySelector('.reader-bottom-bar').style.display = 'flex';
+
+  try {
+    const pdfjsLib = await loadPdfJs();
+    const data = new Uint8Array(await file.arrayBuffer());
+    const pdfDocument = await pdfjsLib.getDocument({ data, isEvalSupported: false }).promise;
+    activePdfDocument?.destroy();
+    activePdfDocument = pdfDocument;
+    totalPages = pdfDocument.numPages;
+    currentPage = 1;
+    document.getElementById('pageSlider').max = totalPages;
+
+    const title = meta.title || file.name.replace(/\.[^/.]+$/, '');
+    document.getElementById('readerBookTitle').textContent = title;
+    document.getElementById('rlsTitle').textContent = title;
+    document.getElementById('rlsAuthor').textContent = meta.author || 'File lokal';
+    document.getElementById('infoFormat').textContent = 'PDF';
+    document.getElementById('infoSize').textContent = (file.size / 1048576).toFixed(2) + ' MB';
+    updateProgress();
+  } catch (error) {
+    showPdfError(error);
+  }
 }
 
-document.getElementById('pdfFileInput')?.addEventListener('change', function() {
-  if (this.files[0]) showPdf(this.files[0]);
-});
+async function renderPdfPage() {
+  if (!activePdfDocument) return;
+  const version = ++pdfRenderVersion;
+  if (activePdfRenderTask) {
+    try { activePdfRenderTask.cancel(); } catch {}
+  }
+
+  let page;
+  try { page = await activePdfDocument.getPage(currentPage); }
+  catch (error) { if (version === pdfRenderVersion) throw error; return; }
+  if (version !== pdfRenderVersion) return;
+  const canvas = document.getElementById('pdfCanvas');
+  const area = document.getElementById('readerPdfArea');
+  const baseViewport = page.getViewport({ scale: 1 });
+  const availableWidth = Math.max(260, area.clientWidth - 48);
+  const scale = Math.min(1.45, availableWidth / baseViewport.width) * (zoomLevel / 100);
+  const viewport = page.getViewport({ scale });
+  const outputScale = Math.min(window.devicePixelRatio || 1, 2);
+  const context = canvas.getContext('2d', { alpha: false });
+  canvas.width = Math.floor(viewport.width * outputScale);
+  canvas.height = Math.floor(viewport.height * outputScale);
+  canvas.style.width = `${viewport.width}px`;
+  canvas.style.height = `${viewport.height}px`;
+
+  activePdfRenderTask = page.render({
+    canvasContext: context,
+    viewport,
+    transform: outputScale === 1 ? null : [outputScale, 0, 0, outputScale, 0, 0]
+  });
+  await activePdfRenderTask.promise;
+  if (version !== pdfRenderVersion) return;
+
+  const textContent = await page.getTextContent();
+  const extracted = textContent.items
+    .filter(item => typeof item.str === 'string')
+    .map(item => item.str + (item.hasEOL ? '\n' : ' '))
+    .join('').replace(/[ \t]+\n/g, '\n').trim();
+  document.getElementById('pdfExtractedText').textContent = extracted || 'Halaman ini tidak memiliki teks yang dapat diekstrak (misalnya hasil scan gambar).';
+  document.getElementById('pdfStatus').textContent = `Halaman ${currentPage} dari ${totalPages}`;
+}
+
+function showPdfError(error) {
+  console.error('Gagal membaca PDF:', error);
+  const status = document.getElementById('pdfStatus');
+  if (status) status.textContent = 'PDF tidak dapat dibuka. Periksa berkas dan koneksi internet untuk memuat pembaca PDF.';
+}
 
 function openReaderDB() {
   return new Promise((resolve, reject) => {
@@ -103,7 +169,7 @@ async function loadUploadedBook(id) {
     request.onerror = () => reject(request.error);
   });
   if (!book) throw new Error('Buku tidak ditemukan');
-  showPdf(book.file, book);
+  await showPdf(book.file, book);
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
@@ -119,11 +185,16 @@ window.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('readerBookTitle').textContent = demo;
     document.getElementById('rlsTitle').textContent = demo;
     document.querySelector('.reader-bottom-bar').style.display = 'flex';
-    if (/deep work/i.test(demo)) loadDemo('deep-work'); else updateProgress();
+    if (/deep work/i.test(demo)) loadDemo('deep-work');
+    else {
+      document.getElementById('readerBookTitle').textContent = demo;
+      document.getElementById('rlsTitle').textContent = demo;
+      updateProgress();
+    }
   }
 });
 
-window.addEventListener('beforeunload', () => { if (activePdfUrl) URL.revokeObjectURL(activePdfUrl); });
+
 
 // Continue reading
 document.getElementById('btnContinue')?.addEventListener('click', () => {
@@ -133,16 +204,17 @@ document.getElementById('btnContinue')?.addEventListener('click', () => {
 });
 
 // Zoom
-let zoomLevel = 100;
 document.getElementById('zoomIn')?.addEventListener('click', () => {
   zoomLevel = Math.min(200, zoomLevel + 10);
   document.getElementById('zoomVal').textContent = zoomLevel + '%';
   document.getElementById('readerPage').style.fontSize = zoomLevel / 100 + 'rem';
+  if (activePdfDocument) renderPdfPage().catch(() => {});
 });
 document.getElementById('zoomOut')?.addEventListener('click', () => {
   zoomLevel = Math.max(50, zoomLevel - 10);
   document.getElementById('zoomVal').textContent = zoomLevel + '%';
   document.getElementById('readerPage').style.fontSize = zoomLevel / 100 + 'rem';
+  if (activePdfDocument) renderPdfPage().catch(() => {});
 });
 
 // Page navigation
@@ -152,6 +224,7 @@ function updateProgress() {
   document.getElementById('progressPct').textContent = pct + '%';
   document.getElementById('progressFill').style.width = pct + '%';
   document.getElementById('pageSlider').value = currentPage;
+  if (activePdfDocument) renderPdfPage().catch(() => {});
 }
 
 document.getElementById('nextPage')?.addEventListener('click', () => {
