@@ -52,7 +52,9 @@ button{font-family:inherit;cursor:pointer}
   position:absolute;top:calc(100% + 10px);right:0;z-index:210;width:220px;padding:8px;
   background:#fff;border:1px solid #E5E7EB;border-radius:12px;
   box-shadow:0 14px 36px rgba(17,24,39,.16);max-height:calc(100vh - 100px);overflow-y:auto;
+  scrollbar-width:none;-ms-overflow-style:none;
 }
+.nav-more-menu::-webkit-scrollbar{display:none}
 .nav-more-menu[hidden]{display:none}
 .nav-more-link{display:block;padding:9px 11px;border-radius:7px;color:#4B5563;font-size:.84rem;font-weight:500}
 .nav-more-link:hover,.nav-more-link.active{background:#EEF2FF;color:#4F46E5}
