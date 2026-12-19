@@ -1,5 +1,5 @@
 const allRoomLinks = [
-  ['index.html', 'Beranda'],
+  ['beranda.html', 'Beranda'],
   ['katalog.html', 'Katalog Buku'],
   ['kategori.html', 'Kategori'],
   ['koleksi-digital.html', 'Koleksi Digital'],
@@ -40,7 +40,7 @@ if (!document.querySelector('.nav-more')) {
   if (uploadNav) {
     const more = document.createElement('div');
     more.className = 'nav-more mobile-global-more';
-    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const currentPage = window.location.pathname.split('/').pop() || 'beranda.html';
     const links = allRoomLinks.map(([href, label]) =>
       `<a href="${href}" class="nav-more-link${currentPage === href ? ' active' : ''}">${label}</a>`
     ).join('');
