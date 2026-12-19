@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, updateProfile, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 const $ = (id) => document.getElementById(id);
@@ -10,6 +10,7 @@ const submitButton = $("submitButton");
 const toggleMode = $("toggleMode");
 const signedIn = $("signedIn");
 let isRegistering = false;
+let justRegistered = false;
 let auth;
 
 function showMessage(text, success = false) {
@@ -24,7 +25,10 @@ function friendlyError(error) {
     "auth/invalid-credential": "Email atau kata sandi salah.",
     "auth/weak-password": "Kata sandi minimal 6 karakter.",
     "auth/too-many-requests": "Terlalu banyak percobaan. Coba lagi nanti.",
-    "auth/network-request-failed": "Koneksi bermasalah. Periksa internet lalu coba lagi."
+    "auth/network-request-failed": "Koneksi bermasalah. Periksa internet lalu coba lagi.",
+    "auth/operation-not-allowed": "Login Google belum aktif. Periksa Sign-in method di Firebase.",
+    "auth/popup-closed-by-user": "Jendela login Google ditutup sebelum selesai.",
+    "auth/unauthorized-domain": "Domain situs belum terdaftar di Firebase Authentication → Settings → Authorized domains."
   };
   return messages[error.code] || "Proses gagal. Periksa pengaturan Firebase dan coba lagi.";
 }
@@ -38,11 +42,15 @@ try {
     signedIn.hidden = !user;
     form.hidden = Boolean(user);
     document.querySelector(".signup-prompt").hidden = Boolean(user);
+    document.querySelector(".divider").hidden = Boolean(user);
+    $("googleLogin").hidden = Boolean(user);
     if (user) $("userEmail").textContent = user.email || "akun Google";
+    if (user && !justRegistered) window.location.replace("beranda.html");
   });
 } catch (error) {
   showMessage(error.message);
   form.querySelectorAll("input,button").forEach((el) => { el.disabled = true; });
+  $("googleLogin").disabled = true;
 }
 
 toggleMode.addEventListener("click", () => {
@@ -73,6 +81,7 @@ form.addEventListener("submit", async (event) => {
     const email = $("email").value.trim();
     const password = $("password").value;
     if (isRegistering) {
+      justRegistered = true;
       const credential = await createUserWithEmailAndPassword(auth, email, password);
       const displayName = $("displayName").value.trim();
       if (displayName) await updateProfile(credential.user, { displayName });
@@ -80,12 +89,27 @@ form.addEventListener("submit", async (event) => {
       showMessage("Akun dibuat. Buka email untuk verifikasi sebelum upload buku.", true);
     } else {
       await signInWithEmailAndPassword(auth, email, password);
-      showMessage("Berhasil masuk.", true);
+      window.location.replace("beranda.html");
     }
   } catch (error) {
     showMessage(friendlyError(error));
   } finally {
     submitButton.disabled = false;
+  }
+});
+
+$("googleLogin").addEventListener("click", async () => {
+  if (!auth) return;
+  const button = $("googleLogin");
+  button.disabled = true;
+  showMessage("");
+  try {
+    await signInWithPopup(auth, new GoogleAuthProvider());
+    window.location.replace("beranda.html");
+  } catch (error) {
+    showMessage(friendlyError(error));
+  } finally {
+    button.disabled = false;
   }
 });
 
