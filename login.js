@@ -1,0 +1,96 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const $ = (id) => document.getElementById(id);
+const form = $("authForm");
+const message = $("message");
+const nameField = $("nameField");
+const submitButton = $("submitButton");
+const toggleMode = $("toggleMode");
+const signedIn = $("signedIn");
+let isRegistering = false;
+let auth;
+
+function showMessage(text, success = false) {
+  message.textContent = text;
+  message.classList.toggle("success", success);
+}
+
+function friendlyError(error) {
+  const messages = {
+    "auth/email-already-in-use": "Email ini sudah terdaftar. Silakan masuk.",
+    "auth/invalid-email": "Format email belum benar.",
+    "auth/invalid-credential": "Email atau kata sandi salah.",
+    "auth/weak-password": "Kata sandi minimal 6 karakter.",
+    "auth/too-many-requests": "Terlalu banyak percobaan. Coba lagi nanti.",
+    "auth/network-request-failed": "Koneksi bermasalah. Periksa internet lalu coba lagi."
+  };
+  return messages[error.code] || "Proses gagal. Periksa pengaturan Firebase dan coba lagi.";
+}
+
+try {
+  if (firebaseConfig.apiKey.startsWith("REPLACE_") || firebaseConfig.appId.startsWith("REPLACE_")) {
+    throw new Error("Lengkapi apiKey dan appId pada firebase-config.js dari Firebase Console.");
+  }
+  auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    signedIn.hidden = !user;
+    form.hidden = Boolean(user);
+    document.querySelector(".auth-actions").hidden = Boolean(user);
+    if (user) $("userEmail").textContent = user.email || "akun Google";
+  });
+} catch (error) {
+  showMessage(error.message);
+  form.querySelectorAll("input,button").forEach((el) => { el.disabled = true; });
+}
+
+toggleMode.addEventListener("click", () => {
+  isRegistering = !isRegistering;
+  nameField.hidden = !isRegistering;
+  $("password").autocomplete = isRegistering ? "new-password" : "current-password";
+  $("authTitle").textContent = isRegistering ? "Buat akun" : "Masuk ke akun";
+  submitButton.textContent = isRegistering ? "Daftar" : "Masuk";
+  toggleMode.textContent = isRegistering ? "Sudah punya akun? Masuk" : "Belum punya akun? Daftar";
+  showMessage("");
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!auth) return;
+  submitButton.disabled = true;
+  showMessage("");
+  try {
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    if (isRegistering) {
+      const credential = await createUserWithEmailAndPassword(auth, email, password);
+      const displayName = $("displayName").value.trim();
+      if (displayName) await updateProfile(credential.user, { displayName });
+      await sendEmailVerification(credential.user);
+      showMessage("Akun dibuat. Buka email untuk verifikasi sebelum upload buku.", true);
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+      showMessage("Berhasil masuk.", true);
+    }
+  } catch (error) {
+    showMessage(friendlyError(error));
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+$("resetPassword").addEventListener("click", async () => {
+  if (!auth) return;
+  const email = $("email").value.trim();
+  if (!email) { showMessage("Isi email dulu, lalu klik Lupa kata sandi."); $("email").focus(); return; }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    showMessage("Jika email terdaftar, tautan reset kata sandi akan dikirim.", true);
+  } catch (error) { showMessage(friendlyError(error)); }
+});
+
+$("signOut").addEventListener("click", async () => {
+  try { await signOut(auth); showMessage("Kamu sudah keluar.", true); }
+  catch (error) { showMessage(friendlyError(error)); }
+});

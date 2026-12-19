@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5546ed">
+  <title>Masuk atau Daftar — Vorynex Library</title>
+  <link rel="icon" type="image/svg+xml" href="logo-mark.svg">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <a class="brand" href="index.html"><img src="logo-mark.svg" alt=""><span>Vorynex Library<small>Baca, Belajar, Bertumbuh.</small></span></a>
+    <section class="auth-card" aria-labelledby="authTitle">
+      <p class="eyebrow">AKUN VORYNEX</p>
+      <h1 id="authTitle">Masuk ke akun</h1>
+      <p class="intro">Gunakan email dan kata sandi untuk melanjutkan.</p>
+      <form id="authForm">
+        <label id="nameField" hidden>Nama<input id="displayName" name="name" autocomplete="name" maxlength="80"></label>
+        <label>Email<input id="email" name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label>Kata sandi<input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" maxlength="128"></label>
+        <button class="submit" id="submitButton" type="submit">Masuk</button>
+      </form>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+      <div class="auth-actions"><button id="toggleMode" type="button">Belum punya akun? Daftar</button><button id="resetPassword" type="button">Lupa kata sandi?</button></div>
+      <section class="signed-in" id="signedIn" hidden>
+        <p>Login sebagai <strong id="userEmail"></strong></p>
+        <button class="submit secondary" id="signOut" type="button">Keluar</button>
+      </section>
+    </section>
+    <p class="footnote">Akun hanya mengaktifkan autentikasi. Buku yang diunggah belum otomatis dipublikasikan.</p>
+  </main>
+  <script type="module" src="login.js"></script>
+</body>
+</html>

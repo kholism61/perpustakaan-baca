@@ -15,7 +15,8 @@ const allRoomLinks = [
   ['faq.html', 'FAQ'],
   ['hubungi-kami.html', 'Hubungi Kami'],
   ['privacy-policy.html', 'Kebijakan Privasi'],
-  ['disclaimer.html', 'Disclaimer']
+  ['disclaimer.html', 'Disclaimer'],
+  ['login.html', 'Masuk / Daftar']
 ];
 
 // All catalog/community counts shown in this static prototype are illustrative.
@@ -49,6 +50,16 @@ if (!document.querySelector('.nav-more')) {
 }
 
 const navMores = [...document.querySelectorAll('.nav-more')];
+navMores.forEach((more) => {
+  const menu = more.querySelector('.nav-more-menu');
+  if (menu && !menu.querySelector('a[href="login.html"]')) {
+    const link = document.createElement('a');
+    link.href = 'login.html';
+    link.className = 'nav-more-link';
+    link.textContent = 'Masuk / Daftar';
+    menu.append(link);
+  }
+});
 const closeNavMore = (more) => {
   const menu = more.querySelector('.nav-more-menu');
   const button = more.querySelector('.nav-more-btn');
