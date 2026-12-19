@@ -19,13 +19,31 @@ Halaman Baca Buku dapat membuka PDF dari perangkat, menggambar halaman, dan meng
 
 Tidak ada proses build. Halaman berada di folder utama.
 
-### Autentikasi dan API (sedang disiapkan)
+### Autentikasi dan penyimpanan (status prototipe)
 
-Halaman `login.html` memakai Firebase Authentication Email/Password. Isi `firebase-config.js` dengan `apiKey` dan `appId` aplikasi Web dari Firebase Console; konfigurasi web ini bukan service-account secret. Tambahkan domain produksi dan localhost yang dipakai ke Authentication → Settings → Authorized domains.
+#### Login Firebase
 
-API TypeScript di `api/books/` memverifikasi Firebase ID token melalui Firebase Admin dan membuat URL sementara untuk unggah/unduh PDF privat di R2. Kredensial server hanya disimpan pada Vercel Project → Settings → Environment Variables: `FIREBASE_SERVICE_ACCOUNT_JSON`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, dan `R2_BUCKET_NAME`. Jangan masukkan kredensial server ke JavaScript browser atau Git. URL unduh yang disiapkan saat ini hanya mengizinkan pemilik file; belum ada katalog publik, moderasi, atau indeks metadata. Untuk unggah dari browser, atur CORS bucket R2 agar mengizinkan origin situs dan metode `PUT`.
+`login.html` menyediakan pendaftaran dan login dengan email/kata sandi, login Google, verifikasi email, serta permintaan reset kata sandi. Isi `firebase-config.js` dengan konfigurasi aplikasi Web dari Firebase Console. `apiKey` dan `appId` adalah konfigurasi client yang memang digunakan browser, bukan kredensial service account; batasi penggunaan API key jika memungkinkan dan daftarkan domain situs di **Firebase Console → Authentication → Settings → Authorized domains**.
 
-Backend belum siap dipakai sebelum konfigurasi Firebase dan R2, dependensi npm, dan variabel Vercel dilengkapi. Presigned URL R2 adalah bearer link sementara; pemegang link dapat menggunakannya sampai kedaluwarsa.
+#### API unggah dan unduh privat
+
+Endpoint TypeScript berada di `api/books/` dan memakai Firebase Admin untuk memverifikasi Firebase ID token, serta Cloudflare R2 melalui API S3. Implementasi endpoint saat ini:
+
+- `POST /api/books/upload-url` memerlukan sesi login dan email terverifikasi. Endpoint hanya menerima PDF dan memeriksa ukuran yang dilaporkan klien, dari 1 byte sampai 50 MB. Berkas diarahkan ke jalur milik UID pengguna. URL unggah sementara berlaku 60 detik.
+- `GET /api/books/download-url?key=...` hanya membuat URL untuk berkas pada jalur UID pengguna yang sedang login. URL unduh sementara berlaku 120 detik.
+
+**Batas status saat ini:** endpoint tersebut sudah ada, tetapi halaman unggah dan pembaca belum terhubung ke alur API ini. Halaman pembaca masih dapat membuka PDF lokal di browser. Belum ada penyimpanan metadata buku, daftar file cloud, katalog publik, berbagi buku, moderasi, atau pemeriksaan pasca-unggah. Karena itu, API ini belum menjadi layanan perpustakaan cloud yang siap dipakai publik.
+
+#### Konfigurasi server
+
+Simpan variabel berikut hanya di **Vercel Project → Settings → Environment Variables** atau di berkas environment lokal yang tidak dilacak Git:
+
+- `FIREBASE_SERVICE_ACCOUNT_JSON` — JSON service account Firebase untuk server.
+- `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME` — akun, kredensial, dan nama bucket R2.
+
+Jangan masukkan service account, access key, secret, token, atau berkas `.env` ke JavaScript browser maupun repository. Untuk unggah langsung dari browser, konfigurasi CORS bucket R2 agar mengizinkan origin situs dan metode `PUT`; request unggah harus memakai `Content-Type: application/pdf`.
+
+URL bertanda tangan R2 adalah **bearer link**: siapa pun yang memegang URL dapat menggunakannya sampai masa berlakunya habis. Jangan bagikan atau catat URL tersebut di tempat publik. Batas 50 MB saat ini memeriksa ukuran yang dikirim klien ketika meminta URL; verifikasi ukuran objek setelah unggah belum tersedia.
 
 ### Kontribusi dan hak cipta
 
@@ -52,13 +70,31 @@ The Read Book page can open a PDF from your device, render its pages, and extrac
 
 There is no build step. HTML pages are in the repository root.
 
-### Authentication and API (setup required)
+### Authentication and storage (prototype status)
 
-`login.html` uses Firebase Authentication Email/Password. Fill `firebase-config.js` with the Web app `apiKey` and `appId` from Firebase Console; this browser config is not a service-account secret. Add your production and local development domains under Authentication → Settings → Authorized domains.
+#### Firebase sign-in
 
-The TypeScript API under `api/books/` verifies Firebase ID tokens with Firebase Admin and issues temporary URLs for private PDF uploads/downloads in R2. Store server credentials only in Vercel Project → Settings → Environment Variables: `FIREBASE_SERVICE_ACCOUNT_JSON`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and `R2_BUCKET_NAME`. Never put server credentials in browser JavaScript or Git. Downloads currently allow only the file owner; there is no public catalog, moderation, or metadata index yet. For browser uploads, configure R2 bucket CORS to allow your site origin and `PUT`.
+`login.html` provides email/password registration and sign-in, Google sign-in, email verification, and password-reset requests. Fill `firebase-config.js` with the Web app configuration from Firebase Console. `apiKey` and `appId` are client configuration used in the browser, not service-account credentials; restrict the API key where possible and add your site domain under **Firebase Console → Authentication → Settings → Authorized domains**.
 
-The backend is not ready for use until Firebase and R2 configuration, npm dependencies, and Vercel environment variables are completed. R2 presigned URLs are temporary bearer links; anyone holding one can use it until expiration.
+#### Private upload and download API
+
+The TypeScript endpoints under `api/books/` use Firebase Admin to verify Firebase ID tokens and Cloudflare R2 through its S3 API. Current endpoint behavior:
+
+- `POST /api/books/upload-url` requires a signed-in user with a verified email. It accepts PDFs and checks the client-reported size (1 byte to 50 MB). Files are assigned to a path scoped to the user's UID. The temporary upload URL expires after 60 seconds.
+- `GET /api/books/download-url?key=...` issues a URL only for a file under the signed-in user's UID path. The temporary download URL expires after 120 seconds.
+
+**Current limitation:** the endpoints exist, but the upload and reader pages are not yet connected to this API flow. The reader can still open local PDFs in the browser. There is no book metadata storage, cloud file listing, public catalog, book sharing, moderation, or post-upload verification yet. This is not yet a public-ready cloud library service.
+
+#### Server configuration
+
+Store these variables only in **Vercel Project → Settings → Environment Variables** or in a local environment file excluded from Git:
+
+- `FIREBASE_SERVICE_ACCOUNT_JSON` — Firebase service-account JSON for server-side use.
+- `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME` — R2 account, credentials, and bucket name.
+
+Never put service accounts, access keys, secrets, tokens, or `.env` files in browser JavaScript or the repository. For direct browser uploads, configure the R2 bucket CORS policy to allow your site origin and the `PUT` method; upload requests must use `Content-Type: application/pdf`.
+
+R2 presigned URLs are **bearer links**: anyone holding a URL can use it until it expires. Do not share or publish these URLs. The current 50 MB limit checks the size reported by the client when requesting an upload URL; object size is not verified after upload.
 
 ### Contributions and copyright
 
