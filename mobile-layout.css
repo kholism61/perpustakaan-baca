@@ -97,6 +97,24 @@
   .kbooks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px; }
   .kat-filter-tabs, .kom-cat-tabs { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
   .kat-filter-tabs::-webkit-scrollbar, .kom-cat-tabs::-webkit-scrollbar { display: none; }
+  .kom-cta-banner {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+  }
+  .kom-cta-text { min-width: 0; }
+  .kom-cta-text strong { line-height: 1.4; word-break: normal; overflow-wrap: normal; }
+  .kom-cta-text p { line-height: 1.5; word-break: normal; overflow-wrap: normal; }
+  .kom-cta-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
   .kd-paling-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .kd-stats-row {
     display: grid;
