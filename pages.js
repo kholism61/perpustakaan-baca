@@ -80,15 +80,6 @@ if (tocLinks.length > 0) {
   sections.forEach(s => observer.observe(s));
 }
 
-// Dark mode toggle
-const darkBtn = document.querySelector('.nav-darkbtn');
-let isDark = false;
-darkBtn?.addEventListener('click', () => {
-  isDark = !isDark;
-  document.body.style.filter = isDark ? 'invert(1) hue-rotate(180deg)' : '';
-  document.querySelectorAll('img').forEach(img => img.style.filter = isDark ? 'invert(1) hue-rotate(180deg)' : '');
-  darkBtn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-});
 
 // Animate elements on scroll
 const animObs = new IntersectionObserver((entries) => {

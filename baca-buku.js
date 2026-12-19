@@ -2,7 +2,7 @@
 
 let currentPage = 114, totalPages = 320, zoom = 100;
 let fontSize = 16, lineSpacing = 1.85, contentWidth = 680;
-let isPlaying = false, isDark = false, isSepia = false;
+let isPlaying = false;
 
 // Load demo content
 function loadDemo(book) {
@@ -54,7 +54,7 @@ document.getElementById('pdfFileInput')?.addEventListener('change', function() {
   document.getElementById('infoFormat').textContent = ext.toUpperCase();
   document.getElementById('infoSize').textContent = (file.size / 1024 / 1024).toFixed(1) + ' MB';
   document.getElementById('chapterTitle').textContent = 'File berhasil dimuat';
-  document.getElementById('readerBodyText').innerHTML = `<p>File "<strong>${file.name}</strong>" telah berhasil dimuat (${(file.size/1024/1024).toFixed(2)} MB). Dalam versi produksi, konten buku akan ditampilkan di sini menggunakan PDF.js atau epub.js untuk parsing file secara langsung di browser.</p><p>Fitur yang tersedia: highlight teks, catatan, bookmark, daftar isi, mode gelap/sepia, pengaturan font, dan banyak lagi.</p>`;
+  document.getElementById('readerBodyText').innerHTML = `<p>File "<strong>${file.name}</strong>" telah berhasil dimuat (${(file.size/1024/1024).toFixed(2)} MB). Dalam versi produksi, konten buku akan ditampilkan di sini menggunakan PDF.js atau epub.js untuk parsing file secara langsung di browser.</p><p>Fitur yang tersedia: highlight teks, catatan, bookmark, daftar isi, pengaturan font, dan banyak lagi.</p>`;
   updateProgress();
 });
 
@@ -196,17 +196,6 @@ document.getElementById('btnPlay')?.addEventListener('click', function() {
   this.innerHTML = isPlaying ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
 });
 
-// Dark/Light mode
-document.getElementById('modeDarkBtn')?.addEventListener('click', () => {
-  document.getElementById('readerBody').className = 'reader-dark';
-  document.getElementById('modeDarkBtn').classList.add('active');
-  document.getElementById('modeLightBtn').classList.remove('active');
-});
-document.getElementById('modeLightBtn')?.addEventListener('click', () => {
-  document.getElementById('readerBody').className = 'reader-light';
-  document.getElementById('modeLightBtn').classList.add('active');
-  document.getElementById('modeDarkBtn').classList.remove('active');
-});
 
 // Font popup
 const fontPopup = document.getElementById('fontPopup');
@@ -241,17 +230,6 @@ document.getElementById('contentWidth')?.addEventListener('input', function() {
   document.getElementById('readerPage').style.maxWidth = this.value + 'px';
 });
 
-// Theme buttons
-document.querySelectorAll('.rp-theme').forEach(btn => {
-  btn.addEventListener('click', function() {
-    const theme = this.dataset.theme;
-    document.querySelectorAll('.rp-theme').forEach(b => b.classList.remove('active'));
-    this.classList.add('active');
-    document.getElementById('readerBody').className = 'reader-' + theme;
-    if (theme === 'light') { document.getElementById('modeLightBtn').classList.add('active'); document.getElementById('modeDarkBtn').classList.remove('active'); }
-    if (theme === 'dark') { document.getElementById('modeDarkBtn').classList.add('active'); document.getElementById('modeLightBtn').classList.remove('active'); }
-  });
-});
 
 // Fullscreen
 document.getElementById('btnFullscreen')?.addEventListener('click', () => {
@@ -291,6 +269,4 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { if(currentPage < totalPages){ currentPage++; updateProgress(); } }
   if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { if(currentPage > 1){ currentPage--; updateProgress(); } }
   if (e.key === 'f' || e.key === 'F') document.getElementById('btnFullscreen').click();
-  if (e.key === 'd' || e.key === 'D') document.getElementById('modeDarkBtn').click();
-  if (e.key === 'l' || e.key === 'L') document.getElementById('modeLightBtn').click();
 });

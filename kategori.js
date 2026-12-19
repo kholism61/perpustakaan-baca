@@ -56,17 +56,6 @@ cards.forEach((card, i) => {
   }, 80 + i * 30);
 });
 
-// Dark mode toggle
-const darkBtn = document.querySelector('.nav-darkbtn');
-let isDark = false;
-darkBtn?.addEventListener('click', () => {
-  isDark = !isDark;
-  document.body.style.filter = isDark ? 'invert(1) hue-rotate(180deg)' : '';
-  document.querySelectorAll('img').forEach(img => {
-    img.style.filter = isDark ? 'invert(1) hue-rotate(180deg)' : '';
-  });
-  darkBtn.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
-});
 
 // Update navbar link from home
 document.querySelector('a[href="kategori.html"]')?.classList.add('active');

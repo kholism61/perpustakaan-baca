@@ -19,15 +19,6 @@ document.querySelectorAll('.kom-cat-tab').forEach(tab => {
   });
 });
 
-// Dark mode
-const darkBtn = document.querySelector('.nav-darkbtn');
-let isDark = false;
-darkBtn?.addEventListener('click', () => {
-  isDark = !isDark;
-  document.body.style.filter = isDark ? 'invert(1) hue-rotate(180deg)' : '';
-  document.querySelectorAll('img').forEach(img => img.style.filter = isDark ? 'invert(1) hue-rotate(180deg)' : '');
-  darkBtn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-});
 
 // Animate on scroll
 const observer = new IntersectionObserver((entries) => {

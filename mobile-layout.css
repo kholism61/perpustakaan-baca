@@ -1,4 +1,5 @@
-/* Hide scrollbar chrome everywhere while preserving scroll interaction. */
+/* Keep native controls light and hide scrollbar chrome while preserving scroll. */
+:root { color-scheme: light; }
 *, *::before, *::after {
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
@@ -95,7 +96,7 @@
   }
   .nav-right { gap: 5px; }
   .nav-search { display: none !important; }
-  .nav-darkbtn, .nav-notif { width: 34px; height: 34px; flex: 0 0 34px; }
+  .nav-notif { width: 34px; height: 34px; flex: 0 0 34px; }
   .nav-avatar { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; font-size: .72rem; }
 }
 

@@ -28,19 +28,6 @@ window.addEventListener('scroll', () => {
   }
 });
 
-/* ---------- Dark mode toggle ---------- */
-const darkBtn = document.getElementById('darkModeBtn');
-if (darkBtn) {
-  darkBtn.addEventListener('click', () => {
-    document.body.classList.toggle('dark-mode');
-    const icon = darkBtn.querySelector('i');
-    if (document.body.classList.contains('dark-mode')) {
-      icon.classList.replace('fa-moon', 'fa-sun');
-    } else {
-      icon.classList.replace('fa-sun', 'fa-moon');
-    }
-  });
-}
 
 /* ---------- Hero search ---------- */
 const heroSearchInput = document.getElementById('heroSearch');

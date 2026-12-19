@@ -69,12 +69,6 @@ button{font-family:inherit;cursor:pointer}
   border:none;background:transparent;
   font-size:.8rem;width:145px;outline:none;color:#111827;
 }
-.nav-darkbtn{
-  background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;
-  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
-  font-size:.85rem;color:#6B7280;transition:background .18s;
-}
-.nav-darkbtn:hover{background:#EEF2FF;color:#4F46E5}
 
 /* ===== HERO ===== */
 .hero{
