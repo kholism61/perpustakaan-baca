@@ -27,7 +27,8 @@ body{font-family:'Inter',sans-serif;background:#F9FAFB;color:#111827;}
 /* ===== MAIN LAYOUT ===== */
 .reader-layout{
   display:grid;grid-template-columns:260px 1fr 260px;
-  height:calc(100vh - 108px);margin-top:108px;overflow:hidden;
+  position:fixed;top:84px;right:0;bottom:0;left:0;
+  height:auto;margin:0;overflow:hidden;
 }
 
 /* ===== LEFT SIDEBAR ===== */
@@ -36,6 +37,8 @@ body{font-family:'Inter',sans-serif;background:#F9FAFB;color:#111827;}
   overflow-y:auto;border-right:1px solid #1f1f38;
   display:flex;flex-direction:column;gap:0;
 }
+.reader-left-sidebar a,.reader-right-sidebar a{text-decoration:none!important;}
+.reader-left-sidebar a:hover,.reader-right-sidebar a:hover{text-decoration:none!important;}
 .reader-left-sidebar::-webkit-scrollbar{width:4px}.reader-left-sidebar::-webkit-scrollbar-thumb{background:#2d2d4a;border-radius:2px}
 .rls-back{padding:14px 16px 8px;}
 .rls-back a{display:flex;align-items:center;gap:6px;font-size:.75rem;color:#818CF8;font-weight:500;transition:color .15s;}
@@ -80,7 +83,7 @@ body{font-family:'Inter',sans-serif;background:#F9FAFB;color:#111827;}
 .reader-content{
   display:flex;flex-direction:column;overflow:hidden;background:#F5F5F0;position:relative;
 }
-.reader-page-wrap{flex:1;display:flex;align-items:center;overflow:hidden;position:relative;}
+.reader-page-wrap{flex:1;min-height:0;display:flex;align-items:stretch;overflow:hidden;position:relative;}
 .reader-nav-arrow{
   position:absolute;z-index:10;
   width:36px;height:36px;border-radius:50%;
@@ -92,7 +95,7 @@ body{font-family:'Inter',sans-serif;background:#F9FAFB;color:#111827;}
 .reader-nav-arrow:hover{background:#4F46E5;color:#fff;border-color:#4F46E5;}
 .reader-nav-prev{left:12px;}.reader-nav-next{right:12px;}
 .reader-page{
-  flex:1;max-width:680px;margin:0 auto;
+  flex:1;width:100%;max-width:680px;margin:0 auto;
   height:100%;overflow-y:auto;padding:48px 52px;
   background:#fff;box-shadow:0 0 40px rgba(0,0,0,.1);
 }
@@ -203,5 +206,41 @@ body{font-family:'Inter',sans-serif;background:#F9FAFB;color:#111827;}
 .rp-row input[type=range]{width:140px;}
 
 /* Responsive */
-@media(max-width:1100px){.reader-layout{grid-template-columns:220px 1fr;}.reader-right-sidebar{display:none;}}
-@media(max-width:700px){.reader-layout{grid-template-columns:1fr;}.reader-left-sidebar{display:none;}}
+@media(max-width:1100px){.reader-layout{grid-template-columns:220px minmax(0,1fr);}.reader-right-sidebar{display:none;}}
+
+/* The prototype note sits between the fixed toolbar and reading area. */
+.reader-topbar~.prototype-notice{
+  position:fixed;top:52px;left:0;right:0;z-index:90;
+  padding:5px 14px;font-size:11px;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+@media(max-width:760px){
+  .reader-topbar{
+    height:52px;justify-content:flex-start;gap:10px;
+    overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .reader-topbar::-webkit-scrollbar{display:none;}
+  .rtb-left,.rtb-center,.rtb-right{flex:0 0 auto;}
+  .rtb-center{order:3;max-width:180px;overflow:hidden;text-overflow:ellipsis;}
+  .rtb-right{order:4;}
+  .rtb-search-box input{width:112px;}
+  .reader-layout{
+    display:flex!important;flex-direction:column;width:100%!important;max-width:100%!important;
+    min-width:0!important;top:80px;right:0;bottom:0;left:0;height:auto;margin:0!important;
+    overflow:hidden!important;
+  }
+  .reader-content{flex:1;min-height:0;width:100%;min-width:0;overflow:hidden;}
+  .reader-page-wrap{width:100%;min-width:0;align-items:stretch;}
+  .reader-page{width:100%;max-width:none;height:100%;padding:28px 20px 34px;box-shadow:none;}
+  .reader-chapter-title{font-size:clamp(1.55rem,7vw,2rem);overflow-wrap:anywhere;}
+  .reader-body-text p{font-size:.98rem;line-height:1.75;}
+  .reader-bottom-bar{flex:0 0 56px;padding:0 10px;}
+  .rbb-vol-slider{width:48px;}
+  .reader-left-sidebar,.reader-right-sidebar{display:flex!important;}
+  .reader-drawer-trigger{display:inline-flex!important;}
+  .reader-topbar~.mobile-drawer-launcher{display:none!important;}
+}
+
+@media(min-width:761px){.reader-drawer-trigger{display:none!important;}}

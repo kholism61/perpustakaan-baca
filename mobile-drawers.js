@@ -22,6 +22,7 @@
   );
   if (!sidebars.length) return;
   const isMobile = window.matchMedia('(max-width: 760px)').matches;
+  const isReader = document.body.id === 'readerBody';
 
   const launcher = document.createElement('div');
   launcher.className = 'mobile-drawer-launcher';
@@ -31,7 +32,8 @@
   backdrop.type = 'button';
   backdrop.setAttribute('aria-label', 'Tutup panel');
   backdrop.hidden = true;
-  document.body.append(launcher, backdrop);
+  if (!isReader) document.body.append(launcher);
+  document.body.append(backdrop);
 
   let activeDrawer = null;
   let activeTrigger = null;
@@ -57,7 +59,7 @@
     if (isMobile) aside.setAttribute('aria-hidden', 'true');
 
     const trigger = document.createElement('button');
-    trigger.className = 'mobile-drawer-trigger';
+    trigger.className = `mobile-drawer-trigger${isReader ? ' reader-drawer-trigger' : ''}`;
     trigger.type = 'button';
     trigger.setAttribute('aria-controls', drawerId);
     trigger.setAttribute('aria-expanded', 'false');
@@ -76,7 +78,15 @@
       document.body.classList.add('mobile-drawer-visible');
       backdrop.hidden = false;
     });
-    launcher.append(trigger);
+    if (isReader) {
+      const toolbarGroup = className === 'reader-left-sidebar'
+        ? document.querySelector('.rtb-left')
+        : document.querySelector('.rtb-right');
+      if (toolbarGroup) toolbarGroup.append(trigger);
+      else launcher.append(trigger);
+    } else {
+      launcher.append(trigger);
+    }
   });
 
   backdrop.addEventListener('click', closeDrawer);

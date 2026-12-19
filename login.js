@@ -18,10 +18,24 @@ function showMessage(text, success = false) {
   message.classList.toggle("success", success);
 }
 
+async function sendResetLink(email, button) {
+  button.disabled = true;
+  showMessage("Mengirim tautan reset kata sandi…");
+  try {
+    await sendPasswordResetEmail(auth, email);
+    showMessage("Jika email terdaftar, tautan reset kata sandi akan dikirim. Periksa kotak masuk dan folder spam.", true);
+  } catch (error) {
+    showMessage(friendlyError(error));
+  } finally {
+    button.disabled = false;
+  }
+}
+
 function friendlyError(error) {
   const messages = {
     "auth/email-already-in-use": "Email ini sudah terdaftar. Silakan masuk.",
     "auth/invalid-email": "Format email belum benar.",
+    "auth/missing-email": "Masukkan email akun terlebih dahulu.",
     "auth/invalid-credential": "Email atau kata sandi salah.",
     "auth/weak-password": "Kata sandi minimal 6 karakter.",
     "auth/too-many-requests": "Terlalu banyak percobaan. Coba lagi nanti.",
@@ -115,12 +129,29 @@ $("googleLogin").addEventListener("click", async () => {
 
 $("resetPassword").addEventListener("click", async () => {
   if (!auth) return;
-  const email = $("email").value.trim();
-  if (!email) { showMessage("Isi email dulu, lalu klik Lupa kata sandi."); $("email").focus(); return; }
-  try {
-    await sendPasswordResetEmail(auth, email);
-    showMessage("Jika email terdaftar, tautan reset kata sandi akan dikirim.", true);
-  } catch (error) { showMessage(friendlyError(error)); }
+  const emailInput = $("email");
+  let email = emailInput.value.trim();
+  if (!email) {
+    email = window.prompt("Masukkan email akun untuk menerima tautan reset kata sandi:")?.trim() || "";
+    if (!email) return;
+    emailInput.value = email;
+  }
+  if (!emailInput.checkValidity()) {
+    emailInput.reportValidity();
+    emailInput.focus();
+    return;
+  }
+
+  await sendResetLink(email, $("resetPassword"));
+});
+
+$("resetSignedIn").addEventListener("click", async () => {
+  const email = auth?.currentUser?.email;
+  if (!email) {
+    showMessage("Akun ini tidak memiliki alamat email untuk menerima tautan reset.");
+    return;
+  }
+  await sendResetLink(email, $("resetSignedIn"));
 });
 
 $("signOut").addEventListener("click", async () => {
