@@ -37,12 +37,10 @@
   transition: transform .16s ease, filter .16s ease;
 }
 .vorynex-window-control:hover { transform: scale(1.12); filter: brightness(1.04); }
-.vorynex-window-control.close { background: linear-gradient(#ff8178,#ff5148); }
 .vorynex-window-control.minimize { background: linear-gradient(#ffdc72,#ffbd36); }
 .vorynex-window-control.maximize { background: linear-gradient(#71df82,#35bd53); }
 .vorynex-window-control::after { font: 700 9px/1 Arial,sans-serif; opacity: 0; }
 .vorynex-window-controls:hover .vorynex-window-control::after { opacity: .9; }
-.vorynex-window-control.close::after { content: '×'; font-size: 12px; }
 .vorynex-window-control.minimize::after { content: '−'; font-size: 11px; }
 .vorynex-window-control.maximize::after { content: '⌃'; font-size: 9px; transform: rotate(45deg); }
 .vorynex-restore-dock {

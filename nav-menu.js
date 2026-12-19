@@ -68,7 +68,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 
-// Desktop window-style controls: close (home fallback), minimize to a restore dock, fullscreen.
+// Desktop window-style controls: minimize to a restore dock and toggle fullscreen.
 (() => {
   if (window.matchMedia('(max-width: 900px)').matches) return;
   const host = document.querySelector('.nav-right, .ub-nav-right, .rtb-right');
@@ -79,7 +79,6 @@ document.addEventListener('keydown', (event) => {
   controls.setAttribute('role', 'group');
   controls.setAttribute('aria-label', 'Kontrol jendela');
   controls.innerHTML = `
-    <button class="vorynex-window-control close" type="button" aria-label="Tutup halaman" title="Tutup halaman"></button>
     <button class="vorynex-window-control minimize" type="button" aria-label="Minimalkan" title="Minimalkan"></button>
     <button class="vorynex-window-control maximize" type="button" aria-label="Layar penuh" title="Layar penuh"></button>`;
   host.append(controls);
@@ -90,13 +89,8 @@ document.addEventListener('keydown', (event) => {
   dock.innerHTML = '<img src="logo-mark.svg" alt=""><span>Vorynex Library · Pulihkan</span>';
   document.body.append(dock);
 
-  const [closeButton, minimizeButton, fullscreenButton] = controls.querySelectorAll('button');
-  closeButton.addEventListener('click', () => {
-    window.close();
-    window.setTimeout(() => {
-      if (!window.closed) window.location.assign('index.html');
-    }, 120);
-  });
+  const minimizeButton = controls.querySelector('.minimize');
+  const fullscreenButton = controls.querySelector('.maximize');
   minimizeButton.addEventListener('click', () => {
     document.body.classList.add('vorynex-minimized');
     dock.focus();
