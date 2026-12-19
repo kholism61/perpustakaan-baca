@@ -88,12 +88,15 @@
   .nav-menu { display: none !important; }
   .nav-right { grid-column: 3; grid-row: 1; }
   .nav-more-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
+    position: fixed;
+    top: 72px;
+    left: 50%;
+    right: auto;
     bottom: auto;
-    width: min(280px, calc(100vw - 24px));
-    max-height: min(72dvh, 560px);
+    width: min(320px, calc(100vw - 24px));
+    max-height: calc(100dvh - 92px);
+    transform: translateX(-50%);
+    z-index: 1000;
   }
 
   html, body { width: 100%; max-width: 100%; overflow-x: clip !important; }
@@ -290,6 +293,7 @@
 
 @media (max-width: 760px) {
   /* Keep the upload page's generated room menu hidden until opened. */
+  .ub-navbar:has(.nav-more-btn[aria-expanded="true"]) { z-index: 120; }
   .ub-navbar .ub-mobile-room-nav { display: none !important; }
   .ub-navbar .mobile-global-more { display: block; position: relative; flex: 0 0 auto; }
   .ub-navbar .nav-more-btn {
@@ -304,12 +308,14 @@
     cursor: pointer;
   }
   .ub-navbar .nav-more-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    z-index: 60;
-    width: min(280px, calc(100vw - 24px));
-    max-height: min(72dvh, 560px);
+    position: fixed;
+    top: 72px;
+    left: 50%;
+    right: auto;
+    z-index: 130;
+    width: min(320px, calc(100vw - 24px));
+    max-height: calc(100dvh - 92px);
+    transform: translateX(-50%);
     padding: 8px;
     overflow-y: auto;
     border: 1px solid #e5e7eb;
