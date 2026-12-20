@@ -7,6 +7,10 @@
 
 Vorynex Library adalah prototipe perpustakaan digital berbasis HTML, CSS, dan JavaScript. Katalog, statistik, akun, aktivitas komunitas, AI, dan pembayaran yang terlihat pada antarmuka adalah contoh tampilan dan belum menjadi layanan publik aktif. Seluruh halaman saat ini tersedia dalam Bahasa Indonesia; README dan panduan kontribusi disediakan dalam Bahasa Indonesia dan English agar kontributor internasional dapat mulai mengenal proyek ini.
 
+[![Discord](https://img.shields.io/badge/Discord-Gabung%20ke%20komunitas-5865F2?logo=discord&logoColor=white)](https://discord.gg/SUzVE299Y)
+
+Bergabunglah dengan komunitas Discord Vorynex Library untuk berbincang, berbagi masukan, dan mengikuti perkembangan proyek.
+
 ### Membaca PDF lokal
 
 Halaman Baca Buku dapat membuka PDF dari perangkat, menggambar halaman, dan mengekstrak teks di browser dengan PDF.js. Berkas tetap di browser dan tidak dikirim ke server oleh aplikasi. PDF.js dimuat dari jsDelivr sehingga koneksi internet diperlukan. File hasil scan tanpa lapisan teks mungkin tidak bisa diekstrak; OCR belum tersedia.
@@ -59,6 +63,10 @@ Perubahan lisensi ini berlaku untuk versi sejak perubahan lisensi. Riwayat versi
 ## English
 
 Vorynex Library is a digital library **prototype** built with HTML, CSS, and JavaScript. Catalog entries, statistics, accounts, community activity, AI, and payment screens are illustrative UI samples; they are not active public services. The current website interface is Indonesian; the README and contribution guide are bilingual to help international contributors get started.
+
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/SUzVE299Y)
+
+Join the Vorynex Library Discord community to connect, share feedback, and follow project updates.
 
 ### Read local PDFs
 
